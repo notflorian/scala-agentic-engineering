@@ -570,6 +570,8 @@ Für eine Organisation muss eine echte Kontrolle in [**managed settings** (`allo
 
 Trennen **Lokale Rückmeldungen** und **Validierungsgate**. Ein Hook auf einem Befehl `Edit` sieht nicht unbedingt die Bash-Schriften, MCP oder IDE ; es kann die Einschließung nicht garantieren. Löscht `ai-guard.sh` basierend auf der Suche nach Ketten in einem Befehl: Dynamische Pfade, Symlinks und indirekte Ausführungen werden nicht von diesem Filter erfasst. 12 ; kontrolliert die tatsächlich veränderten Pfade im letzten Diff. Hooks sind kein Ersatz für die CI unabhängig.
 
+Wenn du **Code Mode** (Abschnitt 10) aktivierst, gelten die Regeln `deny` / `ask` und die Hooks `PreToolUse` weiterhin für interne Aufrufe unter den üblichen Tool-Namen. Im Auto-Modus bewertet der Klassifikator das Skript vor der Ausführung und kennt nur einen Teil der zur Laufzeit berechneten Werte. Prüfe auch den Hook für `REPL` sowie die Schutzmaßnahmen für Pfade und zusammengesetzte Befehle. Behalte die Berechtigungen beim Umgang mit Unterbrechungen bei.
+
 Beispiele für ein Vertrauensprojekt `.claude/settings.json`:
 
 ```json

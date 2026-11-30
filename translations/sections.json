@@ -191,7 +191,7 @@
     }
   },
   "ch-10": {
-    "next": 7,
+    "next": 8,
     "headings": {
       "1:10. Gestion du contexte et des coûts": "chapter",
       "2:Pipeline recommandé": "s-1",
@@ -199,7 +199,8 @@
       "2:À ne pas compresser agressivement": "s-3",
       "2:Les quatre stratégies canoniques du context engineering": "s-4",
       "4:Arbre de décision : continuer vs handoff + session fraîche vs `/compact`": "s-5",
-      "2:Exemple : structurer une requête cachable en Scala 3": "s-6"
+      "2:Exemple : structurer une requête cachable en Scala 3": "s-6",
+      "4:Claude Code : Code Mode — filtrer avant d'injecter dans le contexte": "s-7"
     }
   },
   "ch-10a": {
