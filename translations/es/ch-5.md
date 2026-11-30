@@ -570,6 +570,8 @@ Para una organización, un verdadero control debe vivir en **managed settings** 
 
 Separada **feedback local** y **gate de validación**. Un hook en un pedido `Edit` no ve necesariamente las escrituras Bash, MCP o IDE; no puede garantizar el confinamiento. Suprímase `ai-guard.sh` basado en la búsqueda de cadenas en un comando: los caminos dinámicos, symlinks y ejecuciones indirectas escapan a este filtro. Aplica los permisos/sandbox de la sección 12 ; controla los caminos realmente modificados en el diff final. Los hooks no son un sustituto de la CI independiente.
 
+Si activas **Code Mode** (sección 10), las reglas `deny` / `ask` y los hooks `PreToolUse` siguen aplicándose a las llamadas internas bajo el nombre habitual de cada herramienta. En modo automático, el clasificador evalúa el script antes de ejecutarlo y solo tiene visibilidad parcial de los valores calculados durante la ejecución. Audita también el hook `REPL` y comprueba las protecciones de las rutas y los comandos compuestos. Conserva los permisos al gestionar las interrupciones.
+
 Ejemplos para un proyecto de confianza, `.claude/settings.json` :
 
 ```json

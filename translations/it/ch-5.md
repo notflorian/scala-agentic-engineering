@@ -570,6 +570,8 @@ Per un'organizzazione, il vero controllo deve vivere in **impostazioni gestite**
 
 Separazioni **]local feedback** e non è così ** convalida cancello automatico**. Un gancio su un comando casuale `Edit` non vede necessariamente il Bash, preciso MCP o script IDE; non può garantire il contenimento. `ai-guard.sh` in base alla ricerca di stringhe in un comando: i percorsi dinamici, i collegamenti simlink e le esecuzioni indirette escono da questo filtro. 12; controlla i percorsi effettivamente modificati nel diff finale. I ganci non sono un sostituto per la correzione CI indipendente.
 
+Se attivi **Code Mode** (sezione 10), le regole `deny` / `ask` e gli hook `PreToolUse` continuano ad applicarsi alle chiamate interne con il nome abituale di ciascuno strumento. In modalità automatica, il classificatore valuta lo script prima di eseguirlo e ha una visibilità parziale sui valori calcolati durante l’esecuzione. Esamina anche l’hook `REPL` e verifica le protezioni su percorsi e comandi composti. Mantieni i permessi durante la gestione delle interruzioni.
+
 Esempi per un progetto di fiducia, `.claude/settings.json`:
 
 ```json

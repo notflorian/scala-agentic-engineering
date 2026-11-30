@@ -26,5 +26,9 @@
   "s-6": {
     "source_sha256": "9b4267c3af9a558a974cffa99a25dce5f5c313783ac4fa28c4085c7e4222cfa2",
     "translation_sha256": "6dc2a2e41edb6a89b5b5ad90ebb167375cc0cc2b8150e3c479854462d482d05d"
+  },
+  "s-7": {
+    "source_sha256": "005bc4077b60ae999d4386a3797a1193649373b384426fce792255a81aac26b8",
+    "translation_sha256": "282b0027c07380a8cc67b93ca41e7736763b27e8dea69d81beb3ad653cc51ad8"
   }
 }

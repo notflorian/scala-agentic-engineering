@@ -570,6 +570,8 @@ For an organization, real control must live in the **managed settings** (`allowM
 
 Separates **]local feedback** and ** validation gate**. A hook on a command `Edit` does not necessarily see the Bash, MCP or IDE scripts; it cannot guarantee containment. Deletes `ai-guard.sh` based on the search for strings in a command: dynamic paths, symlinks and indirect executions escape this filter. Apply the permissions/sandbox of section 12; controls the actually modified paths in the final diff. Hooks are not a substitute for the CI independent.
 
+If you enable **Code Mode** (section 10), the `deny` / `ask` rules and `PreToolUse` hooks still apply to internal calls under their usual tool names. In auto mode, the classifier evaluates the script before execution and has limited visibility into values calculated at runtime. Audit the `REPL` hook as well and verify the protections for paths and compound commands. Keep existing permissions in place when handling interruptions.
+
 Examples for a trust project, `.claude/settings.json`:
 
 ```json
