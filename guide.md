@@ -246,6 +246,7 @@ Statut et maturité des outils :
 | Outil                   | Statut                                           | Point de vigilance avant adoption                                                                                                                                  |
 |-------------------------|--------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Claude Code             | Stable, outil officiel                           | Opus 5.5 est le modèle Opus courant pour l’agentic coding long ; Sonnet 5.5 est le tier rapide ; Agent Teams reste expérimental, Ultrareview en research preview   |
+| Claude Code — Code Mode | Expérimental, opt-in                            | Regroupe les appels d'outils en JavaScript ; à privilégier sur l'exploration MCP volumineuse après validation des permissions et des hooks. Voir section 10. |
 | Claude Ship             | Code Review GA ; Steward / Approvals en beta     | Service Team/Enterprise facturé séparément ; `/ship` et `/steward` locaux relèvent de l’usage Claude Code. Voir section 12.                                             |
 | Codex post-PR           | Goal mode, Scheduled tasks, Cloud et Code Review officiels | Heartbeats selon surface ; permissions et quotas à vérifier ; Watch and Fix non confirmé ; pas de merge automatique. Voir section 12. |
 | Claude Mods             | Disponible depuis Claude Code 2.1.287            | Extension JS/TS in-process ; très puissante mais non sandboxée : n’installer que du code audité et limiter son usage aux besoins que hooks/skills/MCP couvrent mal |
@@ -2713,6 +2714,11 @@ chaînes dans une commande : les chemins dynamiques, symlinks et exécutions ind
 Applique les permissions/sandbox de la section 12 ; contrôle les chemins réellement modifiés dans le diff final.
 Les hooks ne sont pas un substitut à la CI indépendante.
 
+Si tu actives **Code Mode** (section 10), les appels internes passent toujours par les règles `deny` / `ask` et les
+hooks `PreToolUse` sous leur nom habituel. En revanche, en auto mode le classifieur évalue le script avant son
+exécution, sans connaître toutes les valeurs calculées ensuite. Audite aussi le hook `REPL` et vérifie les protections
+sur les chemins et les commandes composées ; n'élargis pas les permissions pour éviter les interruptions.
+
 Exemples pour un projet de confiance, `.claude/settings.json` :
 
 ```json
@@ -3977,6 +3983,88 @@ que
 > ensuite**. Pour une migration Scala/JVM, protège donc les tests de caractérisation et contrats avant de donner au
 > writer
 > la permission de modifier l'implémentation.
+
+#### Claude Code : Code Mode — filtrer avant d'injecter dans le contexte
+
+**Code Mode** (Claude Code 2.1.323+, expérimental et désactivé par défaut) déplace une partie de l'orchestration
+des outils dans un script JavaScript généré par Claude et exécuté par son harness via l'outil `REPL`. Le modèle peut
+enchaîner les appels dépendants, paralléliser les lectures indépendantes et filtrer leurs résultats avant de les lire.
+En mode classique, les appels indépendants peuvent déjà être parallélisés, mais leurs résultats remontent au modèle
+entre les étapes de raisonnement. Code Mode évite des allers-retours et des observations intermédiaires inutiles ;
+il complète le *tool search* (sélection des schémas), RTK / Headroom (filtrage des sorties) et les sous-agents
+(isolation du raisonnement). Ce n'est ni un nouveau modèle, ni un routeur entre Claude Code et Codex, ni un Mod :
+le JavaScript est généré pour la tâche et passe par les outils du harness.
+
+| Usage Scala/JVM                                            | Recommandation                                                                     |
+|------------------------------------------------------------|------------------------------------------------------------------------------------|
+| Exploration multi-MCP : Sourcebot, Metals, IntelliJ, GitHub | **Code Mode** à tester : corréler usages, symboles, diagnostics et tickets           |
+| Triage de nombreuses PRs, logs ou résultats structurés     | **Code Mode** : agréger et filtrer sans réinjecter tous les résultats                |
+| Recherche locale, renommage mécanique, petit patch         | Mode classique : `rg`, refactor IntelliJ ou script déterministe suffisent souvent   |
+| Debugging subtil, architecture, review critique            | Code Mode pour collecter les preuves ; garder les décisions et extraits critiques visibles |
+| Compilation et tests sbt                                  | Un seul processus par worktree si les sorties/états sont partagés ; conserver le statut réel |
+
+**Activation locale sur macOS** : utilise le CLI natif, y compris depuis le terminal intégré d'IntelliJ, avec ton
+authentification Claude habituelle. Le mode ne nécessite pas de passer par un fournisseur API tiers.
+
+```bash
+claude --version
+CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude
+```
+
+Pour un opt-in permanent, ajoute `"CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"` dans le bloc `env` de
+`~/.claude/settings.json` sans écraser les autres paramètres. Ne le mets pas dans les settings du dépôt : ils
+ne peuvent pas activer ce mode. Privilégie d'abord l'activation par session. Un `0` dans une source applicable
+désactive le mode, y compris via managed settings. Vérifie le démarrage effectif dans `/status` et les messages
+de démarrage : modèles, surfaces, providers et options compatibles évoluent (Opus 5.5, Sonnet 5.5, Haiku 5.5 et
+Fable 5.2 sont les modèles de référence). Ne suppose pas qu'une session Desktop, IDE, SDK/headless ou cloud
+se comporte comme le terminal. Certains réglages, dont la désactivation de télémétrie et les Mods de contrôle
+d'outils, peuvent empêcher son activation ; ne supprime pas un contrôle de sécurité pour le faire fonctionner.
+
+> **Reprise et sous-agents.** Le mode est attaché à la session : conserve la variable à `1` pour reprendre une
+> session Code Mode via `--continue` / `--resume` ; une ancienne session classique ne devient pas Code Mode.
+> Les variables JavaScript ne constituent pas un état durable : journalise les preuves et checkpoints sur disque.
+> Pour un sous-agent à allowlist `tools`, inclure `REPL` avec les seuls outils nécessaires s'il doit utiliser
+> Code Mode ; conserver les restrictions de lecture/écriture. N'en déduis pas que tous les sous-agents doivent
+> l'utiliser : compare leur coût propre.
+
+**Garde-fous spécifiques**, en complément des sections 5 et 9 :
+
+- Les règles `deny` / `ask` et les hooks `PreToolUse` s'appliquent aux appels internes sous leur nom habituel
+  (`Bash`, outil MCP, etc.). Le classifieur auto mode examine le script, pas chaque valeur calculée à l'exécution.
+  Pour les invariants critiques, conserve donc des restrictions déterministes par outil, chemin et action.
+- Un `PreToolUse` ciblant `REPL` peut inspecter le JavaScript dans `tool_input.code` ; une règle `ask` sur `REPL`
+  permet de demander une approbation du script. Un `PostToolUse` ciblant `REPL` peut contrôler son résultat avant
+  qu'il remonte au modèle. Teste les hooks réels, notamment commandes composées, RTK et sorties tronquées ; une
+  validation superficielle du texte du script ne suffit pas à vérifier des arguments calculés dynamiquement.
+- Le filtrage ne doit jamais masquer un échec : exiger code retour, commande, fichiers concernés, nombre de
+  résultats parcourus, erreurs, extraits utiles et chemin des logs bruts. Une sortie vide, un appel refusé ou
+  une tâche passée en arrière-plan ne signifie pas succès. Ne lancer en parallèle que les opérations indépendantes.
+- Une interruption ne rollback pas les éditions déjà réalisées ; vérifier `/tasks`, le diff et l'état Git avant
+  de reprendre. Les scripts au premier plan sont bornés dans le temps (10 min documentées) ; pour les builds
+  longs, utiliser le mécanisme de tâches de fond compatible avec le mode de permission, sans activer
+  `bypassPermissions` pour ce seul motif. Maintenir les limites de budget et les gates CI hors du script.
+
+**Mesurer avant de généraliser.** Le benchmark communautaire Bicameral AI compare six tâches, quatre modèles
+(Opus, Sonnet, Haiku et Fable), deux répétitions par mode et par cas, soit 96 runs pour sa série principale.
+Sur l'agrégation de 120 enregistrements via MCP, Code Mode réduit de **62 à 77 %** les tokens traités ; pour
+leur analyse sémantique, de **40 à 68 %**. Le travail sur fichiers est plus contrasté (15 à 54 % de réduction
+sur trois modèles, 9 % de hausse sur Haiku). Pour Fable 5.2 : respectivement 71 %, 61 % et 15 % de réduction.
+Ces mesures incluent les lectures de cache, et ne sont donc ni des économies monétaires équivalentes ni une
+mesure du quota Claude. Les tâches sont petites et synthétiques ; seules les agrégations présentent un effet
+net sans réserve méthodologique selon les auteurs. Trois runs Haiku échouent aux vérifications (deux avec
+Code Mode, un sans) : un script plus économique ne garantit pas une meilleure exactitude.
+
+Le préprint *Beyond Plain MCP* confirme l'intérêt potentiel du pattern dans un autre harness et montre
+que la documentation du format des retours d'outils influe sur le succès. Ce n'est pas une évaluation
+de Claude Code. Les chiffres de l'article Anthropic sur le code execution avec MCP et ceux du
+programmatic tool calling de l'API ne doivent pas non plus être transposés directement au CLI.
+
+Pour ton bake-off Scala, compare **le même modèle / effort, commit, permissions et MCP, Code Mode off vs on** :
+cartographie d'usages, investigation multi-modules, triage CI, patch borné et review. Mesure les appels outils,
+tokens input/cache/output, quota ou coût réel, temps humain jusqu'au merge, exactitude des preuves, tests
+passants et scope du diff. Inclure les échecs et reprises dans le coût par changement accepté. Une différence
+de tokens sans amélioration du résultat n'autorise pas davantage d'autonomie. Code Mode reste un profil
+optionnel pour les tâches tool-heavy tant que le gain n'est pas établi sur tes dépôts.
 
 #### Arbre de décision : continuer vs handoff + session fraîche vs `/compact`
 
@@ -5643,6 +5731,17 @@ Modèle cher seulement quand l’erreur coûterait cher.
   https://support.claude.com/en/articles/14554000-claude-code-power-user-tips
 * Anthropic Claude Code — release 2.1.283 : `/doctor prompt-audit` ; 2.1.286 : durcissement de `--bare` :
   https://github.com/anthropics/claude-code/releases
+* Anthropic — Claude Code Code Mode : activation, compatibilité, permissions, hooks `REPL` et reprise :
+  https://code.claude.com/docs/en/code-mode
+* Anthropic — Claude Code changelog : évolution de Code Mode, correctifs de permissions et de reprise :
+  https://code.claude.com/docs/en/changelog
+* Anthropic — Code execution with MCP et programmatic tool calling (API, distinct du CLI) :
+  https://www.anthropic.com/research/code-execution-with-mcp
+  https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling
+* Bicameral AI — Claude Code Code Mode Benchmark : méthodes, transcripts, coût et exactitude par modèle et tâche :
+  https://github.com/Bicameral-AI/claude-code-mode-benchmark
+* Beyond Plain MCP: Do Decision Models and Code Mode Make Tool Use Cheaper and Faster? (préprint) :
+  https://arxiv.org/abs/2611.19123
 * Qwen Code — release 0.24.7 : lazy loading des deferred tools, structured recall et durable workspaces :
   https://github.com/QwenLM/qwen-code/releases/tag/v0.24.7
 * Qwen Code — Resident Context Cost et `tools.eager` :
