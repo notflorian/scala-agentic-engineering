@@ -2,6 +2,10 @@ title: Scala Agentic Engineering
 description: Documentation for senior Scala developers using LLMs.
 url: https://notflorian.github.io
 baseurl: /scala-agentic-engineering
+analytics:
+  origin: https://notflorian.github.io
+  container: GTM-T9VJVR9S
+  measurement: G-RSWG8SZLRK
 repository_url: https://github.com/notflorian/scala-agentic-engineering
 source_url: https://github.com/notflorian/scala-agentic-engineering/blob/main/guide.md
 theme: just-the-docs

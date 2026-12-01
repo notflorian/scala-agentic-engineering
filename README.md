@@ -63,3 +63,9 @@ Add the project as a URL-prefix property in [Google Search Console](https://supp
 Submit the [XML sitemap](https://notflorian.github.io/scala-agentic-engineering/sitemap.xml) to both services. Use Google’s URL Inspection tool to check the selector and each localized homepage. [Brave Search’s URL submission form](https://search.brave.com/submit-url) can request a crawl of individual public pages. These URLs use the default GitHub Pages address; replace them with the custom domain once one is configured.
 
 Crawlers read `robots.txt` at the host root. A root deployment publishes it with a sitemap reference. The GitHub Pages project is served under a path prefix, so its sitemap can be submitted directly through the webmaster tools or advertised in a `robots.txt` managed at the host root.
+
+### Google Analytics
+
+The production site uses the Google tag container configured in `site/_config.yml`. It loads after a visitor accepts audience measurement. The choice applies across language editions and can be changed through the analytics settings. Custom-domain builds omit the consent controls and tag loader. Local previews keep them, but `analytics.js` exits on any origin other than the production one.
+
+After deployment, test an initial visit and a refusal in a fresh browser session. Neither should load the Google tag. Then accept measurement and check the page view in the guide's GA4 Realtime report. The Web stream controls enhanced measurement. The Search Console verification tag in `site/index.html` works independently of the visitor’s choice.

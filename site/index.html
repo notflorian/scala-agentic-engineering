@@ -8,6 +8,7 @@ permalink: /
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="PUP5lE2mTaQ4WcS31RJoRPbvDzJsKy4T_thcKI6mbf4">
   <title>{{ site.title | escape }}</title>
   <meta name="description" content="{{ labels.description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
@@ -28,6 +29,8 @@ permalink: /
         {% endfor -%}
       </ul>
     </nav>
+    {% include analytics-preferences.html %}
   </main>
+  {% include analytics-consent.html %}
 </body>
 </html>

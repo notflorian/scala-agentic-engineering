@@ -6,7 +6,7 @@ site_url=${PAGES_URL:-https://notflorian.github.io}
 baseurl=${PAGES_BASEURL-/scala-agentic-engineering}
 
 python3 -m unittest discover -s tests
-node --test tests/search.test.js
+node --test tests/*.test.js
 
 # Stage each build from scratch so renamed or removed files cannot survive it.
 source_dir="$(mktemp -d "${TMPDIR:-/tmp}/scala-docs.XXXXXXXX")"

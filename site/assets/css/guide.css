@@ -777,3 +777,21 @@ html:has(#local-search[open]) { overflow: hidden; }
   .prose pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .prose .code-header { break-after: avoid; }
 }
+
+.analytics-settings { margin-block-start: var(--space-4); }
+.analytics-consent {
+  position: fixed;
+  z-index: 20;
+  inset: auto var(--gutter) var(--space-4);
+  max-width: 39rem;
+  max-height: 75vh;
+  overflow: auto;
+  margin-inline: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--control-line);
+  border-radius: var(--panel-radius);
+  background: var(--raised);
+  box-shadow: var(--panel-shadow);
+}
+.analytics-consent h2 { font-size: 1.125rem; }
+.analytics-consent p { margin-block: 0 var(--space-3); font-size: var(--ui-size); }

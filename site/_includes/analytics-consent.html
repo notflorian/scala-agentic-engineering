@@ -1,0 +1,13 @@
+{% if site.url == site.analytics.origin -%}
+<aside id="analytics-consent" class="analytics-consent" aria-labelledby="analytics-title"
+  data-origin="{{ site.analytics.origin | escape }}" data-path="{{ '/' | relative_url | escape }}"
+  data-container="{{ site.analytics.container | escape }}" data-measurement="{{ site.analytics.measurement | escape }}" hidden>
+  <h2 id="analytics-title">{{ labels.analytics.title | escape }}</h2>
+  <p>{{ labels.analytics.description | escape }} <a href="https://policies.google.com/privacy?hl={{ page.lang }}">{{ labels.analytics.privacy | escape }}</a></p>
+  <div class="home-actions">
+    <button class="action-secondary" type="button" id="analytics-reject">{{ labels.analytics.reject | escape }}</button>
+    <button class="action-secondary" type="button" id="analytics-accept">{{ labels.analytics.accept | escape }}</button>
+  </div>
+</aside>
+<script src="{{ '/assets/js/analytics.js' | relative_url }}" defer></script>
+{% endif -%}
