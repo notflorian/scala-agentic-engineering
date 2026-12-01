@@ -33,7 +33,7 @@ function run({ hostname = origin, stored, cookies = "" } = {}) {
   };
   const window = { addEventListener(event, callback) { this[event] = callback; } };
   vm.runInNewContext(source, {
-    document, window, location: { origin: hostname },
+    document, window, location: { origin: hostname, hostname: new URL(hostname).hostname },
     localStorage: {
       getItem: (key) => key === storageKey ? stored : undefined,
       setItem: (key, value) => writes.set(key, JSON.parse(value))
@@ -77,7 +77,7 @@ test("loads the requested tag once, with analytics consent only", () => {
 test("restores valid consent and lets visitors withdraw", () => {
   const page = run({
     stored: JSON.stringify({ choice: "accepted", expires: Date.now() + 1000 }),
-    cookies: "scala_docs_ga=123; scala_docs_ga_RSWG8SZLRK=456; _ga=789"
+    cookies: "_ga=123; _ga_RSWG8SZLRK=456; scala_docs=789"
   });
   assert.equal(page.panel.hidden, true);
   assert.equal(page.scripts.length, 1);
@@ -85,8 +85,12 @@ test("restores valid consent and lets visitors withdraw", () => {
   assert.equal(page.panel.hidden, false);
   page.elements.get("reject").click();
   assert.equal(page.window["ga-disable-" + measurement], true);
-  assert.equal(page.deletedCookies.length, 2);
-  assert.ok(page.deletedCookies.every((cookie) => cookie.startsWith("scala_docs_") && cookie.includes("Path=" + path)));
+  assert.deepEqual(page.deletedCookies, [
+    "_ga=; Max-Age=0; Path=/",
+    "_ga=; Max-Age=0; Path=/; Domain=notflorian.github.io",
+    "_ga_RSWG8SZLRK=; Max-Age=0; Path=/",
+    "_ga_RSWG8SZLRK=; Max-Age=0; Path=/; Domain=notflorian.github.io"
+  ].map((cookie) => cookie + "; Secure; SameSite=Lax"));
   const expired = run({ stored: JSON.stringify({ choice: "accepted", expires: Date.now() - 1 }) });
   assert.equal(expired.panel.hidden, false);
   assert.equal(expired.scripts.length, 0);

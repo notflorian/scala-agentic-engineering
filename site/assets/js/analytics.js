@@ -6,7 +6,6 @@
   const settings = document.getElementById("analytics-settings");
   const accept = document.getElementById("analytics-accept");
   const reject = document.getElementById("analytics-reject");
-  const cookiePrefix = "scala_docs";
   const storageKey = "analytics-consent:" + path;
   const maxAge = 180 * 24 * 60 * 60;
   const disable = "ga-disable-" + measurement;
@@ -48,11 +47,6 @@
     });
     window.gtag("consent", "update", { analytics_storage: "granted" });
     window.gtag("set", {
-      cookie_prefix: cookiePrefix,
-      cookie_path: path,
-      cookie_domain: "none",
-      cookie_expires: maxAge,
-      cookie_update: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
     });
@@ -70,8 +64,11 @@
     if (loaded) window.gtag("consent", "update", { analytics_storage: "denied" });
     for (const cookie of document.cookie.split(";")) {
       const name = cookie.trim().split("=")[0];
-      if (name === cookiePrefix + "_ga" || name.startsWith(cookiePrefix + "_ga_")) {
-        document.cookie = name + "=; Max-Age=0; Path=" + path + "; Secure; SameSite=Lax";
+      // The Tag Manager container writes Google's default cookies on the host root.
+      if (name === "_ga" || name.startsWith("_ga_")) {
+        for (const domain of ["", "; Domain=" + location.hostname]) {
+          document.cookie = name + "=; Max-Age=0; Path=/" + domain + "; Secure; SameSite=Lax";
+        }
       }
     }
   }
