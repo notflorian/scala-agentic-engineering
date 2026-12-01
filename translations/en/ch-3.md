@@ -557,7 +557,7 @@ If GLM becomes a weekly tool or delivers a measurable gain on a class of tasks, 
 <!-- section: s-14 -->
 #### The rest of the cluster (for context, not to adopt everything)
 
-`MiniMax M3` (June 2026) is the first open-weight model to combine frontier coding, 1M context, *and* native multimodality (top open-weight model on SWE-bench Pro at 59.0 before GLM‑5.2). `DeepSeek V4` comes as V4 Pro and V4 Flash (≈ $0.14/$0.28 /M), unbeatable on cost versus long context for bulk triage. None of them is “best everywhere”: the mid-2026 open-weight scene is a tight cluster where the right choice depends on the task and price, not on a global ranking.
+`MiniMax M3` (June 2026) is the first open-weight model to combine frontier coding, 1M context, *and* native multimodality (top open-weight model on SWE-bench Pro at 59.0 before GLM‑5.2). `DeepSeek V4` comes as V4 Pro and V4 Flash (≈ $0.14/$0.28 /M), unbeatable on cost-to-long-context ratio for bulk triage. None of them is “best everywhere”: the mid-2026 open-weight scene is a tight cluster where the right choice depends on the task and price, not on a global ranking.
 
 <!-- section: s-15 -->
 #### Two caveats to keep in mind
@@ -944,7 +944,7 @@ are shown in the console. A longer experimental context and image inputs exist u
 the router's default. `jev-latest` points to `jev-1.14.0`: **pin the version** as soon as you calibrate thresholds,
 because a distribution shift can invalidate risk thresholds.
 
-> **OpenAI Decisions API.** The `POST /v1/decisions` endpoint, now generally available on `gpt-6-luna`, with
+> **OpenAI Decisions API.** The `POST /v1/decisions` endpoint is now generally available on `gpt-6-luna`, with
 > typed `predicate`, `choice`, and `score` answers. Up to **400 questions** can share the same input; text,
 > images, and structured data are supported depending on the field. Standard price: **$0.10/M input tokens**, **$0.01/M
 > cached input tokens read**, no output billing; cache writes, long inputs, and regional processing
