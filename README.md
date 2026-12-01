@@ -66,6 +66,6 @@ Crawlers read `robots.txt` at the host root. A root deployment publishes it with
 
 ### Google Analytics
 
-The production site uses the Google tag container configured in `site/_config.yml`. It loads after a visitor accepts audience measurement. The choice applies across language editions and can be changed through the analytics settings. Local and custom-domain preview builds omit the consent controls and tag loader.
+The production site uses the Google tag container configured in `site/_config.yml`. It loads after a visitor accepts audience measurement. The choice applies across language editions and can be changed through the analytics settings. Custom-domain builds omit the consent controls and tag loader. Local previews keep them, but `analytics.js` exits on any origin other than the production one.
 
 After deployment, test an initial visit and a refusal in a fresh browser session. Neither should load the Google tag. Then accept measurement and check the page view in the guide's GA4 Realtime report. The Web stream controls enhanced measurement. The Search Console verification tag in `site/index.html` works independently of the visitor’s choice.

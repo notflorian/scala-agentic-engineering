@@ -32,7 +32,10 @@
   }
 
   function startAnalytics() {
-    if (loaded) return;
+    if (loaded) {
+      window.gtag("consent", "update", { analytics_storage: "granted" });
+      return;
+    }
     loaded = true;
     window[disable] = false;
     window.dataLayer = window.dataLayer || [];
@@ -54,6 +57,7 @@
       allow_ad_personalization_signals: false
     });
     window.gtag("js", new Date());
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
 
     const script = document.createElement("script");
     script.async = true;
@@ -63,6 +67,7 @@
 
   function stopAnalytics() {
     window[disable] = true;
+    if (loaded) window.gtag("consent", "update", { analytics_storage: "denied" });
     for (const cookie of document.cookie.split(";")) {
       const name = cookie.trim().split("=")[0];
       if (name === cookiePrefix + "_ga" || name.startsWith(cookiePrefix + "_ga_")) {
