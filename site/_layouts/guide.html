@@ -44,6 +44,11 @@ layout: table_wrappers
         {% if chapter.id == "home" -%}
           {% include guide-home.html %}
         {% else -%}
+          {% assign last_checked = site.data.last_checked[page.translation_key] -%}
+          {% if last_checked -%}
+            {% capture checked_time %}<time datetime="{{ last_checked }}">{{ last_checked }}</time>{% endcapture -%}
+            <p class="last-checked">{{ labels.last_checked | escape | replace: "%date%", checked_time }}</p>
+          {% endif -%}
           <article id="guide-text" class="prose"
             data-copy="{{ labels.copy | escape }}" data-copied="{{ labels.copied | escape }}"
             data-copy-error="{{ labels.copy_error | escape }}" data-code="{{ labels.code | escape }}"

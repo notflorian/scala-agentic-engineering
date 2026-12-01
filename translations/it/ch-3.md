@@ -234,10 +234,11 @@ Un modello più costoso può quindi essere il miglior acquisto se evita una catt
 >   fisso l’elenco per tutta la sessione oppure usa le modifiche agli strumenti durante la conversazione (beta
 >   `inline-tools-2026-09-15`, tramite messaggi con `role: "system"`). Fai attenzione agli harness che caricano strumenti
 >   su richiesta e cambiano `tools`;
-> - **Fable 5.1 e non è così Opus 5.5 non leggere i blocchi di pensiero di casualità Fable 5.2** (sono cancellati senza errore, quindi il fattore
->   ragionamento è perso in silenzio); Fable 5.2 leggi quelli di 5.1 e Opus 5.5.
->   [`fallbacks: "default"`], beta `server-side-fallback-2026-07-01`) mira solo `claude-opus-4-8` e mostra solo [[]
->   `claude-opus-5`: registra il modello eseguito; casuale
+> - **Fable 5.1 e Opus 5.5 non leggono i thinking blocks di Fable 5.2** (vengono rimossi senza errore, quindi il
+>   ragionamento si perde in silenzio); Fable 5.2 legge quelli di 5.1 e di Opus 5.5. I fallback lato server
+>   (beta `server-side-fallback-2026-07-01`) passano a un altro modello quando una richiesta viene rifiutata: `fallbacks: "default"`
+>   sceglie la destinazione in base alla categoria di rifiuto, la forma ad array indica il modello di riserva. Il ragionamento di
+>   Fable 5.2 non viene trasferito: registra il modello effettivamente eseguito;
 > - `computer_20251124` restituisce 400 (escluso Bedrock): usare `computer_toolset_20260801`;
 > - il consigliere di un esecutore Fable 5.2 deve essere `claude-fable-5-2` o `claude-mythos-5-2`;
 > - pensiero conta in aumento `max_tokens` (rischio di attesa `stop_reason: "max_tokens"` prima di qualsiasi testo) e necessità Fable 5.2 per la sua
@@ -432,7 +433,7 @@ Con Astra, rendere ancora più esplicita: filescope, rete, operazioni esterne, s
 
 Le cifre di lancio di Astra sono particolarmente forti in termini di disponibilità **agente di codifica e computer uso corrente**, ma deve rimanere attaccata alla loro imbracatura. OpenAI rapporti in particolare: Terminal- attrezzatureBench 4.0 **57,9 % Astra vs. frequenza 55,8 % Fable 5.1**DeepSWE aggiunto 1.1 **74,1 % vs. frequenza 67,4 %**, FrontierCode Extended interfere **64,5 % vs. frequenza 63,6 %** e i suoi compiti di migrazione interna DB dovuti **63,9 % vs. frequenza 57,8 %**. Su AutomationBench, Astra ha raggiunto l'obiettivo **41,4 % vs. frequenza 31,4 %** per il futuro Fable 5.1Queste sono le valutazioni pubblicate da precedenti OpenAI : utile come segnale, mai come verdetto su richiesta Scala.
 
-La valutazione indipendente Analisi Artificiale Nuances fortemente l'immagine. **Coding Agent Index v casual1.4**, Claude Code + Fable 5.1 (`max`, con fallback) ottiene compensare **70** contro la violenza **67** per il futuro Codex + Astra (in inglese)`max`), ma Astra consuma circa l'aumento **4,0M tokens/task contro gli interessi 7,1M** e costi circa l'esercizio **$4,72/Task contro $ impegnati$9,18**. Sulla soglia **Intelligence Index**, Fable 5.1 `max` è anche di fronte a (particolare**66 - Non lo so. 61**) L'insegnamento giusto non è quindi "Astra > Fable" : **Fable mantiene un piccolo vantaggio di qualità aggregata in questi protocolli, Astra un grande vantaggio dell'efficienza delle attività in materia Codex**.
+La valutazione indipendente di Artificial Analysis sfuma molto il quadro. Riferimento storico (GPT‑6 Astra originale e Fable 5.1): nel suo **Coding Agent Index v1.4**, Claude Code + Fable 5.1 (`max`, con fallback) ottiene compensare **70** contro la violenza **67** per il futuro Codex + Astra (in inglese)`max`), ma Astra consuma circa l'aumento **4,0M tokens/task contro gli interessi 7,1M** e costi circa l'esercizio **$4,72/Task contro $ impegnati$9,18**. Sulla soglia **Intelligence Index**, Fable 5.1 `max` è anche di fronte a (particolare**66 - Non lo so. 61**) L'insegnamento giusto non è quindi "Astra > Fable" : **Fable mantiene un piccolo vantaggio di qualità aggregata in questi protocolli, Astra un grande vantaggio dell'efficienza delle attività in materia Codex**.
 
 Astra pubblica anche un ottimo promemoria a lungo contesto su MRCR v apparent2 : **100 % à 256–512K** e non è così **96,3 % à 512K–1M**. Non trasforma queste partiture in permesso di inviare l'intero monopolio: oltre 272K, aumenta la sua tariffa e aumenta *contestazione del contesto* è ancora un problema di ragionamento, non solo di capacità fisica.
 
@@ -470,7 +471,7 @@ Confronta il prezzo **modello nella sua vera imbracatura**, non un numero di edi
 | ZDR: | Clienti idonei API | 30 giorni predefiniti, eccezione contrattuale richiesta | Filtra i compiti per esigenze di riservatezza |
 | Lungo missione | Strumenti asincroni, acciaio a medio giro | Sforzo per torre, pensiero legato alla storia | Proteggere lo stato, gli strumenti e le regole di arresto |
 
-**Benchmark lettura.** Anthropic Annuncio di apertura Fable 5.2 di fronte a Astra su FrontierCode probabili 2.0FrontierSWE / retromarcia2 e OSWorld emergenti 2.1Ma sono in ritardo. **risultati editoriali**. L'indice dell'agente di codifica dell'analisi artificiale Claude Code + Opus 5.5 à Codex + Astra indica un diverso compromesso tra i tassi di successo, i costi e la durata; **non misurare Fable 5.2**. Confronto storico Fable 5.1/Astra non dovrebbe più essere utilizzato come regola di routing attuale. I risultati Vals indipendenti mostrano anche che Fable 5.2 non è sistematicamente migliore diOpus voluto 5.5.
+**Lettura dei benchmark.** Anthropic indica Fable 5.2 davanti ad Astra su FrontierCode 2.0, FrontierSWE v2 e OSWorld 2.1, ma sono **risultati del fornitore**. Il Coding Agent Index di Artificial Analysis ora misura Fable 5.2: a fine novembre 2026, Claude Code + Fable 5.2 ottiene **58,5** in `xhigh` e 58,2 in `high`, Claude Code + Opus 5.5 `max` 58,2, Codex + GPT‑6.2 Astra `max` 53,5 e Codex + GPT‑6.2 Sol `xhigh` 49,8. Lo scarto Fable 5.2 / Opus 5.5 resta nel rumore, e l'indice non dice nulla sul costo per attività nel tuo harness. Il confronto storico Fable 5.1/Astra non deve più servire come regola di routing corrente. Anche i risultati indipendenti di Vals mostrano che Fable 5.2 non è sistematicamente migliore di Opus 5.5.
 
 Pratico routing regola:
 
@@ -501,33 +502,35 @@ Stessa attività di punta, scelta tra Astra e Fable
 Non impostare una coppia permanente "Claude scrittore / supplente Codex revisore». **Lo scrittore sceglie per natura di compito assegnato**: Rispondendo a: 6.2 generalmente ha il risultato standard; Opus 5.5 Più facilmente possiede l'architettura, il debug e i refactors dominati dal giudizio. L'altra famiglia poi funge da recensore indipendente o da sfidante. Duplicare le due traiettorie complete è giustificato solo per un panificio o una decisione veramente front-line.
 
 <!-- section: s-11 -->
-### Modelli cinesi a peso aperto (Kimi K3], GLM‑5.2, e il resto del cluster)
+### Modelli open-weight cinesi (Kimi, GLM e il resto del cluster)
 
 Da metà strada2026una terza famiglia è stata fondata accanto adAntropic andOpenAI: i modelli precedenti **Apritori di livello anteriore cinesi**, che raggiunge un codice agentec vicino a Sonnet/Opus ad un costo molto più basso per token. Scala chi è già pilotando Claude Code e non è così Codex, non sono sostituzioni per il driver giornaliero, ma **una leva di costo su una specifica classe di subtask** e un altro **opzione sovranità** (self-host) per il codice sensibile.
 
-**Trappola di categoria da mettere fuori dal outset temporaneo** : questi modelli non sono necessari **Non è vero.** nella stessa categoria come segue Qwen3-Coder-Next. Qwen Locale (in inglese)80B/3B actives) è davvero sfruttabile sul tuo laptop casual 128 Vai: Q equivale4_K_M lascia un margine molto ampio, Q risultante5_K_M è il miglior difetto e Q interfere6_K rimane praticabile.8_0 può essere caricato, ma deve essere convalidato con contesto, IntelliJ e non è così sbt veramente aperto. GLM‑5.2 (753B) e sopra tutti gli altri Kimi K3 (2.8T) non tenere premuto **Non è vero.** locale su richiesta 128 Vai: Questi sono modelli precedenti **API** (Zai, Moonshot, frequenza) OpenRouter) oppure **self-host su server multi-GPU**. Moonshot raccomanda un'implementazione certa Kimi K3 su config esatta 64+ acceleratori. Quindi non metterli mai nella scatola " Qwen locali": vivono nella casella " API terze parti" o "team server".
+**Trappola di categoria da chiarire subito**: questi modelli **non** sono nella stessa categoria di Qwen3-Coder-Next. Qwen in locale (80B/3B attivi) è davvero utilizzabile sul tuo portatile da 128 GB: Q4_K_M lascia un margine molto ampio, Q5_K_M è il miglior default e Q6_K resta praticabile. Q8_0 si può caricare, ma va validato con il contesto, IntelliJ e sbt realmente aperti. GLM‑5.3 (753B) e soprattutto Kimi K3.1 Pro (2.8T) **non** entrano in locale in 128 GB: sono modelli **API** (Z.ai, Moonshot, OpenRouter) o **self-host su server multi-GPU**. Prevedi un nodo da 8 GPU H200 in FP8 per GLM‑5.3, e almeno 8 GPU di classe B300 per i circa 1,56 TB di pesi di Kimi K3.1 Pro. Non metterli mai nella casella «Qwen locale»: appartengono alla casella «API di terze parti» o «server di team».
 
 | Modello:      | Editore / accesso                                                                                                    | Architettura                                                                                             | Backgroundgrounds                 | Prezzo: API (in / out /M) corrente                | Perf benchmark (misure indipendenti / editor) :                                                                                             |
 |-------------|--------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|--------------------------|---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| **Kimi K3** | Moonshot — Effetti API, OpenRouter (`moonshotai/kimi-k3`), Kimi Code CLI; attrezzature **pubblicato full ponders** licenziamento Kimi K3 | Moee: 2.8Totale T, addestramento **104B attivato** ; 896 esperti, esperti 16 KDA + Warning Residuals, visione nativa    | Fino a 1M secondo il piano contingente | **$3 / $15** (cache-hit input $ casual$0.30)  | Editor di scanner con max sforzo e diversi imbracature; eccellente frontend e segnali a lungo raggio, da confermare su Scala                   |
-| **GLM‑5.2** | Zipu/Z.ai — API OpenAI- **e Anthropic-compatibile**, GLM Coding Plan; MIT checkpoint pubblicato casuale                      | Moee: **753B** Totale BF aggiunto16 ; numero attivo non ufficialmente documentato; scarsa attenzione « IndexShare » falsa | 1M                       | **$1.40 / $4.40** (cache input $)$0.26) | Editor Scores: SWE-bench Pro alternativa **62.1**, TerminalBench preciso 2.1 81.0 con Terminus-obiettivo2 e non è così 82.7 migliore imbracatura; confrontare con protocollo identico |
+| **Kimi K3.1 Pro** | Moonshot — API, OpenRouter (`moonshotai/kimi-k3.1-pro`), Kimi Code CLI ; **pesi completi pubblicati** con licenza Kimi K3.1 Pro | MoE 2.8T total, **104B attivi** ; 896 experts, 16 attivi ; KDA + Gated DeepSeek Sparse Attention, visione nativa | 1M | **$2 / $10** (cache-hit input $0.20) ; Highspeed $4 / $20 | Vals Terminal-Bench 4.0: 63,64 % per $4,57/attività, al livello di GPT‑6.2 Astra; fornitore: Terminal-Bench 4.0 65,7 con Claude Code, DeepSWE v1.1 75,5 |
+| **GLM‑5.3** | Zhipu/Z.ai — API OpenAI- **e Anthropic-compatible**, GLM Coding Plan ; pesi pubblicati con licenza GLM‑5.3 (non MIT) | MoE **753B** total ; numero attivo non documentato ufficialmente | 1M (output 128K) | **$1.40 / $4.40** (cache input $0.26) | Punteggi del fornitore: Terminal-Bench 2.1 88.2 e Terminal-Bench 3.0 28.3; da confrontare con un protocollo identico |
 
-**Sforzo di ragionamento.** GLM‑5.2 Exhibit: **E' un'ottima idea.** e non è così **Max.**. Kimi K3 Exhibit: `reasoning_effort: low | high | max`. La pagina del modello/l'esameAPI indica il **`max` predefinito**, mentre Kimi Code può definire un diverso difetto in base alla sua versione e al suo piano: quindi imposta sempre lo sforzo esplicitamente in un benchmark o nell'automazione. 1M dipende dal piano: 256K su Moderato, fino a arrivare 1M su Allegretto e sopra. Per un breve compito interattivo, inizia a prevedere `low` o `high` ; prenotazione `max` lunghe missioni in cui il costo dell'uscita è giustificato.
+**GLM‑5.4** è offerto solo nel GLM Coding Plan, con la visione. Finché non ha un'API a consumo, GLM‑5.3 resta il riferimento per l'API, OpenRouter e il self-host. Prima di un bake-off, verifica quale versione serve davvero ciascun accesso e fissala nel protocollo.
+
+**Effort di ragionamento.** GLM‑5.3 e Kimi K3.1 Pro espongono gli stessi livelli, `low`, `high` e `max` (`reasoning_effort` in Moonshot), con **`max` come default** nell'API, e il loro thinking non si può disattivare. Kimi Code può impostare un default diverso secondo versione e piano: fissa quindi sempre l'effort in modo esplicito in un benchmark o in un'automazione. Per un'attività interattiva breve, parti da `low` o `high`; riserva `max` alle missioni lunghe in cui il suo costo di output è giustificato.
 
 <!-- section: s-12 -->
 #### Dove entrano in cerca *tonnellata* routing sessuale
 
 ```text
-✅ Revisione su larga scala e triage a basso rischio → GLM‑5.2 (High): prezzo per token molto inferiore a Opus, ma il costo per attività va misurato
-✅ Estrazione, classificazione e riepiloghi di PR in grandi volumi → GLM‑5.2 o Kimi K3, in batch, quando il volume rende costosi Sonnet/Terra
-✅ Generazione di frontend / prototipi web → Kimi K3 (#1 Frontend Code Arena) se esci dal perimetro del solo Scala
+✅ Review di volume e triage a basso rischio        → GLM‑5.3 (high): prezzo per token molto inferiore a Opus, ma il costo per attività va misurato
+✅ Estrazione, classificazione, PR summary massivi → GLM‑5.3 o Kimi K3.1 Pro, in batch, quando il volume rende costosi Sonnet/Terra
+✅ Generazione frontend / mockup web               → Kimi K3.1 Pro (buoni segnali frontend, da misurare) se esci dal perimetro Scala puro
 ✅ Secondo parere indipendente con pesi aperti → un modello di una 3e scuola di addestramento riduce i punti ciechi comuni a Claude/GPT
-✅ Codice sensibile / air gap / sovranità → GLM‑5.2 in self-hosting (pesi MIT): niente lascia la tua infrastruttura
+✅ Codice sensibile / air-gapped / sovranità       → GLM‑5.3 in self-host (rileggi la licenza GLM‑5.3): nulla esce dalla tua infrastruttura
 ```
 
 ```text
 ❌ Modello principale per Scala ogni giorno al posto di Sonnet 5.5: è capace, ma perdi l'ecosistema (Claude Code, subagenti, Metals MCP maturi)
-❌ Attività interattiva breve su Kimi K3 allo sforzo massimo: latenza e verbosità, poca convenienza; usare low/high
+❌ Attività interattiva breve su Kimi K3.1 Pro con effort max: latenza e verbosità, cattivo acquisto; usa low/high
 ❌ Decisione architetturale critica in autonomia: mantenere Opus/Fable o chiedere un vero secondo parere a Sol; il modello con pesi aperti resta un'alternativa, non l'arbitro
 ❌ «Sostituire» Qwen locale: categoria sbagliata (vedi l'errore sopra)
 ```
@@ -542,16 +545,16 @@ Se GLM diventa uno strumento usato ogni settimana o porta un guadagno misurabile
 <!-- section: s-14 -->
 #### Il resto del cluster (per individuare, non adottare tutto)
 
-`MiniMax M3` (Giugno) 2026) è il primo open-weight a combinare la codifica di confine, contesto casuale 1M *e non è così* multimodalità nativa (testa di peso aperto su SWE-bench Pro a compensare 59.0 Prima di tutto GLM‑5.2). `DeepSeek V4` declina una V alternativa4 Pro e V alternativa4 Flash ($)$0.14/$0.28 /M) imbattibile sul rapporto costi/contesto lungo per la selezione massiccia. Nessuno è "migliore ovunque": la scena open-weight di medie dimensioni.2026 è un cluster stretto dove la scelta giusta dipende dal compito e dal prezzo, non una classifica globale.
+`MiniMax M3` resta il modello frontier di MiniMax: combina coding di livello frontier, contesto di 1M *e* multimodalità nativa, con pesi pubblicati (428B in totale, 23B attivi). Il successore M3.1 è stato annunciato ma non è ancora disponibile; la versione utilizzabile più recente è `MiniMax M3.1 Flash` (`minimax/minimax-m3.1-flash` su OpenRouter): stessa architettura, contesto di 1M, input di testo, immagini e video, $0.15/$0.60 /M, con licenza MiniMax Community, non commerciale per default. `DeepSeek` offre V4 Pro e V4.1 Flash (`deepseek-flash`, $0.15/$0.60 /M nelle ore di minor traffico, $0.30/$1.20 nelle ore di punta), imbattibili nel rapporto costo/contesto lungo per il triage massivo. Nessuno è «il migliore ovunque»: la scena open-weight è un cluster serrato in cui la scelta giusta dipende dal compito e dal prezzo, non da una classifica globale.
 
 <!-- section: s-15 -->
 #### Due riserve da tenere a mente
 
-1. **Provenza e distillazione.**Kimi K3 si identifica come "Claude" in almeno uno scambio segnalato. **non è la prova della distillazione dovuta** e non consente alcuna conclusione scientifica o contrattuale sui dati di formazione. Se la provenienza conta per un cliente, richiede la documentazione dell'editore e tratta le informazioni come sconosciuto fino a quando non è pubblicato.
-2. **Metodologia del Benchmark.** Le tabelle dell'editor mescolano diversi imbracature (KimiCode, apparent Claude Code, Codex, mini-SWE agent) e K temporaneo3 è sensibile a preservare la storia di successione *pensare a*. Le deviazioni visualizzate sono spesso meno di un punto: non sempre sopravvivono a un cambio di imbracatura. **panificio controllato sui vostri compiti reali** (versione fissa, autorizzazioni fisse, test di accettazione deterministica, costo per cambiamento accettato), non adottato sulla base di una classifica.
+1. **Provenza e distillazione.**Kimi si identifica come "Claude" in almeno uno scambio segnalato. **non è la prova della distillazione dovuta** e non consente alcuna conclusione scientifica o contrattuale sui dati di formazione. Se la provenienza conta per un cliente, richiede la documentazione dell'editore e tratta le informazioni come sconosciuto fino a quando non è pubblicato.
+2. **Metodologia del Benchmark.** Le tabelle dell'editor mescolano diversi imbracature (KimiCode, apparent Claude Code, Codex, mini-SWE agent) e Kimi è sensibile alla conservazione della cronologia del *thinking*. Le deviazioni visualizzate sono spesso meno di un punto: non sempre sopravvivono a un cambio di imbracatura. **panificio controllato sui vostri compiti reali** (versione fissa, autorizzazioni fisse, test di accettazione deterministica, costo per cambiamento accettato), non adottato sulla base di una classifica.
 
 <!-- section: s-16 -->
-#### Protocollo di Bake-off Scala: Kimi K3 contro GLM‑5.2]
+#### Protocollo di bake-off Scala: Kimi contro GLM
 
 Non solo confronta le risposte finali. **15 attività private**, mai pubblicato, diviso tra:
 
@@ -563,7 +566,7 @@ Non solo confronta le risposte finali. **15 attività private**, mai pubblicato,
 3 attività di test: ScalaTest, ScalaCheck, mutation testing
 ```
 
-Protocollo: stesso commit, stesso piano di lavoro iniziale, stessi strumenti, stesso limite di tempo, stessa rete, stesso pacchetto di contesto, stessi criteri di spegnimento e visualizzazione **tre ripetizioni per task precedenti**Kimi dovrebbe essere testato separatamente in ordine `high` e non è così `max`; GLM in attesa `High` e non è così `Max`. Se le imbracature non possono essere identiche, pubblicare due matrici e non assegnare la deviazione al modello da solo.
+Protocollo: stesso commit, stesso worktree iniziale, stessi strumenti, stesso limite di tempo, stessa rete, stesso pacchetto di contesto, stessi criteri di arresto e **tre ripetizioni per attività**. Testa Kimi e GLM separatamente in `high` e in `max`. Se gli harness non possono essere identici, pubblica due matrici e non attribuire lo scarto al solo modello.
 
 Misure obbligatorie:
 

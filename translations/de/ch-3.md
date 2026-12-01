@@ -234,10 +234,11 @@ Ein teureres Modell kann daher der beste Kauf sein, wenn es eine schlechte Erfor
 >   die Werkzeugliste für die Sitzung oder ändere die Werkzeuge im Gespräch (Beta
 >   `inline-tools-2026-09-15` über Nachrichten mit `role: "system"`). Achte auf Harnesses, die Werkzeuge
 >   bei Bedarf laden und `tools` ändern;
-> - **Fable 5.1 und Opus 5.5 Lesen Sie nicht die Thinking Blocks Fable 5.2** (sie werden fehlerfrei gelöscht, so dass die
->   Denken ist in Stille verloren) ; Fable 5.2 liest die von 5.1 undOpus 5.5. Serverfallbacks
->   (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`) sind nur `claude-opus-4-8` und
->   `claude-opus-5`: protokolliert das ausgeführte Modell;
+> - **Fable 5.1 und Opus 5.5 lesen die Thinking Blocks von Fable 5.2 nicht** (sie werden ohne Fehler verworfen, das
+>   Denken geht also stillschweigend verloren); Fable 5.2 liest die von 5.1 und Opus 5.5. Serverseitige Fallbacks
+>   (Beta `server-side-fallback-2026-07-01`) wechseln bei einer Ablehnung auf ein anderes Modell: `fallbacks: "default"`
+>   wählt das Ziel nach Ablehnungskategorie, die Array-Form nennt das Ersatzmodell. Das Denken von
+>   Fable 5.2 wird nicht übernommen: protokolliere das tatsächlich ausgeführte Modell;
 > - `computer_20251124` ergibt 400 (außer Bedrock) : verwenden `computer_toolset_20260801` ;
 > - Der Advisor eines Vollstreckers Fable 5.2 muss `claude-fable-5-2` oder `claude-mythos-5-2` sein;
 > - Der Thinking zählt in `max_tokens` (Risiko von `stop_reason: "max_tokens"` vor allem Text) und Fable 5.2 hat seine
@@ -432,7 +433,7 @@ Diese Kapazitätserhöhung rechtfertigt keine zusätzliche Autonomie. Mit Astra,
 
 Die Astra-Startzahlen sind besonders stark in **coding agentique und computer use**, aber müssen an ihren Hebegurten festhalten. OpenAI Bericht insbesondere: Terminal-Bench 4.0 **57,9 % Astra vs. 55,8 % Fable 5.1**, DeepSWE 1.1 **74,1 % gegenüber 67,4 %**, FrontierCode Extended **64,5 % gegenüber 63,6 %** und seine internen Migrationsaufgaben DB **63,9 % gegenüber 57,8 %**. Auf AutomationBench erreicht Astra **41,4 % gegenüber 31,4 %** für Fable 5.1. Dies sind Bewertungen, die von OpenAI : nützlich als Signal, nie als Urteil über Scala.
 
-Die unabhängige Bewertung Artificial Analysis nährt die Tabelle stark. **Coding Agent Index v1.4**, Claude Code + Fable 5.1 (`max`, mit Fallback) erhält **70** gegen **67** für Codex + Astra (`max`), aber Astra verbraucht etwa **4,0M tokens/Aufgabe gegen 7,1M** und kostet ungefähr **$4,72/Aufgabe gegen $9,18**. über die **Intelligence Index**, Fable 5.1 `max` ist auch vor (**66 vs. 61**) Die gute Lehre ist daher nicht ✓ Astra > Fable ✓: **Fable behält einen kleinen Qualitätsvorteil in diesen Protokollen zusammen, Astra einen großen Vorteil der Effizienz pro Aufgabe in Codex**.
+Die unabhängige Bewertung von Artificial Analysis relativiert das Bild deutlich. Historischer Bezugspunkt (ursprüngliches GPT‑6 Astra und Fable 5.1): in seinem **Coding Agent Index v1.4**, Claude Code + Fable 5.1 (`max`, mit Fallback) erhält **70** gegen **67** für Codex + Astra (`max`), aber Astra verbraucht etwa **4,0M tokens/Aufgabe gegen 7,1M** und kostet ungefähr **$4,72/Aufgabe gegen $9,18**. über die **Intelligence Index**, Fable 5.1 `max` ist auch vor (**66 vs. 61**) Die gute Lehre ist daher nicht ✓ Astra > Fable ✓: **Fable behält einen kleinen Qualitätsvorteil in diesen Protokollen zusammen, Astra einen großen Vorteil der Effizienz pro Aufgabe in Codex**.
 
 Astra veröffentlicht auch eine sehr gute lange Erinnerung auf MRCR v2 : **100 % à 256–512K** und **96,3 % à 512K–1M**. Verwandele diese Punkte nicht in die Erlaubnis, das ganze Monorepo zu senden: über 272K, sein Tarif steigt und die *Kontext rot* bleibt ein Problem der Argumentation, nicht nur der physischen Kapazität.
 
@@ -470,7 +471,7 @@ Vergleicht das **Modell in seinem tatsächlichen Harness**, nicht eine einzelne 
 | ZDR | Zugelassene Kunden API | 30 Standardtage, Vertragsausnahme erforderlich | Aufgaben filtern nach Vertraulichkeitsanforderungen |
 | Lange Dienstreisen | Async tools, mid-turn steering | Trick-Ermüdung, thinking in Verbindung mit der Geschichte | Schutz des Zustands, der Werkzeuge und der Abschaltungsregeln |
 
-**Lesen Sie die Benchmarks.** Anthropic Ankündigung Fable 5.2 vor Astra auf FrontierCode 2.0, FrontierSWE v2 und OSWorld 2.1, aber es sind **Editorergebnisse**. Der Coding Agent Index von Artificial Analysis Vergleich Claude Code + Opus 5.5 à Codex + Astra zeigt einen anderen Kompromiss zwischen Erfolgsquote, Kosten und Dauer an; **nicht messen Fable 5.2**. Historischer Vergleich Fable 5.1/Astra darf nicht mehr als aktuelle Routing-Regel dienen. Die unabhängigen Ergebnisse von Vals zeigen auch, dass Fable 5.2 ist nicht systematisch besser alsOpus 5.5.
+**Benchmarks lesen.** Anthropic sieht Fable 5.2 vor Astra auf FrontierCode 2.0, FrontierSWE v2 und OSWorld 2.1, aber das sind **Herstellerergebnisse**. Der Coding Agent Index von Artificial Analysis misst inzwischen Fable 5.2: Ende November 2026 erreicht Claude Code + Fable 5.2 **58,5** mit `xhigh` und 58,2 mit `high`, Claude Code + Opus 5.5 `max` 58,2, Codex + GPT‑6.2 Astra `max` 53,5 und Codex + GPT‑6.2 Sol `xhigh` 49,8. Der Abstand Fable 5.2 / Opus 5.5 liegt im Rauschen, und der Index sagt nichts über die Kosten pro Aufgabe in deinem Harness. Der historische Vergleich Fable 5.1/Astra darf nicht mehr als aktuelle Routing-Regel dienen. Auch die unabhängigen Ergebnisse von Vals zeigen, dass Fable 5.2 nicht systematisch besser ist als Opus 5.5.
 
 Praktische Routing-Regel:
 
@@ -501,33 +502,35 @@ Dieselbe echte Frontier-Aufgabe, Wahl zwischen Astra und Fable
 Legt kein permanentes Paar mehr fest  Claude writer / Codex review      .]**Der Writer wählt sich nach Aufgabenart**: Sol 6.2 besitzt in der Regel den Standardausgang ; Opus 5.5 besitzt die Architektur, das Debugging und die vom Urteil dominierten Refactors. Die andere Familie dient als unabhängiges Rezensions- oder Herausfordereren. Die Duplizierung der beiden kompletten Bahnen ist nur für ein Bake-off oder eine wirklich grenzende Entscheidung gerechtfertigt.
 
 <!-- section: s-11 -->
-### Seite Chinesische Open-Weight-Modelle (Kimi K3, GLM‑5.2, und der Rest des Clusters)
+### Chinesische Open-Weight-Modelle (Kimi, GLM und der Rest des Clusters)
 
 Seit Mitte2026, hat sich eine dritte Familie nebenAnthropic undOpenAI : Modelle **chinesische Grenzebene**, die eine Agentenkodierung in der Nähe von Sonnet/Opus zu sehr niedrigen Kosten pro Token erreichen. Scala der bereits fliegt Claude Code und CodexSie sind keine Ersatzleute des täglichen Treibers, aber **einen Kostenhebel für eine bestimmte Klasse von Unteraufträgen** und einer **Souveränitätsoption** (self-host) für den sensiblen Code.
 
-**Von Anfang an anzugebender Kategorie-Fall** : Diese Modelle sind **nicht** in derselben Kategorie wie Qwen3-Coder-Next. Qwen lokal (80B/3B Aktiv) ist wirklich auf deinem Laptop nutzbar 128 Go: Q4_K_M hinterlässt einen sehr großen Spielraum, Q5_K_M ist der beste Fehler und Q6_K bleibt lebensfähig. Q8_0 kann geladen werden, muss aber mit dem Kontext validiert werden; IntelliJ und sbt Die Kommission hat sich mit dem Vorschlag der Kommission befaßt, den die Kommission dem Rat vorgelegt hat. GLM‑5.2 (753B) und vor allem Kimi K3 (2.8T) nicht **nicht** lokal auf 128 Go: Dies sind Modelle **API** (Z.ai, Moonshot, OpenRouter) oder **Self-host auf Multi-GPU-Server**. Moonshot empfiehlt im Übrigen eine Einführung Kimi K3 auf konfigs von 64+ Beschleuniger. Lege sie daher nie in das Feld       ^ Qwen local: Sie leben im Feld ✓ API Drittanbieter oder Teamserver.
+**Kategorienfalle, die vorab benannt werden muss**: Diese Modelle gehören **nicht** in dieselbe Kategorie wie Qwen3-Coder-Next. Lokales Qwen (80B/3B aktiv) ist auf deinem 128-GB-Laptop wirklich nutzbar: Q4_K_M lässt sehr viel Spielraum, Q5_K_M ist der beste Standard und Q6_K bleibt praktikabel. Q8_0 lässt sich laden, muss aber mit tatsächlich geöffnetem Kontext, IntelliJ und sbt validiert werden. GLM‑5.3 (753B) und vor allem Kimi K3.1 Pro (2.8T) passen **nicht** lokal in 128 GB: Es sind **API**-Modelle (Z.ai, Moonshot, OpenRouter) oder **Self-Host auf einem Multi-GPU-Server**. Rechne mit einem Knoten aus 8 H200-GPUs in FP8 für GLM‑5.3 und mindestens 8 GPUs der B300-Klasse für die rund 1,56 TB Gewichte von Kimi K3.1 Pro. Steck sie also nie in die Schublade „lokales Qwen“: Sie gehören in die Schublade „Drittanbieter-API“ oder „Team-Server“.
 
 | Muster      | Editor / Zugriff                                                                                                    | Architektur                                                                                             | Hintergrund                 | Preis API (in / out /M)                | Perf-Reperte (unabhängige Maßnahmen / Editor)                                                                                             |
 |-------------|--------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|--------------------------|---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| **Kimi K3** | Moonshot ✓ API, OpenRouter (`moonshotai/kimi-k3`), Kimi Code CLI; **vollständiges Gewicht veröffentlicht** unter Lizenz Kimi K3 | MoE 2.8T insgesamt **104B aktiviert** ; 896 Sachverständige, 16 aktiviert; KDA + Achtung Residuals, natives Sehen    | Bis 1M nach Plan | **$3 / $15** (cache-hit input $0.30)  | Editor-Scores mit max. Anstrengung und mit mehreren Harness; ausgezeichnete frontend und langhorizontale Signale, zu bestätigen auf Scala                   |
-| **GLM‑5.2** | Zhipu/Z.ai API OpenAI- **und Anthropic-kompatibel**, GLM Coding Plan ; Checkpoint MIT veröffentlicht                      | MoE **753B** BF insgesamt16 ; Aktive Zahl nicht offiziell dokumentiert; Sparse passt  ✓ IndexShare | 1M                       | **$1.40 / $4.40** (input cache $0.26) | Editor-Scores: SWE-bench Pro **62.1**, Terminal-Bench 2.1 81.0 mit Endstation-2 und 82.7 beste Harness; Vergleich mit identischem Protokoll |
+| **Kimi K3.1 Pro** | Moonshot — API, OpenRouter (`moonshotai/kimi-k3.1-pro`), Kimi Code CLI ; **vollständige Gewichte veröffentlicht** unter der Kimi-K3.1-Pro-Lizenz | MoE 2.8T total, **104B aktiv** ; 896 experts, 16 aktiv ; KDA + Gated DeepSeek Sparse Attention, native Vision | 1M | **$2 / $10** (cache-hit input $0.20) ; Highspeed $4 / $20 | Vals Terminal-Bench 4.0: 63,64 % für $4,57/Aufgabe, auf dem Niveau von GPT‑6.2 Astra; Hersteller: Terminal-Bench 4.0 65,7 mit Claude Code, DeepSWE v1.1 75,5 |
+| **GLM‑5.3** | Zhipu/Z.ai — API OpenAI- **und Anthropic-compatible**, GLM Coding Plan ; Gewichte unter der GLM‑5.3-Lizenz veröffentlicht (nicht MIT) | MoE **753B** total ; aktive Anzahl offiziell nicht dokumentiert | 1M (Ausgabe 128K) | **$1.40 / $4.40** (cache input $0.26) | Herstellerwerte: Terminal-Bench 2.1 88.2 und Terminal-Bench 3.0 28.3; unter identischem Protokoll vergleichen |
 
-**Denkanstoß.** GLM‑5.2 stellt fest **Hoch** und **Max**. Kimi K3 stellt fest `reasoning_effort: low | high | max`. Die Vorlagenseite/API zeigt **`max` Standard**, während Kimi Code je nach Version und Plan einen anderen Fehler definieren kann: setzt daher immer explizit den Aufwand in einem Benchmark oder einer Automatisierung fest. 1M hängt vom Plan ab: 256K auf Moderno, bis 1M über Allegretto und darüber. Für eine kurze interaktive Aufgabe, beginnt bei `low` oder `high` ; Reserve `max` lange Dienstreisen, bei denen die Kosten für die Ausreise gerechtfertigt sind.
+**GLM‑5.4** gibt es nur im GLM Coding Plan, mit Vision. Solange es keine nutzungsbasierte API hat, bleibt GLM‑5.3 die Referenz für API, OpenRouter und Self-Host. Prüfe vor einem Bake-off, welche Version jeder Zugang tatsächlich ausliefert, und schreibe sie im Protokoll fest.
+
+**Reasoning-Effort.** GLM‑5.3 und Kimi K3.1 Pro bieten dieselben Stufen `low`, `high` und `max` (`reasoning_effort` bei Moonshot), mit **`max` als Standard** in der API, und ihr Thinking lässt sich nicht abschalten. Kimi Code kann je nach Version und Plan einen anderen Standard setzen: Lege den Effort in einem Benchmark oder einer Automatisierung daher immer explizit fest. Beginne bei einer kurzen interaktiven Aufgabe mit `low` oder `high`; reserviere `max` für lange Missionen, bei denen die Ausgabekosten gerechtfertigt sind.
 
 <!-- section: s-12 -->
 #### Wo sie in die *Ton* Routing
 
 ```text
-✅ Reviews in großer Zahl und Triage mit geringem Risiko → GLM‑5.2 (High): deutlich günstiger pro Token als Opus, Kosten pro Aufgabe aber messen
-✅ Extraktion, Klassifizierung und viele PR-Zusammenfassungen → GLM‑5.2 oder Kimi K3, im Batchbetrieb, wenn Sonnet/Terra bei hohem Volumen zu teuer werden
-✅ Frontend-Erstellung / Web-Mock-up → Kimi K3 (#1 Frontend Code Arena), wenn du über reines Scala hinausgehst
+✅ Review in großem Umfang, Triage mit geringem Risiko → GLM‑5.3 (high): Tokenpreis weit unter Opus, Kosten pro Aufgabe aber messen
+✅ Extraktion, Klassifikation, PR-Summaries im Bulk    → GLM‑5.3 oder Kimi K3.1 Pro, im Batch, wenn das Volumen Sonnet/Terra teuer macht
+✅ Frontend-Generierung / Web-Mock-up                → Kimi K3.1 Pro (gute Frontend-Signale, zu messen), wenn du den reinen Scala-Bereich verlässt
 ✅ Unabhängige Zweitmeinung eines Open-Weight-Modells → ein Modell aus einer 3. Trainingsfamilie hilft gegen gemeinsame blinde Flecken von Claude/GPT
-✅ Sensibler Code / isolierter Betrieb / Datensouveränität → GLM‑5.2 selbst hosten (MIT-lizenzierte Gewichte): Nichts verlässt deine Infrastruktur
+✅ Sensibler Code / air-gapped / Souveränität         → GLM‑5.3 im Self-Host (GLM‑5.3-Lizenz prüfen): nichts verlässt deine Infrastruktur
 ```
 
 ```text
 ❌ Scala-Alltagsmodell als Ersatz für Sonnet 5.5: leistungsfähig, aber du verlierst das Ökosystem (Claude Code, Subagenten, ausgereiftes Metals MCP)
-❌ Kurze interaktive Aufgabe mit maximalem Aufwand auf Kimi K3: Latenz und Ausführlichkeit machen das unrentabel. low/high verwenden
+❌ Kurze interaktive Aufgabe mit Kimi K3.1 Pro auf max: Latenz und Ausführlichkeit, schlechter Kauf; low/high nutzen
 ❌ Kritische Architekturentscheidung mit nur einem Modell: Bei Opus/Fable bleiben oder eine echte Zweitmeinung von Sol einholen. Das Open-Weight-Modell bleibt eine Gegenstimme und entscheidet nicht allein
 ❌ Qwen lokal „ersetzen“: falsche Kategorie (siehe Stolperfalle oben)
 ```
@@ -542,16 +545,16 @@ Wenn GLM ein Werkzeug wird, das jede Woche verwendet wird oder einen messbaren G
 <!-- section: s-14 -->
 #### Der Rest des Clusters (zu ermitteln, nicht für alles zu übernehmen)
 
-`MiniMax M3` (Juni 2026) ist das erste Open-Weight, das Grenzkodierung kombiniert, Kontext 1M *und* native Multimodalität (open-weight Header auf SWE-bench Pro bis 59.0 vorne GLM‑5.2). `DeepSeek V4` ein V absetzt4 Pro und V4 Flash (= $)$0.14/$0.28 /M) unschlagbar auf das lange Verhältnis Kosten/Kontext für Massensortierung. Keiner ist überall am besten   ✓: die Open-Weight-Szene von Mitte-2026 ist ein enger Cluster, wo die richtige Wahl von der Aufgabe und vom Preis abhängt, nicht von einer globalen Rangliste.
+`MiniMax M3` bleibt das Frontier-Modell von MiniMax: Es verbindet Frontier-Coding, 1M Kontext *und* native Multimodalität, mit veröffentlichten Gewichten (428B gesamt, 23B aktiv). Der Nachfolger M3.1 ist angekündigt, aber noch nicht verfügbar; die neueste nutzbare Version ist `MiniMax M3.1 Flash` (`minimax/minimax-m3.1-flash` auf OpenRouter): gleiche Architektur, 1M Kontext, Text-, Bild- und Videoeingabe, $0.15/$0.60 /M, unter der MiniMax-Community-Lizenz, standardmäßig nicht kommerziell. `DeepSeek` bietet V4 Pro und V4.1 Flash (`deepseek-flash`, $0.15/$0.60 /M außerhalb der Spitzenzeiten, $0.30/$1.20 zu Spitzenzeiten), unschlagbar beim Verhältnis von Kosten zu langem Kontext für Massen-Triage. Keines ist „überall das beste“: Die Open-Weight-Szene ist ein enger Cluster, in dem die richtige Wahl von Aufgabe und Preis abhängt, nicht von einem globalen Ranking.
 
 <!-- section: s-15 -->
 #### Zwei Reserven, die im Auge behalten werden müssen
 
-1. **Herkunft und Destillation.** Kimi K3 hat sich in mindestens einem berichteten Austausch als "Claude ✓" identifiziert. Diese anekdotische Selbstkennzeichnung **ist kein Nachweis für Destillation** und lässt keine wissenschaftlichen oder vertraglichen Schlussfolgerungen über Trainingsdaten zu. Wenn die Herkunft für einen Kunden zählt, erfordert eine Dokumentation des Herausgebers und verarbeitet die Informationen als unbekannt, bis sie veröffentlicht wird.
-2. **Benchmark-Methode.** Die Editortabellen vermischen verschiedene Harness (KimiCode, Claude Code, Codex, Mini-SWE-Agent) und K3 ist anfällig für die Erhaltung der Geschichte der *thinking*. Die angezeigten Abweichungen sind oft niedriger als ein Punkt: sie überleben nicht immer eine Änderung der Harnesen. unveränderte Regel: **Bake-off kontrolliert auf deine wirklichen Aufgaben** (festgestellte Versionen, feste Erlaubnisse, deterministische Akzeptanztests, Kosten durch akzeptierte Änderung), keine Annahme auf den Glauben einer Rangliste.
+1. **Herkunft und Destillation.** Kimi hat sich in mindestens einem berichteten Austausch als "Claude ✓" identifiziert. Diese anekdotische Selbstkennzeichnung **ist kein Nachweis für Destillation** und lässt keine wissenschaftlichen oder vertraglichen Schlussfolgerungen über Trainingsdaten zu. Wenn die Herkunft für einen Kunden zählt, erfordert eine Dokumentation des Herausgebers und verarbeitet die Informationen als unbekannt, bis sie veröffentlicht wird.
+2. **Benchmark-Methode.** Die Editortabellen vermischen verschiedene Harness (KimiCode, Claude Code, Codex, Mini-SWE-Agent) und Kimi ist anfällig für die Erhaltung der Geschichte der *thinking*. Die angezeigten Abweichungen sind oft niedriger als ein Punkt: sie überleben nicht immer eine Änderung der Harnesen. unveränderte Regel: **Bake-off kontrolliert auf deine wirklichen Aufgaben** (festgestellte Versionen, feste Erlaubnisse, deterministische Akzeptanztests, Kosten durch akzeptierte Änderung), keine Annahme auf den Glauben einer Rangliste.
 
 <!-- section: s-16 -->
-#### Bake-off-Protokoll Scala: Kimi K3 gegen GLM‑5.2
+#### Bake-off-Protokoll für Scala: Kimi gegen GLM
 
 Vergleicht nicht nur die endgültigen Antworten. Benutzt mindestens **15 private Aufgaben[**, die nie veröffentlicht wurden, aufgeteilt auf:
 
@@ -563,7 +566,7 @@ Vergleicht nicht nur die endgültigen Antworten. Benutzt mindestens **15 private
 3 Testaufgaben: ScalaTest, ScalaCheck, Mutation Testing
 ```
 
-Protokoll: Auch commit, auch worktree initial, gleiche Werkzeuge, gleiche Zeitlimit, gleiches Netzwerk, gleiches Kontextpaket, gleiche Stoppkriterien und **drei Wiederholungen pro Auftrag**. Kimi muss separat getestet werden `high` und `max`; GLM in `High` und `Max`. Wenn die Gurte nicht identisch sein können, veröffentlicht zwei Matrizen und weist die Abweichung nicht allein auf das Modell zurück.
+Protokoll: gleicher Commit, gleicher Ausgangs-Worktree, gleiche Werkzeuge, gleiches Zeitlimit, gleiches Netzwerk, gleiches Kontextpaket, gleiche Abbruchkriterien und **drei Wiederholungen pro Aufgabe**. Teste Kimi und GLM getrennt mit `high` und mit `max`. Wenn die Harnesses nicht identisch sein können, veröffentliche zwei Matrizen und schreibe den Unterschied nicht allein dem Modell zu.
 
 Verbindliche Maßnahmen:
 
