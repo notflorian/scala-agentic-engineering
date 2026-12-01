@@ -12,12 +12,7 @@ layout: table_wrappers
   <title>{{ page.title | strip_html | escape }} · {{ site.title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  {% for locale in site.data.locales -%}
-    {% assign code = locale | first -%}
-    {% assign peer = site.data.chapters[code] | where: "id", page.translation_key | first -%}
-    <link rel="alternate" hreflang="{{ code }}" href="{{ peer.url | absolute_url }}">
-    {% if code == "en" -%}<link rel="alternate" hreflang="x-default" href="{{ peer.url | absolute_url }}">{% endif -%}
-  {% endfor -%}
+  {% include hreflang.html key=page.translation_key -%}
   {% include guide-styles.html %}
   <script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/guide.js' | relative_url }}" defer></script>
@@ -77,6 +72,9 @@ layout: table_wrappers
         <footer class="docs-footer" role="contentinfo">
           {% assign download = '/' | append: page.lang | append: '/guide.md' -%}
           <ul class="footer-links">
+            {% if page.translation_key == "home" -%}
+              <li><a href="{{ '/' | relative_url }}">{{ labels.choose_language | escape }}</a></li>
+            {% endif -%}
             <li><a href="{{ download | relative_url }}" download>{{ labels.download | escape }}</a></li>
             <li><a href="{{ site.source_url }}">{{ labels.source | escape }}</a></li>
             <li><a href="{{ site.repository_url }}">{{ labels.repository | escape }}</a></li>

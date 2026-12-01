@@ -1,6 +1,7 @@
 {
   "en": {
     "name": "English",
+    "choose_language": "Choose a language",
     "description": "A guide to agentic engineering for senior Scala developers, covering model selection, workflows, testing, costs, and delivery.",
     "chapter_description": "{chapter} · The senior Scala developer’s guide to agentic engineering.",
     "chapters": "Chapters", "home": "Guide home", "contents": "On this page", "language": "Language",
@@ -60,6 +61,7 @@
   },
   "fr": {
     "name": "Français",
+    "choose_language": "Choisir une langue",
     "description": "Guide d’ingénierie agentique pour les développeurs Scala seniors. Choix des modèles, workflows, tests, coûts et livraison.",
     "chapter_description": "{chapter} · Le guide d’ingénierie agentique pour les développeurs Scala seniors.",
     "chapters": "Chapitres", "home": "Accueil du guide", "contents": "Sur cette page", "language": "Langue",
@@ -119,6 +121,7 @@
   },
   "es": {
     "name": "Español",
+    "choose_language": "Elige un idioma",
     "description": "Guía de ingeniería agéntica para desarrolladores sénior de Scala. Modelos, flujos de trabajo, pruebas, costes y entrega.",
     "chapter_description": "{chapter} · Guía de ingeniería agéntica para desarrolladores sénior de Scala.",
     "chapters": "Capítulos", "home": "Inicio de la guía", "contents": "En esta página", "language": "Idioma",
@@ -178,6 +181,7 @@
   },
   "pt": {
     "name": "Português",
+    "choose_language": "Escolha um idioma",
     "description": "Guia de engenharia agêntica para profissionais seniores de Scala. Modelos, fluxos de trabalho, testes, custos e entrega.",
     "chapter_description": "{chapter} · Guia de engenharia agêntica para profissionais seniores de Scala.",
     "chapters": "Capítulos", "home": "Início do guia", "contents": "Nesta página", "language": "Idioma",
@@ -237,6 +241,7 @@
   },
   "it": {
     "name": "Italiano",
+    "choose_language": "Scegli una lingua",
     "description": "Guida all’ingegneria agentica per sviluppatori Scala senior. Modelli, flussi di lavoro, test, costi e rilascio.",
     "chapter_description": "{chapter} · Guida all’ingegneria agentica per sviluppatori Scala senior.",
     "chapters": "Capitoli", "home": "Pagina iniziale della guida", "contents": "In questa pagina", "language": "Lingua",
@@ -296,6 +301,7 @@
   },
   "de": {
     "name": "Deutsch",
+    "choose_language": "Sprache auswählen",
     "description": "Leitfaden für agentenbasierte Softwareentwicklung mit Scala für erfahrene Entwicklerinnen und Entwickler. Modelle, Arbeitsabläufe, Tests, Kosten und Auslieferung.",
     "chapter_description": "{chapter} · Leitfaden für agentenbasierte Softwareentwicklung mit Scala.",
     "chapters": "Kapitel", "home": "Startseite des Leitfadens", "contents": "Auf dieser Seite", "language": "Sprache",

@@ -1,6 +1,6 @@
 # Scala Agentic Engineering
 
-A documentation site built with Jekyll and Just the Docs from the [French source guide](guide.md). The public home page opens the English version. Chapter URLs follow `/<lang>/ch-<number>/`, for example `/en/ch-7a/`. The six language prefixes are `en`, `fr`, `es`, `pt`, `it`, and `de`.
+A documentation site built with Jekyll and Just the Docs from the [French source guide](guide.md). The [public home page](https://notflorian.github.io/scala-agentic-engineering/) links to all six language editions. Chapter URLs follow `/<lang>/ch-<number>/`, for example `/en/ch-7a/`. The six language prefixes are `en`, `fr`, `es`, `pt`, `it`, and `de`.
 
 ## Local preview
 
@@ -53,3 +53,13 @@ Open Codex in `../scala-codex` and Claude Code in `../scala-claude`. Ask each se
 Before publishing, confirm that the content, attributions, and licenses permit public distribution. In the repository settings, open **Pages** and choose **GitHub Actions** as the source. After changes land on `main`, the workflow builds and validates the site, then deploys the artifact to the `github-pages` environment. Pull requests run validation only. The generated HTML stays outside the repository.
 
 Configure a custom domain under **Settings → Pages**. The workflow reads the active Pages origin and path prefix. [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+### Search discovery
+
+The language selector is the `x-default` alternate for the localized homepages. Chapters use their English counterpart as the fallback. Every page has its own canonical URL, and the sitemap includes the same alternate groups as the HTML.
+
+Add the project as a URL-prefix property in [Google Search Console](https://support.google.com/webmasters/answer/9008080). Copy the HTML verification meta tag into the `<head>` of `site/index.html`, deploy it, then verify the property. In [Bing Webmaster Tools](https://www2.bing.com/webmasters/help/add-and-verify-site-12184f8b), import the verified Google property or add the Bing verification meta tag to the same template.
+
+Submit the [XML sitemap](https://notflorian.github.io/scala-agentic-engineering/sitemap.xml) to both services. Use Google’s URL Inspection tool to check the selector and each localized homepage. [Brave Search’s URL submission form](https://search.brave.com/submit-url) can request a crawl of individual public pages.
+
+Crawlers read `robots.txt` at the host root. A root deployment publishes it with a sitemap reference. The GitHub Pages project is served under a path prefix, so its sitemap can be submitted directly through the webmaster tools or advertised in a `robots.txt` managed at the host root.

@@ -44,7 +44,8 @@ def alternatives(chapters, locale_chapter, origin, baseurl)
     peer = items.find { |item| item.fetch("id") == locale_chapter.fetch("id") }
     [lang, origin + baseurl + peer.fetch("url")]
   end
-  equivalents.merge("x-default" => equivalents.fetch("en"))
+  fallback = locale_chapter.fetch("id") == "home" ? "#{origin}#{baseurl}/" : equivalents.fetch("en")
+  equivalents.merge("x-default" => fallback)
 end
 
 def make_search_entries(document, lang, page)
@@ -84,11 +85,35 @@ root.glob("**/*.html").each do |path|
   errors << "#{route}: duplicate IDs #{duplicates.keys.join(', ')}" unless duplicates.empty?
 end
 
+def check_indexable_head(document, route, canonical, equivalents, errors)
+  head = document.at_css("head")
+  errors << "#{route}: missing title or description" if head.at_css("title")&.text.to_s.strip.empty? ||
+    head.at_css("meta[name=description]")&.[]("content").to_s.strip.empty?
+  errors << "#{route}: invalid canonical" unless head.css("link[rel=canonical]").map { |node| node["href"] } == [canonical]
+  alternate_nodes = head.css("link[rel=alternate][hreflang]")
+  errors << "#{route}: invalid reciprocal alternates" unless alternate_nodes.size == equivalents.size &&
+    alternate_nodes.to_h { |node| [node["hreflang"], node["href"]] } == equivalents
+  blocked = head.css("meta[name]").any? do |node|
+    node["name"].match?(/\A(?:robots|googlebot|bingbot)\z/i) &&
+      node["content"].to_s.match?(/\b(?:noindex|nofollow|none)\b/i)
+  end
+  errors << "#{route}: indexing or discovery blocked by metadata" if blocked
+  errors << "#{route}: unexpected meta refresh" if head.css("meta[http-equiv]").any? do |node|
+    node["http-equiv"].casecmp?("refresh")
+  end
+end
+
 landing = documents.fetch("/")
-unless landing.at_css("html")["lang"] == "en" &&
-       landing.at_css("link[rel=canonical]")["href"] == "#{origin}#{baseurl}/en/" &&
-       landing.at_css("main a")["href"] == "#{baseurl}/en/"
-  errors << "/: invalid English landing"
+landing_url = "#{origin}#{baseurl}/"
+home_alternates = alternatives(chapters, chapters.fetch("en").first, origin, baseurl)
+check_indexable_head(landing, "/", landing_url, home_alternates, errors)
+landing_links = landing.css("main a[hreflang]")
+expected_links = chapters.transform_values { |items| baseurl + items.first.fetch("url") }
+unless landing.at_css("html")["lang"] == "en" && landing.css("main h1").size == 1 &&
+       landing_links.size == expected_links.size &&
+       landing_links.to_h { |node| [node["hreflang"], node["href"]] } == expected_links &&
+       landing_links.all? { |node| node["lang"] == node["hreflang"] && !node.text.strip.empty? }
+  errors << "/: landing must link to every localized homepage"
 end
 
 reference = File.binread("guide.md")
@@ -106,7 +131,7 @@ errors << "/404.html: missing language home links" unless
   recovery == chapters.transform_values { |items| baseurl + items.first.fetch("url") }
 
 search_indexes = {}
-expected_sitemap = {}
+expected_sitemap = {landing_url => home_alternates}
 chapters.each do |lang, items|
   search_indexes[lang] = []
   errors << "#{lang}: missing Markdown download" if root.join(lang, "guide.md").size.zero?
@@ -126,12 +151,10 @@ chapters.each do |lang, items|
     expected_sitemap[canonical] = equivalents
     errors << "#{route}: invalid language or main landmark" unless document.at_css("html")["lang"] == lang &&
       document.css("main#main-content").size == 1
-    errors << "#{route}: missing title or description" if document.at_css("title").text.strip.empty? ||
-      document.at_css("meta[name=description]")["content"].strip.empty?
-    errors << "#{route}: invalid canonical" unless document.css("link[rel=canonical]").map { |node| node["href"] } == [canonical]
-    alternate_nodes = document.css("link[rel=alternate][hreflang]")
-    errors << "#{route}: invalid reciprocal alternates" unless alternate_nodes.size == equivalents.size &&
-      alternate_nodes.to_h { |node| [node["hreflang"], node["href"]] } == equivalents
+    check_indexable_head(document, route, canonical, equivalents, errors)
+    if order.zero? && !document.at_css("footer a[href='#{baseurl}/']")
+      errors << "#{route}: missing link back to the language selector"
+    end
     switch = document.css(".locale-nav a").to_h { |node| [node["hreflang"], origin + node["href"]] }
     errors << "#{route}: locale selector changes chapter" unless switch == equivalents.reject { |key| key == "x-default" }
     nav_nodes = document.css("#chapter-nav a")
@@ -185,15 +208,25 @@ errors << "Liquid expressions were evaluated in the YAML example" unless liquid_
 end
 
 sitemap = Nokogiri::XML(root.join("sitemap.xml").read) { |options| options.strict.nonet }
-sitemap.remove_namespaces!
-sitemap_urls = sitemap.xpath("/urlset/url")
+namespaces = { "sm" => "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml" => "http://www.w3.org/1999/xhtml" }
+sitemap_urls = sitemap.xpath("/sm:urlset/sm:url", namespaces)
 actual_sitemap = sitemap_urls.to_h do |node|
-  [node.at_xpath("loc").text, node.xpath("link").to_h { |alt| [alt["hreflang"], alt["href"]] }]
+  location = node.at_xpath("sm:loc", namespaces).text
+  links = node.xpath("xhtml:link", namespaces)
+  errors << "#{location}: invalid sitemap alternate links" unless links.all? { |link| link["rel"] == "alternate" } &&
+    links.size == links.map { |link| link["hreflang"] }.uniq.size
+  [location, links.to_h { |alt| [alt["hreflang"], alt["href"]] }]
 end
 errors << "Sitemap locale coverage differs from canonical pages" unless sitemap_urls.size == expected_sitemap.size &&
   expected_sitemap == actual_sitemap
-errors << "robots.txt must point to the deployed sitemap" unless
-  root.join("robots.txt").read.lines.map(&:strip).include?("Sitemap: #{origin}#{baseurl}/sitemap.xml")
+
+robots = root.join("robots.txt")
+if baseurl.empty?
+  errors << "Host-level robots.txt must allow crawling and point to the deployed sitemap" unless robots.file? &&
+    robots.read.lines.map(&:strip) == ["User-agent: *", "Allow: /", "Sitemap: #{origin}/sitemap.xml"]
+elsif robots.exist?
+  errors << "robots.txt must only be published at the host root"
+end
 
 search_indexes.each do |lang, entries|
   errors << "#{lang}: search index contains a foreign locale" unless

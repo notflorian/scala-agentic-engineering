@@ -1,19 +1,34 @@
 ---
 lang: en
-translation_key: landing
 permalink: /
+description: A practical guide to AI-assisted software engineering for experienced Scala developers, available in six languages.
 ---
+{% assign labels = site.data.locales.en -%}
 <!doctype html>
-<html lang="en">
+<html lang="{{ page.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ site.title | escape }}</title>
-  <meta name="robots" content="noindex,follow">
-  <link rel="canonical" href="{{ '/en/' | absolute_url }}">
-  <meta http-equiv="refresh" content="0; url={{ '/en/' | relative_url }}">
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  {% include hreflang.html key='home' -%}
+  {% include guide-styles.html %}
 </head>
-<body>
-  <main><h1>{{ site.title | escape }}</h1><p><a href="{{ '/en/' | relative_url }}">Open the English guide</a></p></main>
+<body class="docs-site">
+  <main class="language-landing">
+    <img src="{{ '/assets/images/mark.svg' | relative_url }}" alt="" width="40" height="40">
+    <h1>{{ site.title | escape }}</h1>
+    <p class="home-description">A practical guide to using AI agents in Scala development. Explore how to choose models, give agents enough context, review their changes, and use tests and CI to verify the result.</p>
+    <nav aria-labelledby="choose-language">
+      <h2 id="choose-language">{{ labels.choose_language | escape }}</h2>
+      <ul class="language-links">
+        {% for locale in site.data.locales -%}
+          {% assign code = locale | first -%}
+          <li><a class="action-secondary" lang="{{ code }}" hreflang="{{ code }}" href="{{ site.data.chapters[code].first.url | relative_url }}">{{ locale.last.name | escape }}</a></li>
+        {% endfor -%}
+      </ul>
+    </nav>
+  </main>
 </body>
 </html>
