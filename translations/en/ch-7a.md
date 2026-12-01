@@ -6,17 +6,17 @@ When an LLM becomes a dependency of your *product* rather than just your develop
 <!-- section: s-1 -->
 ## Overview of approaches (June 2026)
 
-| Approach                         | Libraries                        | Forces                                              | Limits                                                 |
+| Approach                         | Libraries                         | Strengths                                           | Limitations                                             |
 |----------------------------------|-----------------------------------|-----------------------------------------------------|---------------------------------------------------------|
-| Low level HTTP Client           | `sttp` + `circe` (or `zio-http`)  | Total control, zero heavy dependence, fine caching | Everything you need to write: directory, streaming, tool_use          |
-| Wrapper API dedicated                | `sttp-openai`                     | Typed Endpoints, maintained by softwaremill          | Covers OpenAI/compatible; Anthropic via separate client |
-| Ecosystem JVM                   | `langchain4j` (Java, callable)   | Agents, RAG, memory, multiple integrations       | API very Java oriented; ergonomics Scala medium        |
-| Customer generation by contract | `smithy4s` (if spec Smithy available) | Client/server typed, generated doc                   | Suppose a Smithy spec maintained — rare for LLM   |
+| Low-level HTTP client            | `sttp` + `circe` (or `zio-http`)  | Full control, no heavy dependencies, fine-grained caching | You write everything yourself: retry, streaming, tool_use |
+| Dedicated API wrapper            | `sttp-openai`                     | Typed endpoints, maintained by SoftwareMill         | Covers OpenAI and compatible APIs; Anthropic needs a separate client |
+| JVM ecosystem                    | `langchain4j` (Java, callable)    | Agents, RAG, memory, many integrations              | Very Java-oriented API; mediocre Scala ergonomics       |
+| Contract-based client generation | `smithy4s` (if a Smithy spec exists) | Typed client and server, generated docs          | Requires a maintained Smithy spec, which is rare for LLMs |
 
-Recommendation: for a backend Scala, **client low level sttp + home abstraction** Almost always beats a framework of general agents. APIs LLM are simple HTTP APIs JSON ; the value is in *tone* typing the domain, not in generic abstraction.
+Recommendation: for a Scala backend, a **low-level sttp client plus your own abstraction** almost always beats a general-purpose agent framework. LLM APIs are plain JSON-over-HTTP APIs. The value lies in *your* domain typing, not in a generic abstraction.
 
 <!-- section: s-2 -->
-## Structure a generic `LlmClient[F[_]]`
+## Structuring a generic `LlmClient[F[_]]`
 
 ```scala
 import io.circe.Decoder
@@ -54,7 +54,7 @@ object AnthropicLlmClient:
     }
 ```
 
-In the tests, a deterministic implementation (`LlmClient` that replays recorded answers) is substituted — the business logic around LLM is then tested without network, cost and flakiness.
+In tests, swap in a deterministic implementation (an `LlmClient` that replays recorded responses). The business logic around the LLM can then be tested with no network, no cost, and no flakiness.
 
 <!-- NEW SECTION -->
 

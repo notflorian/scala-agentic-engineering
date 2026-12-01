@@ -1,12 +1,12 @@
 <!-- section: chapter -->
 # 1. Guiding principle
 
-For a senior Scala developer, the aim is to maximize the following ratio. Writing code faster is secondary.
+For a senior Scala developer, the goal is not to “code faster” but to maximize this ratio:
 
 ```text
 Useful changes deployed and stable
 ÷
-(unnecessary diffs + review feedback + bugs + credits spent + human time)
+(unnecessary diffs + review feedback + bugs + credits burned + human time)
 ```
 
 The right mental model:
@@ -22,7 +22,7 @@ GitHub Copilot = GitHub-native layer for issues, PRs, and automated review
 Aider = small, clean Git-focused diff
 MCP + Sourcebot + Context7 = targeted context
 RTK + Headroom = noise reduction
-Jev = probabilistic decision layer for classification, scoring, and routing — never the coding model or the only critical gate
+Jev = probabilistic decision layer for classification, scoring, and routing — never a coding model, and never a critical gate on its own
 GPT‑6 Luna / GPT‑6.2 Sol / GPT‑6.2 Astra = Codex routing for micro-loops, agentic work, and frontier tasks
 Haiku 5.5 / Sonnet 5.5 / Opus 5.5 / Fable 5.2 = Claude routing by volume, human oversight, and autonomy
 Tests + Stryker4s + CI = final arbiters (deterministic)
