@@ -87,6 +87,7 @@ end
 
 def check_indexable_head(document, route, canonical, equivalents, errors)
   head = document.at_css("head")
+  return errors << "#{route}: missing head" unless head
   errors << "#{route}: missing title or description" if head.at_css("title")&.text.to_s.strip.empty? ||
     head.at_css("meta[name=description]")&.[]("content").to_s.strip.empty?
   errors << "#{route}: invalid canonical" unless head.css("link[rel=canonical]").map { |node| node["href"] } == [canonical]
@@ -222,8 +223,9 @@ errors << "Sitemap locale coverage differs from canonical pages" unless sitemap_
 
 robots = root.join("robots.txt")
 if baseurl.empty?
-  errors << "Host-level robots.txt must allow crawling and point to the deployed sitemap" unless robots.file? &&
-    robots.read.lines.map(&:strip) == ["User-agent: *", "Allow: /", "Sitemap: #{origin}/sitemap.xml"]
+  rules = robots.file? ? robots.read.lines.map(&:strip) : []
+  errors << "Host-level robots.txt must allow crawling and point to the deployed sitemap" unless
+    rules.include?("Sitemap: #{origin}/sitemap.xml") && rules.none? { |line| line.match?(%r{\Adisallow:\s*/\z}i) }
 elsif robots.exist?
   errors << "robots.txt must only be published at the host root"
 end

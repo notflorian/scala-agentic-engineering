@@ -407,7 +407,7 @@ def stage(source, localized, registry, destination, baseurl):
     shutil.copytree(ROOT / "site", destination, dirs_exist_ok=True)
     # Crawlers only read robots.txt at the host root.
     if baseurl:
-        (destination / "robots.txt").unlink()
+        (destination / "robots.txt").unlink(missing_ok=True)
     shutil.copyfile(ROOT / "LICENSE", destination / "LICENSE")
     aliases = alias_map(source, registry)
     locales = load_json(ROOT / "site" / "_data" / "locales.json")

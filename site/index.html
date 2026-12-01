@@ -1,7 +1,6 @@
 ---
 lang: en
 permalink: /
-description: A practical guide to AI-assisted software engineering for experienced Scala developers, available in six languages.
 ---
 {% assign labels = site.data.locales.en -%}
 <!doctype html>
@@ -10,7 +9,7 @@ description: A practical guide to AI-assisted software engineering for experienc
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ site.title | escape }}</title>
-  <meta name="description" content="{{ page.description | escape }}">
+  <meta name="description" content="{{ labels.description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
   {% include hreflang.html key='home' -%}
   {% include guide-styles.html %}
@@ -19,7 +18,7 @@ description: A practical guide to AI-assisted software engineering for experienc
   <main class="language-landing">
     <img src="{{ '/assets/images/mark.svg' | relative_url }}" alt="" width="40" height="40">
     <h1>{{ site.title | escape }}</h1>
-    <p class="home-description">A practical guide to using AI agents in Scala development. Explore how to choose models, give agents enough context, review their changes, and use tests and CI to verify the result.</p>
+    <p class="home-description">{{ labels.description | escape }}</p>
     <nav aria-labelledby="choose-language">
       <h2 id="choose-language">{{ labels.choose_language | escape }}</h2>
       <ul class="language-links">
