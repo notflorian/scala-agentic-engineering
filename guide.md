@@ -876,44 +876,39 @@ de coût sur une classe précise de sous-tâches** et une **option de souveraine
 **Piège de catégorie à énoncer d'emblée** : ces modèles ne sont **pas** dans la même catégorie que Qwen3-Coder-Next.
 Qwen local (80B/3B actifs) est réellement exploitable sur ton laptop 128 Go : Q4_K_M laisse une marge très large, Q5_K_M
 constitue le meilleur défaut et Q6_K reste viable. Q8_0 peut être chargé, mais doit être validé avec le contexte,
-IntelliJ et sbt réellement ouverts. GLM‑5.2 (753B) et surtout Kimi K3 (2.8T) ne tiennent **pas** en local sur 128 Go :
-ce sont des modèles **API** (Z.ai, Moonshot, OpenRouter) ou **self-host sur serveur multi-GPU**. Moonshot recommande
-d'ailleurs un déploiement Kimi K3 sur des configs de 64+ accélérateurs. Ne les mets donc jamais dans la case « Qwen
-local » : ils vivent dans la case « API tierce » ou « serveur d'équipe ».
+IntelliJ et sbt réellement ouverts. GLM‑5.3 (753B) et surtout Kimi K3.1 Pro (2.8T) ne tiennent **pas** en local sur
+128 Go : ce sont des modèles **API** (Z.ai, Moonshot, OpenRouter) ou **self-host sur serveur multi-GPU**. Compte un nœud
+de 8 GPU H200 en FP8 pour GLM‑5.3, et au moins 8 GPU de classe B300 pour les quelque 1,56 To de poids de Kimi K3.1 Pro.
+Ne les mets donc jamais dans la case « Qwen local » : ils vivent dans la case « API tierce » ou « serveur d'équipe ».
 
 | Modèle      | Éditeur / accès                                                                                                    | Architecture                                                                                             | Contexte                 | Prix API (in / out /M)                | Repère de perf (mesures indépendantes / éditeur)                                                                                             |
 |-------------|--------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|--------------------------|---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| **Kimi K3** | Moonshot — API, OpenRouter (`moonshotai/kimi-k3`), Kimi Code CLI ; **poids complets publiés** sous licence Kimi K3 | MoE 2.8T total, **104B activés** ; 896 experts, 16 activés ; KDA + Attention Residuals, vision native    | Jusqu'à 1M selon le plan | **$3 / $15** (cache-hit input $0.30)  | Scores éditeur à effort max et avec plusieurs harness ; excellents signaux frontend et long-horizon, à confirmer sur Scala                   |
-| **GLM‑5.2** | Zhipu/Z.ai — API OpenAI- **et Anthropic-compatible**, GLM Coding Plan ; checkpoint MIT publié                      | MoE **753B** total en BF16 ; nombre actif non documenté officiellement ; sparse attention « IndexShare » | 1M                       | **$1.40 / $4.40** (cache input $0.26) | Scores éditeur : SWE-bench Pro **62.1**, Terminal-Bench 2.1 81.0 avec Terminus-2 et 82.7 meilleur harness ; à comparer à protocole identique |
+| **Kimi K3.1 Pro** | Moonshot — API, OpenRouter (`moonshotai/kimi-k3.1-pro`), Kimi Code CLI ; **poids complets publiés** sous licence Kimi K3.1 Pro | MoE 2.8T total, **104B activés** ; 896 experts, 16 activés ; KDA + Gated DeepSeek Sparse Attention, vision native | 1M | **$2 / $10** (cache-hit input $0.20) ; Highspeed $4 / $20 | Vals Terminal-Bench 4.0 : 63,64 % pour $4,57/tâche, au niveau de GPT‑6.2 Astra ; éditeur : Terminal-Bench 4.0 65,7 avec Claude Code, DeepSWE v1.1 75,5 |
+| **GLM‑5.3** | Zhipu/Z.ai — API OpenAI- **et Anthropic-compatible**, GLM Coding Plan ; poids publiés sous licence GLM‑5.3 (non MIT) | MoE **753B** total ; nombre actif non documenté officiellement | 1M (sortie 128K) | **$1.40 / $4.40** (cache input $0.26) | Scores éditeur : Terminal-Bench 2.1 88.2 et Terminal-Bench 3.0 28.3 ; à comparer à protocole identique |
 
-> **Versions plus récentes (au 1er décembre 2026).** Ce tableau documente Kimi K3 et GLM‑5.2, sur lesquels
-> portent les mesures citées. Depuis : **GLM‑5.3** (14 août 2026, 743B, post-training étendu sur la base 5.2) est le
-> modèle courant de Z.ai, et **GLM‑5.4** est proposé dans le GLM Coding Plan sans API à l'usage ouverte fin
-> novembre. **Kimi K3.1 Pro** (23 octobre 2026) coûte **$2 / $10** (cache-hit $0.20), avec 1M de contexte et des
-> poids publiés début novembre ; sa variante Highspeed coûte $4 / $20. Sur Terminal-Bench 4.0 (Vals,
-> Mini-SWE-agent), K3.1 Pro obtient 63,64 % pour $4,57/tâche, au niveau de GPT‑6.2 Astra. Pour un nouveau
-> bake-off, pars de ces versions et vérifie leurs niveaux d'effort avant de figer le protocole.
+**GLM‑5.4** n'est proposé que dans le GLM Coding Plan, avec la vision. Tant qu'il n'a pas d'API à l'usage, GLM‑5.3 reste
+la référence pour l'API, OpenRouter et le self-host. Avant un bake-off, vérifie quelle version chaque accès sert
+réellement et fige-la dans le protocole.
 
-**Effort de raisonnement.** GLM‑5.2 expose **High** et **Max**. Kimi K3 expose
-`reasoning_effort: low | high | max`. La page modèle/API indique **`max` par défaut**, tandis que Kimi Code peut définir
-un défaut différent selon sa version et son plan : fixe donc toujours l'effort explicitement dans un benchmark ou une
-automatisation. Le contexte de 1M dépend du plan : 256K sur Moderato, jusqu'à 1M sur Allegretto et au-dessus. Pour une
-tâche interactive courte, commence à `low` ou `high` ; réserve `max` aux missions longues où son coût de sortie est
-justifié.
+**Effort de raisonnement.** GLM‑5.3 et Kimi K3.1 Pro exposent les mêmes niveaux `low`, `high` et `max`
+(`reasoning_effort` chez Moonshot), avec **`max` par défaut** côté API, et leur thinking ne se désactive pas. Kimi Code
+peut définir un défaut différent selon sa version et son plan : fixe donc toujours l'effort explicitement dans un
+benchmark ou une automatisation. Pour une tâche interactive courte, commence à `low` ou `high` ; réserve `max` aux
+missions longues où son coût de sortie est justifié.
 
 #### Où ils entrent dans *ton* routage
 
 ```text
-✅ Review de volume et triage à faible enjeu   → GLM‑5.2 (High) : tarif token très inférieur à Opus, mais coût par tâche à mesurer
-✅ Extraction, classification, PR summaries bulk → GLM‑5.2 ou Kimi K3, en batch, quand le volume rend Sonnet/Terra cher
-✅ Génération frontend / maquette web           → Kimi K3 (#1 Frontend Code Arena) si tu sors du périmètre Scala pur
+✅ Review de volume et triage à faible enjeu   → GLM‑5.3 (high) : tarif token très inférieur à Opus, mais coût par tâche à mesurer
+✅ Extraction, classification, PR summaries bulk → GLM‑5.3 ou Kimi K3.1 Pro, en batch, quand le volume rend Sonnet/Terra cher
+✅ Génération frontend / maquette web           → Kimi K3.1 Pro (bons signaux frontend, à mesurer) si tu sors du périmètre Scala pur
 ✅ Second avis open-weight indépendant          → un modèle d'une 3e « école » d'entraînement casse les angles morts communs Claude/GPT
-✅ Code sensible / air-gapped / souveraineté     → GLM‑5.2 en self-host (poids MIT) : rien ne sort de ton infra
+✅ Code sensible / air-gapped / souveraineté     → GLM‑5.3 en self-host (licence GLM‑5.3 à relire) : rien ne sort de ton infra
 ```
 
 ```text
 ❌ Driver quotidien Scala à la place de Sonnet 5.5 : capable, mais tu perds l'écosystème (Claude Code, subagents, Metals MCP mûrs)
-❌ Tâche interactive courte sur Kimi K3 en effort max : latence et verbosité, mauvais achat ; utiliser low/high
+❌ Tâche interactive courte sur Kimi K3.1 Pro en effort max : latence et verbosité, mauvais achat ; utiliser low/high
 ❌ Décision d'architecture critique en solo : garde Opus/Fable ou un vrai second avis Sol ; l'open-weight y reste un challenger, pas l'arbitre
 ❌ « Remplacer » Qwen local : mauvaise catégorie (voir piège ci-dessus)
 ```
@@ -929,21 +924,23 @@ l'intérêt d'un accès direct Z.ai. Tant que ce seuil n'est pas atteint, la sim
 
 #### Le reste du cluster (pour situer, pas pour tout adopter)
 
-`MiniMax M3` (juin 2026, suivi d'un M3.1) est le premier open-weight à combiner codage frontier, contexte 1M *et*
-multimodalité native (tête de l'open-weight sur SWE-bench Pro à 59.0 avant GLM‑5.2). `DeepSeek V4` décline un V4 Pro
-et un Flash, aujourd'hui V4.1 Flash (`deepseek-flash`, $0.15/$0.60 /M en heures creuses, $0.30/$1.20 en heures de
-pointe), imbattables sur le rapport coût/contexte long pour du triage massif. Aucun n'est « le meilleur
-partout » : la scène open-weight de mi-2026 est un cluster serré où le bon choix dépend de la tâche et du prix, pas d'un
+`MiniMax M3` reste le modèle frontier de MiniMax : il combine codage frontier, contexte 1M *et* multimodalité native,
+avec des poids publiés (428B total, 23B activés). Son successeur M3.1 est annoncé mais pas encore disponible ; la
+version utilisable la plus récente est `MiniMax M3.1 Flash` (`minimax/minimax-m3.1-flash` sur OpenRouter) : même
+architecture, contexte 1M, entrée texte, image et vidéo, $0.15/$0.60 /M, sous licence MiniMax Community, non commerciale
+par défaut. `DeepSeek` propose V4 Pro et V4.1 Flash (`deepseek-flash`, $0.15/$0.60 /M en heures creuses, $0.30/$1.20
+en heures de pointe), imbattables sur le rapport coût/contexte long pour du triage massif. Aucun n'est « le meilleur
+partout » : la scène open-weight est un cluster serré où le bon choix dépend de la tâche et du prix, pas d'un
 classement global.
 
 #### Deux réserves à garder en tête
 
-1. **Provenance et distillation.** Kimi K3 s'est identifié comme « Claude » dans au moins un échange rapporté. Cette
+1. **Provenance et distillation.** Kimi s'est identifié comme « Claude » dans au moins un échange rapporté. Cette
    auto-identification anecdotique **n'est pas une preuve de distillation** et ne permet aucune conclusion scientifique
    ou contractuelle sur les données d'entraînement. Si la provenance compte pour un client, exige une documentation de
    l'éditeur et traite l'information comme inconnue tant qu'elle n'est pas publiée.
 2. **Méthodologie de benchmark.** Les tables éditeur mélangent des harness différents (KimiCode, Claude Code, Codex,
-   mini-SWE-agent) et K3 est sensible à la préservation de l'historique de *thinking*. Les écarts affichés sont souvent
+   mini-SWE-agent) et Kimi est sensible à la préservation de l'historique de *thinking*. Les écarts affichés sont souvent
    inférieurs à un point : ils ne survivent pas toujours à un changement de harness. Règle inchangée : **bake-off
    contrôlé sur tes vraies tâches** (versions figées, permissions fixes, tests d'acceptation déterministes, coût par
    changement accepté), pas adoption sur la foi d'un classement.
@@ -962,10 +959,9 @@ entre :
 ```
 
 Protocole : même commit, même worktree initial, mêmes outils, même limite de temps, même réseau, même paquet de
-contexte, mêmes critères d'arrêt et **trois répétitions par tâche**. Kimi doit être testé séparément en `high` et `max`;
-GLM en
-`High` et `Max`. Si les harness ne peuvent pas être identiques, publie deux matrices et n'attribue pas l'écart au seul
-modèle.
+contexte, mêmes critères d'arrêt et **trois répétitions par tâche**. Kimi et GLM doivent être testés séparément en
+`high` et en `max`. Si les harness ne peuvent pas être identiques, publie deux matrices et n'attribue pas l'écart au
+seul modèle.
 
 Mesures obligatoires :
 
@@ -5989,40 +5985,28 @@ Modèle cher seulement quand l’erreur coûterait cher.
   Cloud : https://www.alibabacloud.com/blog/qwen3-coder-next-pushing-small-hybrid-models-on-agentic-coding_602864
 * Qwen-Coder model capabilities : https://www.alibabacloud.com/help/en/model-studio/qwen-coder
 * Alibaba Cloud Model Studio — modèles et tarifs : https://www.alibabacloud.com/help/en/model-studio/models
-* Kimi K3 — quickstart et doc API Moonshot (specs, pricing, reasoning_effort, déploiement) :
-  https://platform.kimi.ai/docs/guide/kimi-k3-quickstart
-* Kimi K3 — page modèle et pricing OpenRouter (`moonshotai/kimi-k3`) : https://openrouter.ai/moonshotai/kimi-k3
-* Kimi K3 — analyse indépendante (Artificial Analysis, harness, DeepSWE) :
-  https://trilogyai.substack.com/p/kimi-k3-is-live-pricing-benchmarks
-* Kimi K3 — annonce et positionnement (VentureBeat) :
-  https://venturebeat.com/technology/chinas-moonshot-ai-releases-kimi-k3-the-largest-open-source-model-ever-rivaling-top-u-s-systems
-* GLM‑5.2 — Z.ai API developer guide (endpoints OpenAI/Anthropic-compatibles, setup Claude Code) :
-  https://baeseokjae.github.io/posts/z-ai-api-developer-guide-2026/
-* GLM‑5.2 — specs, benchmarks et pricing (The AI Rankings) : https://theairankings.com/zhipu/glm-5/
+* Z.ai — guide développeur API (endpoints OpenAI/Anthropic-compatibles, setup Claude Code) : https://baeseokjae.github.io/posts/z-ai-api-developer-guide-2026/
 * GLM Coding Plan — tiers et quotas (Lite/Pro/Max, mis à jour 2026-07-20) :
   https://www.aipricing.guru/z-ai-subscription-pricing/
-* Landscape open-weight coding mi-2026 (GLM‑5.2, MiniMax M3, Kimi, DeepSeek V4, Qwen3-Coder-Next) :
-  https://kilo.ai/open-source-models
+* Landscape open-weight coding (Kimi, GLM, MiniMax, DeepSeek, Qwen3-Coder-Next) : https://kilo.ai/open-source-models
 * Qwen3-Coder — famille officielle et pointage juillet 2026 (Qwen3-Coder-Next reste la ligne locale) :
   https://github.com/QwenLM/Qwen3-Coder
 * Anthropic — chronologie d'accès Fable 5 jusqu'au 19 juillet, bascule crédits au 20 juillet :
   https://www.anthropic.com/news/redeploying-fable-5
-* Kimi — Kimi K3 Tech Blog : architecture, benchmarks et limites :
-  https://www.kimi.com/fr-fr/blog/kimi-k3
-* Moonshot AI / Hugging Face — Kimi K3 : poids complets, architecture, paramètres actifs, contexte et licence :
-  https://huggingface.co/moonshotai/Kimi-K3
-* Kimi Code — configuration actuelle de K3 : efforts low/high/max, défaut high, contexte selon le plan :
-  https://www.kimi.com/code/docs/en/kimi-code/models.html
+* Kimi Code — modèles disponibles, efforts et contexte selon le plan : https://www.kimi.com/code/docs/en/kimi-code/models.html
 * Kimi Code — historique de raisonnement et correctifs de sécurité du CLI :
   https://www.kimi.com/code/docs/en/kimi-code/whats-new.html
-* Z.ai — GLM‑5.2 : architecture, efforts, benchmarks et contexte 1M : https://z.ai/blog/glm-5.2
-* Z.ai / Hugging Face — checkpoint GLM‑5.2, 753B paramètres, licence MIT : https://huggingface.co/zai-org/GLM-5.2
-* Z.ai — tarification API officielle GLM‑5.2 : https://docs.z.ai/guides/overview/pricing
-* GLM‑5.3 — sortie, 743B, benchmarks Z.ai (Decrypt) : https://decrypt.co/375684/china-z-ai-glm-5-3-top-open-weigh
-* GLM‑5.4 — disponibilité dans le Coding Plan, API non ouverte au 24 novembre 2026 :
-  https://apidog.com/blog/glm-5-4-pricing/
+* Z.ai — tarification API officielle : https://docs.z.ai/guides/overview/pricing
+* GLM‑5.3 — sortie et benchmarks Z.ai (Decrypt) : https://decrypt.co/375684/china-z-ai-glm-5-3-top-open-weigh
+* GLM‑5.3 — specs, licence, auto-hébergement et API (Kingy AI) : https://kingy.ai/blog/glm-5-3-specs-benchmarks-api-how-to-use/
+* GLM‑5.3 — protocoles API, efforts et poids publics (Ofox) : https://ofox.ai/blog/glm-5-3-benchmarks-access-2026/
+* GLM‑5.4 — disponibilité dans le Coding Plan : https://apidog.com/blog/glm-5-4-pricing/
 * Kimi K3.1 Pro — tarifs officiels, Highspeed et poids ouverts : https://qcode.cc/en/kimi-k3-1-pro-api-pricing
+* Kimi K3.1 Pro — fiche Hugging Face : architecture, paramètres activés, contexte, efforts et licence : https://huggingface.co/moonshotai/Kimi-K3.1-Pro
+* Kimi K3.1 Pro — specs, tarifs, auto-hébergement et benchmarks (Morph) : https://www.morphllm.com/kimi-k3-1
 * DeepSeek — modèles et tarifs (V4.1 Flash, V4 Pro, heures creuses) : https://api-docs.deepseek.com/quick_start/pricing
+* MiniMax M3.1 Flash — specs, tarifs, poids et licence : https://codersera.com/blog/minimax-m3-1-flash-complete-guide-2026/amp/
+* MiniMax M3.1 — annonce et statut de disponibilité : https://aireiter.com/blog/minimax-m3-1-release-api
 * Vals — Terminal-Bench 4.0 (Fable 5.2, Opus 5.5, Kimi K3.1 Pro, GPT‑6.2) : https://vals.ai/benchmarks/terminal-bench-4
 * Qwen / Hugging Face — Qwen3-Coder-Next et GGUF officiels, Q4_K_M 48,4 Go, Q8_0 84,8 Go :
   https://huggingface.co/Qwen/Qwen3-Coder-Next-GGUF

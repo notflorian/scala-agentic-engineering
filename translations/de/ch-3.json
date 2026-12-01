@@ -44,28 +44,28 @@
     "translation_sha256": "6e00c5cb15b3b01fef7d4d24ae6416a9073de4778e2515a2580cee861e49e4ff"
   },
   "s-11": {
-    "source_sha256": "a0c186ed8ce86b78b7f70e6180329bcdb563fcbd9a31e09b610638bc9cef84c2",
-    "translation_sha256": "43f3c0eb5fc7db79f89719448040caf83d91ae92c1b96c590f3fc4172eb14e00"
+    "source_sha256": "a76dba14159b315ebd60dad1b2d06e35f1ced2f4730bbb0e21c202ad80ffe0ec",
+    "translation_sha256": "6f936ec52d0421e67fae8859d1c22a9425aeb4ceb09c7985de4a8c1e3299880e"
   },
   "s-12": {
-    "source_sha256": "7200aab73a00758879ca8c6537ad02344d8148b917614ee9eaf3a0ff2f1922fc",
-    "translation_sha256": "fd9f1582d7011b2d5bbd28d6adf80fecd54c39522835c207072234ab53292ad5"
+    "source_sha256": "c9b35c73310da3dba790ce9200bcd9123b35b868091f23ee2eac4fb14aaff5cb",
+    "translation_sha256": "94ca92df0edb51b76aa7eb5696c8aff34ced16762de9b0a3228786006d038c28"
   },
   "s-13": {
     "source_sha256": "050c91160de08a350681bf23607b605fbf23b7e1741167f88a066a6ff9aa0d23",
     "translation_sha256": "3a79c601686c6e8cbff5171397992a4ce12451bf67b09bc04d01639fe57836d1"
   },
   "s-14": {
-    "source_sha256": "23d28329cfd36cd6b989cb83e5e6800e846b5425d2a41a5807d6d6e68bbe464d",
-    "translation_sha256": "c05836d668da7beddcacaab03300ea1d6ab01d1f471908a9bea3ae602f37d7e1"
+    "source_sha256": "e4184aedbcd47739e2e0d4fc46194893499424f3198de62bdc5ced0ac059730e",
+    "translation_sha256": "ee6b764c21f9b2a84999fa0840c0b248be31ffa4604bcb35d754eee1e1c5ee24"
   },
   "s-15": {
-    "source_sha256": "511ace5899bd4c37efdabbaa8617759457fa328c827208d0b615c57e9cc94454",
-    "translation_sha256": "f37b17fab9586aca9e1082f3046c95791232895c2725bdc905147e2575004a1e"
+    "source_sha256": "25de1d503adf8eb244e47161d81bba37739d29b6d0933c5288c470a30c32f509",
+    "translation_sha256": "00326a923446b509cbcece25b69644c11ab44c604c7816e846e306b5dfdb92ed"
   },
   "s-16": {
-    "source_sha256": "242f647aff7fb738315c2ff189cea25476385e9238e6a4f10bae5af0a2e2a895",
-    "translation_sha256": "849fdf91ed243f2f96fe766669c6d466e38cacd1a35820523346957525841be1"
+    "source_sha256": "31bb9beba9d16268b748f5e0c7817225e7f2bb0bc402cf0247ceaa7202bfe226",
+    "translation_sha256": "ad50fd129ccd2b67ee93b3d4f6a422d78e0e4ece85ffe25b14d263c19c064a3c"
   },
   "s-17": {
     "source_sha256": "1030614105ed106dbb47aa0a2acc56519e248e146145ba6651630e90affbb40c",
