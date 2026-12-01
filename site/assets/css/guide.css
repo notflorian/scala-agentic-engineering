@@ -251,7 +251,7 @@ details[open] > summary .small-icon { transform: rotate(180deg); }
   font-size: var(--ui-size);
   line-height: 1.35;
 }
-#chapter-nav ul, .guide-toc ul, .topic-grid, .footer-links, .recovery-links {
+#chapter-nav ul, .guide-toc ul, .topic-grid, .footer-links, .recovery-links, .language-links {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -406,7 +406,7 @@ details[open] > summary .small-icon { transform: rotate(180deg); }
   margin: 0 0 var(--space-5);
   color: var(--muted);
 }
-.home-actions, .recovery-links {
+.home-actions, .recovery-links, .language-links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
@@ -513,8 +513,8 @@ details[open] > summary .small-icon { transform: rotate(180deg); }
 .footer-top { margin-inline-start: auto; }
 .docs-footer p { margin-block: var(--space-3) 0; }
 .docs-footer a { color: var(--muted); }
-.not-found { max-width: 48rem; margin: 0 auto; padding: 12vh var(--gutter) var(--space-6); }
-.not-found h1 { margin-block-start: var(--space-4); }
+:is(.not-found, .language-landing) { max-width: 48rem; margin: 0 auto; padding: 12vh var(--gutter) var(--space-6); }
+:is(.not-found, .language-landing) h1 { margin-block-start: var(--space-4); }
 
 /* Editorial typography, tables and fenced code */
 .prose :is(h2, h3, h4, h5, h6) { margin-block: var(--space-6) var(--space-3); }

@@ -30,6 +30,11 @@ jobs:
           bundler-cache: true
         env:
           BUNDLE_FROZEN: "true"
+      - name: Validate a host-root deployment
+        run: scripts/build
+        env:
+          PAGES_URL: https://notflorian.github.io
+          PAGES_BASEURL: ""
       - name: Build and validate
         run: scripts/build
         env:

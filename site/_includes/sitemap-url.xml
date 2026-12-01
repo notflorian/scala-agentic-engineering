@@ -1,0 +1,4 @@
+<url>
+  <loc>{{ include.url | absolute_url | xml_escape }}</loc>
+  {% include hreflang.html key=include.key xml=true -%}
+</url>

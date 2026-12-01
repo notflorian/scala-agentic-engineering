@@ -1,0 +1,16 @@
+{% assign fallback_url = '/' -%}
+{% assign link_tag = 'link' -%}
+{% assign link_end = '>' -%}
+{% if include.xml -%}
+  {% assign link_tag = 'xhtml:link' -%}
+  {% assign link_end = ' />' -%}
+{% endif -%}
+{% for locale in site.data.locales -%}
+  {% assign code = locale | first -%}
+  {% assign peer = site.data.chapters[code] | where: 'id', include.key | first -%}
+  {% if code == 'en' and include.key != 'home' -%}
+    {% assign fallback_url = peer.url -%}
+  {% endif -%}
+  <{{ link_tag }} rel="alternate" hreflang="{{ code }}" href="{{ peer.url | absolute_url | xml_escape }}"{{ link_end }}
+{% endfor -%}
+<{{ link_tag }} rel="alternate" hreflang="x-default" href="{{ fallback_url | absolute_url | xml_escape }}"{{ link_end }}
