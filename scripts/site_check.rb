@@ -13,6 +13,7 @@ root = Pathname(directory).expand_path
 chapters = JSON.parse(File.read(catalog))
 locales = JSON.parse(File.read("site/_data/locales.json"))
 navigation = JSON.parse(File.read("site/_data/navigation.json"))
+last_checked = JSON.parse(File.read("site/_data/last_checked.json"))
 groups = navigation.fetch("groups")
 topics = navigation.fetch("topics")
 errors = []
@@ -156,6 +157,9 @@ chapters.each do |lang, items|
     if order.zero? && !document.at_css("footer a[href='#{baseurl}/']")
       errors << "#{route}: missing link back to the language selector"
     end
+    checked = document.css(".last-checked time").map { |node| node["datetime"] }
+    errors << "#{route}: last-checked date does not match site/_data/last_checked.json" unless
+      checked == [last_checked[item.fetch("id")]].compact
     switch = document.css(".locale-nav a").to_h { |node| [node["hreflang"], origin + node["href"]] }
     errors << "#{route}: locale selector changes chapter" unless switch == equivalents.reject { |key| key == "x-default" }
     nav_nodes = document.css("#chapter-nav a")

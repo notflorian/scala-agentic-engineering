@@ -234,10 +234,11 @@ Portanto, um modelo mais caro pode ser a melhor compra se evitar uma exploraçã
 >   a lista de ferramentas durante a sessão, ou use as alterações de ferramentas durante a conversa (beta)
 >   `inline-tools-2026-09-15`, através de mensagens `role: "system"`.
 >   Pedido modificando `tools`;
-> - **Fable 5.1 e Opus 5.5 não leem os thinking blocks de Fable 5.2** (se suprimem sem erros, portanto o(
->   O raciocínio é perdido em silêncio) ; Fable 5.2 lê os de 5.1 eOpus 5.5.
->   (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`) só se dirigem a `claude-opus-4-8` e
->   `claude-opus-5`: registra o modelo executado;
+> - **Fable 5.1 e Opus 5.5 não leem os thinking blocks de Fable 5.2** (são removidos sem erro, então o
+>   raciocínio se perde em silêncio); Fable 5.2 lê os de 5.1 e os de Opus 5.5. Os fallbacks do servidor
+>   (beta `server-side-fallback-2026-07-01`) mudam para outro modelo quando uma solicitação é recusada: `fallbacks: "default"`
+>   escolhe o destino conforme a categoria de recusa, e a forma de array nomeia o modelo de fallback. O raciocínio do
+>   Fable 5.2 não é transferido: registre o modelo que realmente foi executado;
 > - `computer_20251124` devolve 400 (excepto Bedrock): utilizar `computer_toolset_20260801` ;
 > - O advisor de um executánte Fable 5.2 deve ser `claude-fable-5-2` ou `claude-mythos-5-2` ;
 > - o thinking conta na `max_tokens` (risco de `stop_reason: "max_tokens"` antes de qualquer texto) e Fable 5.2 para o seu
@@ -432,7 +433,7 @@ Este aumento da capacidade não justifica qualquer autonomia adicional. Com Astr
 
 Os números de lançamento de Astra são particularmente fortes no **coding agentique et computer use**, mas devem permanecer amarrados ao seu arnês. OpenAI informa em particular: Terminal-Bench 4.0 **57,9 % Astra vs. 55,8 % Fable 5.1**DeepSWE 1.1 **74,1 % vs. 67,4 %**, FrontierCode Extended **64,5 % vs. 63,6 %** e suas tarefas internas de migração DB **63,9 % vs. 57,8 %**. Em AutomationBench, Astra alcançou **41,4 % vs. 31,4 %** para Fable 5.1. Estas são avaliações publicadas por OpenAI : úteis como sinal, nunca como veredicto sobre Scala.
 
-A avaliação independente artificial Analysis matiza fortemente a tabela. **Coding Agent Index v1.4**, Claude Code + Fable 5.1 (`max`, com fallback) consegue **70** contra **67** para Codex + Astra (`max`), mas Astra consome aproximadamente **4,0M tokens/tareia contra 7,1M** e custa ao redor de **$4,72/tâche contre $9,18**. Sobre o **Intelligence Index**, Fable 5.1 `max` está também à frente (**66 vs. 61**) Portanto, o bom ensino não é " Astra" > Fable "B": **Fable mantém uma pequena vantagem de qualidade agregada nestes protocolos, Astra uma vantagem importante de eficácia por tarefa em Codex**.
+A avaliação independente da Artificial Analysis matiza bastante o quadro. Referência histórica (GPT‑6 Astra original e Fable 5.1): no seu **Coding Agent Index v1.4**, Claude Code + Fable 5.1 (`max`, com fallback) consegue **70** contra **67** para Codex + Astra (`max`), mas Astra consome aproximadamente **4,0M tokens/tareia contra 7,1M** e custa ao redor de **$4,72/tâche contre $9,18**. Sobre o **Intelligence Index**, Fable 5.1 `max` está também à frente (**66 vs. 61**) Portanto, o bom ensino não é " Astra" > Fable "B": **Fable mantém uma pequena vantagem de qualidade agregada nestes protocolos, Astra uma vantagem importante de eficácia por tarefa em Codex**.
 
 Astra também publica um lembrete muito bom longo contexto em MRCR v2: **100 % à 256–512K** e **96,3 % à 512K–1M**. Não converta estas pontuações em permissão para enviar o monorepo inteiro: para além de 272K, sua tarifa aumenta e o *context rot* continua a ser um problema de raciocínio, não só de capacidade física.
 
@@ -470,7 +471,7 @@ Compare a **modelo no seu arness real**, não um número de editor isolado. Fabl
 | ZDR | Clientes API admissíveis | 30 dias por defeito, excepção contratual necessária | Filtrar tarefas por requisitos de privacidade |
 | Missões prolongadas | Async tools, mid-turn steering | Esforço por torre, thinking relacionado ao histórico | Proteger o Estado, as ferramentas e as regras de paragem |
 
-**Lectura de benchmarks.** Anthropic anúncio Fable 5.2 diante de Astra en FrontierCode 2.0, FrontierSWE v2 e OSWorld 2.1, mas são uns **resultados de edição**El Coding Agente Índice de Análise Artificial Comparado Claude Code + Opus 5.5 à Codex + Astra indica um compromisso diferente entre taxa de sucesso , custo e duração; ** não mede Fable 5.2**A comparação histórica Fable 5.1/Astra já não deve servir como regra de roteamento atual. Os resultados independentes de Vals também mostram que Fable 5.2 não é sistematicamente melhor do queOpus 5.5.
+**Leitura dos benchmarks.** A Anthropic coloca o Fable 5.2 à frente do Astra em FrontierCode 2.0, FrontierSWE v2 e OSWorld 2.1, mas são **resultados do fornecedor**. O Coding Agent Index da Artificial Analysis agora mede o Fable 5.2: no fim de novembro de 2026, Claude Code + Fable 5.2 obtém **58,5** em `xhigh` e 58,2 em `high`, Claude Code + Opus 5.5 `max` 58,2, Codex + GPT‑6.2 Astra `max` 53,5 e Codex + GPT‑6.2 Sol `xhigh` 49,8. A diferença Fable 5.2 / Opus 5.5 fica dentro do ruído, e o índice não diz nada sobre o custo por tarefa no seu harness. A comparação histórica Fable 5.1/Astra não deve mais servir como regra de roteamento atual. Os resultados independentes da Vals também mostram que o Fable 5.2 não é sistematicamente melhor que o Opus 5.5.
 
 Regra de roteamento prática:
 
@@ -501,7 +502,7 @@ Mesma tarefa realmente de fronteira, Astra vs Fable
 Já não se fixa um par permanente Claude writer / Codex reviewer law. **O writer é escolhido por natureza de tarefa** : Sol 6.2 geralmente possui a saída padrão; Opus 5.5 A outra família é utilizada para repassar ou replantear-se independentemente. Duplicar as duas trajetórias completas só é justificado para um bake-off ou uma decisão realmente fronteiriça.
 
 <!-- section: s-11 -->
-### Em relação aos modelos open-weight chineses (Kimi K3, GLM‑5.2, e o resto do cluster)
+### Modelos open-weight chineses (Kimi, GLM e o resto do cluster)
 
 Desde2026, uma terceira família foi imposta ao lado deAnthropic e deOpenAI : os modelos **Abiertos chineses de nível fronteiriço**, que atingem uma codificação de agentes perto de Sonnet/Opus a um custo por token muito inferior. Para um idoso Scala que já está pilotando Claude Code e Codex, não são substitutos do driver diário, mas ** uma alavanca de custo numa classe exata de subtareas** e uma **opção de soberania** (self-host) para código sensível.
 
@@ -511,6 +512,14 @@ Desde2026, uma terceira família foi imposta ao lado deAnthropic e deOpenAI : os
 |-------------|--------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|--------------------------|---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
 | **Kimi K3** | Moonshot API, OpenRouter (`moonshotai/kimi-k3`), Kimi Code CLI; **pesos completos publicados** Licenciado Kimi K3 | MoE 2.8T total, **104B ativados** ; 896 especialistas, 16 ativados; KDA + Atenção Residentes, visão nativa    | Até 1M segundo o plano | **$3 / $15** (cache-hit input $0.30)  | Pontuação editor de esforço máximo e com vários arneses; excelentes sinais frontal e longo horizonte, para confirmar em Scala                   |
 | **GLM‑5.2** | Zhipu/Z.a.i. API OpenAI- ** e Anthropic- Compatível**, GLM Coding Plan; checkpoint MIT publicado                      | MoE **753B** Total BF16 ; número de activos não documentados oficialmente ; esparcimento atenção | 1M                       | **$[$1.40 /$4.40** (cache input $0.26) | Pontuação editor: SWE-bench Pro **62.1**, TerminalBench 2.1 81.0 com Terminus-2 e 82.7 melhor arness; para comparar com o mesmo protocolo |
+
+> **Versões mais recentes (em 1 de dezembro de 2026).** Esta tabela documenta Kimi K3 e GLM‑5.2, aos quais se
+> referem as medições citadas. Desde então, **GLM‑5.3** (14 de agosto de 2026, 743B, post-training ampliado sobre a base 5.2) é
+> o modelo atual da Z.ai, e **GLM‑5.4** é oferecido no GLM Coding Plan, sem API de pagamento por uso aberta no fim de
+> novembro. **Kimi K3.1 Pro** (23 de outubro de 2026) custa **$2 / $10** (cache-hit $0.20), com 1M de contexto e
+> pesos publicados no início de novembro; sua variante Highspeed custa $4 / $20. No Terminal-Bench 4.0 (Vals,
+> Mini-SWE-agent), K3.1 Pro obtém 63,64 % por $4,57/tarefa, no nível do GPT‑6.2 Astra. Para um novo
+> bake-off, parta dessas versões e verifique seus níveis de esforço antes de fixar o protocolo.
 
 **Esforço de raciocínio.** GLM‑5.2 exposição **High** y **Max**. Kimi K3 exposição `reasoning_effort: low | high | max`A página modelo/API indica **`max` Predefinição:**, enquanto Kimi Code pode definir um defeito diferente segundo sua versão e plano: portanto, sempre fixa o esforço explicitamente em um benchmark ou automação. 1M depende do plano: 256K em Moderato, até 1M em Allegretto e acima. Para uma tarefa interativa curta, começa em `low` o `high` ; reserva `max` às missões prolongadas em que se justifica o seu custo de saída.
 
@@ -542,7 +551,7 @@ Se o GLM se torna uma ferramenta utilizada a cada semana ou traz um ganho mensur
 <!-- section: s-14 -->
 #### O resto do cluster (para localizar, não para adotar tudo)
 
-`MiniMax M3` (junio) 2026) é o primeiro open-weight a combinar codificação fronteiriça, contexto 1M *y* multimodalidade nativa (cabeça de Open-weight em SWE-bench Pro a 59.0 antes GLM‑5.2). `DeepSeek V4` decae um V4 Pro e um V4 Flash$0.14/$0.28 /M) imbatível na relação custo/contexto longo para a classificação massiva. Nenhum é o melhor em todas as partes a cena da noite livre de meados de2026 É um cluster apertado onde a escolha correta depende da tarefa e do preço, não de uma classificação global.
+`MiniMax M3` (junho de 2026, seguido de um M3.1) é o primeiro open-weight a combinar codificação de nível frontier, contexto de 1M *e* multimodalidade nativa (líder open-weight no SWE-bench Pro com 59.0 antes do GLM‑5.2). `DeepSeek V4` se divide em um V4 Pro e um Flash, hoje V4.1 Flash (`deepseek-flash`, $0.15/$0.60 /M fora do horário de pico, $0.30/$1.20 no horário de pico), imbatíveis na relação custo/contexto longo para triagem em massa. Nenhum é «o melhor em tudo»: a cena open-weight de meados de 2026 é um cluster apertado onde a boa escolha depende da tarefa e do preço, não de uma classificação global.
 
 <!-- section: s-15 -->
 #### Duas reservas à cabeça
@@ -551,7 +560,7 @@ Se o GLM se torna uma ferramenta utilizada a cada semana ou traz um ganho mensur
 2. **Metodologia de benchmark.** As tabelas de edição misturam arneses diferentes (KimiCode, Claude Code, Codex, mini-SWE-agente) e K3 é sensível à preservação da história de *thinking*. As diferenças que são muitas vezes inferiores a um ponto: nem sempre sobrevivem a uma mudança de arneses. Regra sem alterações: **Bake-off controlado em suas tarefas reais** (versões fixas, permissões fixas, testes de aceitação deterministas, custo por mudança aceite), não adoção baseada em uma classificação.
 
 <!-- section: s-16 -->
-#### Protocolo do bake-off Scala : Kimi K3 contra GLM‑5.2
+#### Protocolo de bake-off Scala: Kimi contra GLM
 
 Não só compara as respostas finais. Use pelo menos **15 tarefas privadas**, nunca publicadas, repartidas entre:
 
