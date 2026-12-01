@@ -1,6 +1,14 @@
 {
   "en": {
     "name": "English",
+    "analytics": {
+      "settings": "Analytics settings",
+      "title": "Audience measurement",
+      "description": "With your permission, Google Analytics uses cookies to measure page visits and interactions such as scrolling and clicks on external links. You can change your choice at any time.",
+      "privacy": "Google privacy policy",
+      "reject": "Reject",
+      "accept": "Accept"
+    },
     "choose_language": "Choose a language",
     "description": "A guide to agentic engineering for senior Scala developers, covering model selection, workflows, testing, costs, and delivery.",
     "chapter_description": "{chapter} · The senior Scala developer’s guide to agentic engineering.",
@@ -61,6 +69,14 @@
   },
   "fr": {
     "name": "Français",
+    "analytics": {
+      "settings": "Réglages de mesure d’audience",
+      "title": "Mesure d’audience",
+      "description": "Avec ton accord, Google Analytics utilise des cookies pour mesurer les visites et des interactions comme le défilement et les clics sur des liens externes. Tu peux modifier ton choix à tout moment.",
+      "privacy": "Politique de confidentialité de Google",
+      "reject": "Refuser",
+      "accept": "Accepter"
+    },
     "choose_language": "Choisir une langue",
     "description": "Guide d’ingénierie agentique pour les développeurs Scala seniors. Choix des modèles, workflows, tests, coûts et livraison.",
     "chapter_description": "{chapter} · Le guide d’ingénierie agentique pour les développeurs Scala seniors.",
@@ -121,6 +137,14 @@
   },
   "es": {
     "name": "Español",
+    "analytics": {
+      "settings": "Preferencias de analítica",
+      "title": "Medición de audiencia",
+      "description": "Con tu permiso, Google Analytics utiliza cookies para medir las visitas y las interacciones, como el desplazamiento y los clics en enlaces externos. Puedes cambiar tu elección en cualquier momento.",
+      "privacy": "Política de privacidad de Google",
+      "reject": "Rechazar",
+      "accept": "Aceptar"
+    },
     "choose_language": "Elige un idioma",
     "description": "Guía de ingeniería agéntica para desarrolladores sénior de Scala. Modelos, flujos de trabajo, pruebas, costes y entrega.",
     "chapter_description": "{chapter} · Guía de ingeniería agéntica para desarrolladores sénior de Scala.",
@@ -181,6 +205,14 @@
   },
   "pt": {
     "name": "Português",
+    "analytics": {
+      "settings": "Preferências de análise",
+      "title": "Medição de audiência",
+      "description": "Com a sua autorização, o Google Analytics utiliza cookies para medir as visitas e interações, como a rolagem da página e os cliques em links externos. Pode alterar a sua escolha a qualquer momento.",
+      "privacy": "Política de privacidade do Google",
+      "reject": "Recusar",
+      "accept": "Aceitar"
+    },
     "choose_language": "Escolha um idioma",
     "description": "Guia de engenharia agêntica para profissionais seniores de Scala. Modelos, fluxos de trabalho, testes, custos e entrega.",
     "chapter_description": "{chapter} · Guia de engenharia agêntica para profissionais seniores de Scala.",
@@ -241,6 +273,14 @@
   },
   "it": {
     "name": "Italiano",
+    "analytics": {
+      "settings": "Preferenze di analisi",
+      "title": "Misurazione del pubblico",
+      "description": "Con il tuo consenso, Google Analytics usa i cookie per misurare le visite e le interazioni, come lo scorrimento e i clic sui link esterni. Puoi cambiare scelta in qualsiasi momento.",
+      "privacy": "Informativa sulla privacy di Google",
+      "reject": "Rifiuta",
+      "accept": "Accetta"
+    },
     "choose_language": "Scegli una lingua",
     "description": "Guida all’ingegneria agentica per sviluppatori Scala senior. Modelli, flussi di lavoro, test, costi e rilascio.",
     "chapter_description": "{chapter} · Guida all’ingegneria agentica per sviluppatori Scala senior.",
@@ -301,6 +341,14 @@
   },
   "de": {
     "name": "Deutsch",
+    "analytics": {
+      "settings": "Statistikeinstellungen",
+      "title": "Reichweitenmessung",
+      "description": "Mit deiner Einwilligung verwendet Google Analytics Cookies, um Seitenaufrufe und Interaktionen wie Scrollen und Klicks auf externe Links zu messen. Du kannst deine Auswahl jederzeit ändern.",
+      "privacy": "Datenschutzerklärung von Google",
+      "reject": "Ablehnen",
+      "accept": "Akzeptieren"
+    },
     "choose_language": "Sprache auswählen",
     "description": "Leitfaden für agentenbasierte Softwareentwicklung mit Scala für erfahrene Entwicklerinnen und Entwickler. Modelle, Arbeitsabläufe, Tests, Kosten und Auslieferung.",
     "chapter_description": "{chapter} · Leitfaden für agentenbasierte Softwareentwicklung mit Scala.",

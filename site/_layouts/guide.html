@@ -81,10 +81,12 @@ layout: table_wrappers
             {% if chapter.toc.size > 1 -%}<li class="footer-top"><a href="#top">{{ labels.top | escape }}</a></li>{% endif -%}
           </ul>
           <p>{{ site.title | escape }} <span aria-hidden="true">·</span> <a href="{{ '/LICENSE' | relative_url }}">Apache-2.0</a></p>
+          {% include analytics-preferences.html %}
         </footer>
       </div>
     </main>
   </div>
   {% include guide-search.html %}
+  {% include analytics-consent.html %}
 </body>
 </html>
