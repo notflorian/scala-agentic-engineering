@@ -5,10 +5,10 @@
   },
   "s-1": {
     "source_sha256": "fddc2d76ba9f486240d9157af6152d49334733417d962851f24ef81d4e2e579d",
-    "translation_sha256": "94c2ea83b26316901c46e65017a4a58913a151ebda2a828cf212630b7e076810"
+    "translation_sha256": "a29a102c4f23fab5140d427658ad81af9747017bef630edffdc0a71ce01a5b42"
   },
   "s-2": {
     "source_sha256": "de2dcaa749d15cc294e94286dde63f4780e143160c00aea9f407a7a2c38100d9",
-    "translation_sha256": "f874365c2d02daeb481dd21ac9cbfcf702b3dab26d4c248295c916d96265e1fb"
+    "translation_sha256": "9bcd094207eb40960c742abbf0c7134118f67a095db7b17bfd71b888d6d65df3"
   }
 }
