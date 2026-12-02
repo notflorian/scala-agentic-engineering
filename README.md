@@ -56,7 +56,7 @@ Configure a custom domain under **Settings → Pages**. The workflow reads the a
 
 ### Search discovery
 
-The language selector is the `x-default` alternate for the localized homepages. Chapters use their English counterpart as the fallback. Every page has its own canonical URL, and the sitemap includes the same alternate groups as the HTML.
+The language selector is the `x-default` alternate for the localized homepages. Visitors who open it are redirected to the locale they last picked (stored in the `locale` cookie), then to the first supported browser language, then to English; crawlers and the "choose language" links (`#choose-language`) see the selector itself. Chapters use their English counterpart as the fallback. Every page has its own canonical URL, and the sitemap includes the same alternate groups as the HTML.
 
 Add the project as a URL-prefix property in [Google Search Console](https://support.google.com/webmasters/answer/9008080). Copy the HTML verification meta tag into the `<head>` of `site/index.html`, deploy it, then verify the property. In [Bing Webmaster Tools](https://www.bing.com/webmasters/help/add-and-verify-site-12184f8b), import the verified Google property or add the Bing verification meta tag to the same template.
 

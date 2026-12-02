@@ -78,7 +78,7 @@ layout: table_wrappers
           {% assign download = '/' | append: page.lang | append: '/guide.md' -%}
           <ul class="footer-links">
             {% if page.translation_key == "home" -%}
-              <li><a href="{{ '/' | relative_url }}">{{ labels.choose_language | escape }}</a></li>
+              <li><a href="{{ '/' | relative_url }}#choose-language">{{ labels.choose_language | escape }}</a></li>
             {% endif -%}
             <li><a href="{{ download | relative_url }}" download>{{ labels.download | escape }}</a></li>
             <li><a href="{{ site.source_url }}">{{ labels.source | escape }}</a></li>
