@@ -360,6 +360,17 @@ function localizeNotFound() {
     template.content.querySelector("h1").textContent);
 }
 
+function rememberLocale() {
+  document.getElementById("language-picker")?.addEventListener("click", (event) => {
+    const link = event.target.closest("a[hreflang]");
+    if (!link) return;
+    const lang = link.hreflang;
+    const root = link.pathname.slice(0, link.pathname.indexOf(`/${lang}/`) + 1);
+    document.cookie = `locale=${lang}; path=${root}; max-age=31536000; SameSite=Lax`;
+  });
+}
+
+rememberLocale();
 setupNavigation();
 setupArticle();
 setupContents();

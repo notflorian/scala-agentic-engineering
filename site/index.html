@@ -13,6 +13,22 @@ permalink: /
   <meta name="description" content="{{ labels.description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
   {% include hreflang.html key='home' -%}
+  <script>
+    // Saved locale cookie first, then the browser languages, then English.
+    // The "choose language" links open #choose-language and skip the redirect.
+    // Crawlers also skip it so this language selector stays indexable.
+    if (location.hash !== "#choose-language" && !/bot|crawl|spider|slurp/i.test(navigator.userAgent)) {
+      const locales = [{% for locale in site.data.locales %}"{{ locale | first }}"{% unless forloop.last %}, {% endunless %}{% endfor %}];
+      const saved = document.cookie.match(/(?:^|; )locale=([^;]*)/);
+      const wanted = [saved && saved[1], ...(navigator.languages || [navigator.language])];
+      const locale = wanted.map((tag) => String(tag).toLowerCase().split("-")[0]).find((code) => locales.includes(code)) || "en";
+      location.replace("{{ '/' | relative_url }}" + locale + "/" + location.hash);
+    }
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest(".language-links a[hreflang]");
+      if (link) document.cookie = `locale=${link.hreflang}; path={{ '/' | relative_url }}; max-age=31536000; SameSite=Lax`;
+    });
+  </script>
   {% include guide-styles.html %}
 </head>
 <body class="docs-site">

@@ -154,7 +154,7 @@ chapters.each do |lang, items|
     errors << "#{route}: invalid language or main landmark" unless document.at_css("html")["lang"] == lang &&
       document.css("main#main-content").size == 1
     check_indexable_head(document, route, canonical, equivalents, errors)
-    if order.zero? && !document.at_css("footer a[href='#{baseurl}/']")
+    if order.zero? && !document.at_css("footer a[href='#{baseurl}/#choose-language']")
       errors << "#{route}: missing link back to the language selector"
     end
     checked = document.css(".last-checked time").map { |node| node["datetime"] }
