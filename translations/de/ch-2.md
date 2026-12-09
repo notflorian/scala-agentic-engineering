@@ -1,7 +1,7 @@
 <!-- section: chapter -->
 # 2. Empfohlener Technologie-Stack
 
-Mit **MacBook Pro 16" M5 Max... 18 CPU-Herzen, 40 GPU-Herzen, Neural Engine 16 Herzen, 128 Geschlossener Speicher GB, SSD 8 To**, **IntelliJ Ultimat**, **Scala/Java/Play/Spark**, würde ich diesen Stack wählen:
+Mit einem **MacBook Pro 16" M5 Max, CPU mit 18 Kernen, GPU mit 40 Kernen, Neural Engine mit 16 Kernen, 128 GB gemeinsamem Arbeitsspeicher, SSD mit 8 TB**, **IntelliJ Ultimate** und **Scala/Java/Play/Spark** würde ich diesen Stack wählen:
 
 | Schlaf                 | Werkzeug                                                 | Rolle                                                                                                                                   |
 |------------------------|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|

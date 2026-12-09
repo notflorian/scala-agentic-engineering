@@ -1,14 +1,14 @@
 <!-- section: chapter -->
 # 2. Recommended stack
 
-With **MacBook Pro 16" M5 Max, 18 CPU hearts, 40 GPU hearts, Neural Engine 16 hearts, 128 Go Unified Memory, SSD 8 To**, **IntelliJ Ultimate**, **Scala/Java/Play/Spark**I'd choose this stack:
+With a **16" MacBook Pro M5 Max, 18 CPU cores, 40 GPU cores, Neural Engine with 16 cores, 128 GB of unified memory, SSD 8 TB**, **IntelliJ Ultimate**, and **Scala/Java/Play/Spark**, I would choose this stack:
 
 | Layer                 | Tool                                                 | Role                                                                                                                                   |
 |------------------------|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
 | Main FDI          | **IntelliJ Ultimate**                                 | Navigation, typing, refactoring, debug, testing and screening of agents                                                             |
 | FDI assistance         | **JetBrains AI**                                      | Completing Code, Next Edit Suggestions, AI Actions and Small Transformations without replacing the Senior Agent                         |
 | Senior Agent Claude | **Claude Code Max**                                   | Opus 5.5 `medium` for agentic coding, architecture and debugging; Sonnet 5.5 `medium` for micro-dev; Fable 5.2 Climbing front line |
-| Local model           | **Qwen4-35B-A3B (GGUF Unsloth) / Qwen3.8-27B**        | Qwen4-35B-A3B as fast baseline; Qwen3.8-27B as challenger quality-first to measure                                                |
+| Local model           | **Qwen4-35B-A3B (GGUF Unsloth) / Qwen3.8-27B**        | Qwen4-35B-A3B as fast baseline; Qwen3.8-27B as quality-first challenger to measure                                                |
 | Local Harness          | **Qwen Code or OpenCode**                             | Qwen Code is now a complete agentic harness; OpenCode remains an alternative to be measured                                        |
 | Agent Codex / Reviewer | **Codex in IntelliJ / ChatGPT Desktop / Codex CLI** | GPT‑6.2 Sol `Medium` for ownership end-to-end; GPT‑6 Luna `High` in micro-dev; GPT‑6.2 Astra `Light`+ for frontier tasks      |
 | GitHub workflow        | **GitHub Copilot**                                    | Issued → agent, PR, automatic review and corrections CI for restitories GitHub                                                  |
@@ -33,7 +33,7 @@ Status and maturity of tools:
 | Codex post-PR           | Goal mode, Scheduled Tasks, Cloud and Code Review official | Heartbeats according to surface; permissions and quotas to check; Watch and Fix not confirmed; no automatic merge. See section 12. |
 | Claude Mods             | Available from Claude Code 2.1.287            | Extension JS/TS in-process ; very powerful but unsandboxed : only install audited code and limit its use to the needs only hooks/skills/MCP cover poorly |
 | Jev 1.14                | Early access ; API System One                    | Very good candidate for closed decisions; thresholds to calibrate per task, minimum state, never final authority over critical action                           |
-| Qwen4-35B-A3B local     | Stable model side (released 4 December 2026)     | On 128 GB: UD-Q4_K_XL ≈ 36,2 GB comfortable; UD-Q5_K_M ≈ 42,4 GB recommended; UD-Q6_K ≈ 50,9 GB viable; UD-Q8_K_XL ≈ 62,3 GB loadable with headroom                           |
+| Qwen4-35B-A3B local     | Stable (model side), released 4 December 2026    | On 128 GB: UD-Q4_K_XL ≈ 36,2 GB comfortable; UD-Q5_K_M ≈ 42,4 GB recommended; UD-Q6_K ≈ 50,9 GB viable; UD-Q8_K_XL ≈ 62,3 GB loadable with headroom                           |
 | OpenCode                | Active, LSP partially exp.                    | Validate the LSP Metals on your repo before standardization                                                                                                           |
 | Qwen Code               | Active, serious alternative                      | Auto-Memory/Skills, subagents, workers, MCP/LSP; Agent Teams and Arena remain experimental                                                                     |
 | ChatGPT Desktop / Codex | App desktop ChatGPT, CLI, IDE extension and Cloud | Codex now knows how to manage several sessions/agents; plugins and permissions still have to be audited                                                                  |

@@ -1,7 +1,7 @@
 <!-- section: chapter -->
 # 2. Stack recomendado
 
-Con **MacBook Pro 16" M5 Max, 18 corazones CPU, 40 corazones GPU, Neural Engine 16 corazones, 128 Go de memoria unificada, SSD 8 To**, **IntelliJ Ultimate**, **Scala/Java/Play/Spark**, elegiría esta stack:
+Con un **MacBook Pro 16" M5 Max, CPU de 18 núcleos, GPU de 40 núcleos, Neural Engine de 16 núcleos, 128 GB de memoria unificada, SSD de 8 TB**, **IntelliJ Ultimate** y **Scala/Java/Play/Spark**, elegiría esta stack:
 
 | Capa                 | Herramienta                                                 | Función                                                                                                                                   |
 |------------------------|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
@@ -33,7 +33,7 @@ Situación y madurez de las herramientas:
 | Codex post-PR           | Goal mode, Scheduled tasks, Cloud y Code Review oficiales | Heartbeats por superficie; permisos y cuotas para comprobar; Watch and Fix no confirmado; sin mermelada automática. Véase sección 12. |
 | Claude Mods             | Disponible desde Claude Code 2.1.287            | Extension JS/TS in-process; muy potente pero no sandboxea: nsimplantar sólo código auditado y limitar su uso a las necesidades que hooks/skills/MCP no cubren bien |
 | Jev 1.14                | Early access; API System One                    | Muy buen candidato para las decisiones cerradas; umbrales para el calibre por tarea, estado mínimo, nunca autoridad final sobre una acción crítica                           |
-| Qwen4-35B-A3B local     | Estable lado modelo (salida 4 diciembre 2026)       | Sobre 128 GB: UD-Q4_K_XL ≈ 36,2 GB cómodo; UD-Q5_K_M ≈ 42,4 GB recomendado; UD-Q6_K ≈ 50,9 GB viable; UD-Q8_K_XL ≈ 62,3 GB cargable con margen                           |
+| Qwen4-35B-A3B local     | Estable (modelo), lanzado el 4 de diciembre de 2026 | Con 128 GB: UD-Q4_K_XL ≈ 36,2 GB cómodo; UD-Q5_K_M ≈ 42,4 GB recomendado; UD-Q6_K ≈ 50,9 GB viable; UD-Q8_K_XL ≈ 62,3 GB cargable con margen                           |
 | OpenCode                | Activo, LSP parcialmente exp.                    | Validar el LSP Metals en tu repo de antes estandarización                                                                                                           |
 | Qwen Code               | Activo, alternativa seria                      | Auto-Memory/Skills, subagentes, worktrees, MCP/LSP; Agente Teams y Arena siguen siendo experimentales                                                                     |
 | ChatGPT Desktop / Codex | App desktop ChatGPT, CLI, extensión IDE y Cloud | Codex ahora es capaz de pilotar varias sesiones/agentes; plugins y permisos aún no han sido auditados                                                                  |

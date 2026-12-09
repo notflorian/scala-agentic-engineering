@@ -69,75 +69,75 @@ Portanto, um modelo mais caro pode ser a melhor compra se evitar uma exploraçã
 | Testes, exploração e classificação em grande escala conexa | Multiagente  | **GPT‑6.2 Sol Ultra**                        | Claude apenas sobre as anomalias importantes | O paralelismo paga quando as subtareas são independentes e verificáveis.       |
 | Vários writers nos mesmos arquivos                 | —            | **Para evitar**                                 | Secacionalização                                 | O custo de coordenação é geralmente superior ao benefício.                               |
 
-> **Nota sobre o Qwen4-35B-A3B local** : o modelo oficial é um MoE de **35B parâmetros no total, 3B ativados**, com 40
-> camadas híbridas (Gated DeltaNet + attention sparse), um contexto nativo de **1M de tokens**, a visão em entrada e um
+> **Nota sobre o Qwen4-35B-A3B local**: o modelo oficial é um MoE de **35B parâmetros sem o engram, 3B ativados** (57B armazenados com o engram e a cabeça MTP), com 40
+> camadas híbridas (Gated DeltaNet + atenção esparsa), um contexto nativo de **1M de tokens**, a visão em entrada e um
 > **thinking configurável** (`xhigh`, `high` por padrão, `low`, off). O número
-> reduzido de parâmetros ativos melhora o custo de cálculo, mas os **35B de peso, mais a tabela de embeddings n-grama de
-> 20B (o «engram», ~11,5 Go em GGUF), devem ainda assim residir em
-> memória** — ou ser lidos do SSD : « 3B ativos » não significa portanto que se comporte em RAM como um denso 3B.
+> reduzido de parâmetros ativos diminui o custo computacional. Ainda é preciso carregar os **35B de pesos** e acessar
+> a **tabela de embeddings de n-gramas de 20B** (o «engram»), na memória ou no SSD. «3B ativos» implica, portanto,
+> um uso de memória diferente do de um modelo denso de 3B.
 >
-> Os GGUF **Unsloth Dynamic v3.1** estão divididos em dois arquivos : os pesos (com a cabeça **MTP** opcional de 2B,
-> que permite uma decodificação especulativa com qualquer quantização) e o engram. Os tamanhos úteis aqui são :
-> **UD-IQ4_XS 32 Go**, **UD-Q4_K_XL 36,2 Go**, **UD-Q5_K_M 42,4 Go**, **UD-Q6_K 50,9 Go** e **UD-Q8_K_XL 62,3 Go**. O
-> tamanho do arquivo não é contudo o consumo total : some o cache de contexto, os buffers do backend, o
-> servidor, macOS, IntelliJ, sbt e as JVMs do projeto. Em **128 Go**, todas essas variantes cabem com margem, e
-> llama.cpp pode deixar o engram no SSD (`--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU`) para
-> reduzir a memória residente em cerca de 11,5 Go (UD-Q4_K_XL ≈ 24,7 Go em RAM).
+> Os GGUF **Unsloth Dynamic v3.1** estão divididos em dois arquivos: os pesos (com a cabeça **MTP** opcional de 2B,
+> que permite uma decodificação especulativa com qualquer quantização) e o engram. Os tamanhos úteis aqui são:
+> **UD-IQ4_XS 32 GB**, **UD-Q4_K_XL 36,2 GB**, **UD-Q5_K_M 42,4 GB**, **UD-Q6_K 50,9 GB** e **UD-Q8_K_XL 62,3 GB** para download.
+> O engram ocupa **11,5 GB** em UD-IQ4_XS e UD-Q4_K_XL, **15,4 GB** em UD-Q5_K_M e **21,8 GB** em UD-Q6_K e UD-Q8_K_XL.
+> Com `--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU`, llama.cpp lê o engram do SSD sob demanda.
+> Para UD-Q4_K_XL, a Unsloth indica **cerca de 24,7 GB de pesos** com o engram no SSD. Para estimar a RAM necessária, some
+> o cache KV, os buffers do backend e a memória usada pelo servidor, pelo macOS, pelo IntelliJ, pelo sbt e pelas JVMs do projeto.
 >
 > ```text
-> UD-Q4_K_XL → padrão « margem máxima » : IDE, sbt e várias JVMs permanecem confortáveis, engram no SSD possível.
-> UD-Q5_K_M  → padrão recomendado : melhor compromisso qualidade / memória nesta máquina, engram em RAM.
-> UD-Q6_K    → opção de alta qualidade : amplamente viável em 128 Go se as outras aplicações permanecerem razoáveis.
-> UD-Q8_K_XL → opção de avaliação : carregável com margem, mas benefício a comprovar frente a Q5/Q6.
+> UD-Q4_K_XL → padrão «margem máxima»: IDE, sbt e várias JVMs permanecem confortáveis, engram no SSD possível.
+> UD-Q5_K_M  → padrão recomendado: melhor compromisso qualidade / memória nesta máquina, engram em RAM.
+> UD-Q6_K    → opção de alta qualidade: amplamente viável em 128 GB se as outras aplicações permanecerem razoáveis.
+> UD-Q8_K_XL → opção de avaliação: carregável com margem, mas benefício a comprovar frente a Q5/Q6.
 > ```
 >
 > O contexto declarado pelo modelo (1M de tokens) é uma capacidade máxima, não uma configuração
-> econômica por padrão : preencher a janela pesa muito em cache KV. Para o trabalho agêntico diário, comece por
+> econômica por padrão: preencher a janela pesa muito em cache KV. Para o trabalho agêntico diário, comece por
 > **32K a 64K**, e aumente somente se uma tarefa real justificar.
 >
-> **Recomendação para o seu M5 Max 128 Go** : mantenha **UD-Q4_K_XL e UD-Q5_K_M** no SSD. Use UD-Q5_K_M como perfil
-> diário de pré-análise, resumo de módulos e geração de testes simples ; mude para UD-Q4_K_XL quando IntelliJ,
+> **Recomendação para o seu M5 Max 128 GB**: mantenha **UD-Q4_K_XL e UD-Q5_K_M** no SSD. Use UD-Q5_K_M como perfil
+> diário de pré-análise, resumo de módulos e geração de testes simples, com thinking `low`; mude para UD-Q4_K_XL quando IntelliJ,
 > vários módulos sbt, Spark ou JVMs pesadas já consumirem muita memória. Mantenha UD-Q6_K ou UD-Q8_K_XL apenas se
 > um
-> bake-off Scala mostrar um ganho de qualidade mensurável. Com 8 To de SSD, o armazenamento não é a restrição ; a
+> bake-off Scala mostrar um ganho de qualidade mensurável. Com 8 TB de SSD, o armazenamento não é a restrição; a
 > pressão
-> de memória, a latência e a qualidade por tarefa são.
+> de memória, a latência e a qualidade por tarefa é que são.
 >
-> **Backend Apple Silicon** : teste **MLX-LM e llama.cpp** em vez de fixar imediatamente um único motor. A Unsloth publica
-> uma conversão **MLX 4-bit** oficial e seus Dynamic GGUF ; `llama.cpp` expõe facilmente um servidor
-> compatível com OpenAI e gerencia o engram no SSD, enquanto Unsloth Desktop e `unsloth run` dão um servidor API pronto
-> para usar. Compare os backends com as versões fixadas antes de concluir.
+> **Backend para Apple Silicon**: compare **MLX-LM e llama.cpp** em tarefas de texto, com versões fixadas e as mesmas configurações de decodificação.
+> A conversão **MLX de 4 bits da Unsloth** aceita apenas texto e não inclui a cabeça MTP. Para visão ou decodificação especulativa com MTP,
+> use os GGUF com `llama.cpp` e carregue o projetor de visão se necessário. `llama.cpp` oferece um servidor
+> compatível com OpenAI e permite manter o engram no SSD. Unsloth Desktop e `unsloth run` também oferecem um servidor de API.
 >
-> **Metal e memória cabeada** : não apresente « 75 % » como um limite de hardware absoluto. `llama.cpp` mostra na
+> **Metal e memória wired**: não apresente «75 %» como um limite de hardware absoluto. `llama.cpp` mostra na
 > inicialização `recommendedMaxWorkingSetSize`, que é o valor a observar na versão do macOS e no Mac em questão. O
 > ajuste não documentado `iogpu.wired_limit_mb` existe e é usado pela comunidade, mas não deve se tornar um
-> pré-requisito padrão : teste primeiro o modelo sem modificação do sistema. UD-Q8_K_XL pode funcionar em uma máquina 128 Go,
-> mas um contexto longo ou várias ranhuras podem aproximar o processo desse limite antes de a RAM física
+> pré-requisito padrão: teste primeiro o modelo sem modificação do sistema. Em uma máquina de 128 GB, UD-Q8_K_XL carrega com margem,
+> mas o cache KV de um contexto longo ou de vários slots pode aproximar o processo desse limite antes de a RAM física
 > estar
 > totalmente ocupada.
 >
-> **Protocolo de medição mínimo** : compare UD-Q4_K_XL, UD-Q5_K_M e eventualmente UD-Q6_K nas mesmas dez tarefas Scala, com
-> o mesmo contexto e o mesmo harness. Meça separadamente o prompt processing, o fluxo de geração, o tempo até o
+> **Protocolo de medição mínimo**: compare UD-Q4_K_XL, UD-Q5_K_M e eventualmente UD-Q6_K nas mesmas dez tarefas Scala, com
+> o mesmo contexto, o mesmo nível de thinking e o mesmo harness. Meça separadamente o prompt processing, a velocidade de geração, o tempo até o
 > primeiro token, a memória máxima, a pressão de memória do macOS e a taxa de tarefas aceitas. Não deduza a velocidade
-> do único número de parâmetros ativos : a arquitetura híbrida e a implementação dos kernels podem produzir
+> apenas do número de parâmetros ativos: a arquitetura híbrida e a implementação dos kernels podem produzir
 > diferenças
 > importantes entre backends.
 >
 > **Qwen3.8-27B.** O denso **Qwen3.8-27B** torna-se o challenger local quality-first a adicionar ao
-> bake-off Scala. A Qwen publica um contexto podendo ir até 1M conforme o deployment e pontuações do editor de 73 em
-> Terminal-Bench 2.1 e 61,7 em SWE-bench Pro. Esses números não justificam substituir o Qwen4-35B-A3B por padrão :
+> bake-off Scala. A Qwen publica um contexto que pode chegar a 1M conforme o deployment e pontuações do fabricante de 73 em
+> Terminal-Bench 2.1 e 61,7 em SWE-bench Pro. Esses números não justificam substituir o Qwen4-35B-A3B por padrão:
 > teste
 > os dois com o mesmo harness, o mesmo contexto, as mesmas ferramentas e o mesmo orçamento de tempo. **O Qwen4-35B-A3B permanece a
-> baseline local especializada e econômica ; o Qwen3.8-27B é o challenger denso a medir**, ainda mais que
-> o Qwen4-35B-A3B o antecede em cerca de 19,6 pontos no DeepSWE v1.1 segundo medições independentes. As tarifas API do Qwen3.8 dependem da região e não devem ser apresentadas como um preço mundial.
+> baseline local generalista e econômica; o Qwen3.8-27B é o challenger a privilegiar quando a qualidade importa mais
+> do que a vazão.** As tarifas API do Qwen3.8 dependem da região e não devem ser apresentadas como um preço mundial.
 
 >
-> **Qwen3.8-Omni-Flash.** Desde 17 setembro 2026, a Alibaba também propõe este modelo API multimodal : texto, imagem,
+> **Qwen3.8-Omni-Flash.** Desde 17 de setembro de 2026, a Alibaba também propõe este modelo API multimodal: texto, imagem,
 > áudio e vídeo em entrada, texto em saída, function calling, thinking configurável, busca web, cache de contexto,
 > **1M tokens de contexto** e até **131 072 tokens de saída** via Chat Completions ou Responses API. Ele completa
-> o roteamento para a análise de screencasts, talks, interfaces ou documentação multimodal ; ele **não substitui**
+> o roteamento para a análise de screencasts, talks, interfaces ou documentação multimodal; ele **não substitui**
 > o Qwen4-35B-A3B como baseline local de código nem o Qwen3.8-27B como challenger Scala quality-first. Suas tarifas variam
-> conforme a região de deployment : mantenha esse dado fora das regras de roteamento duráveis e verifique o Model Studio no
+> conforme a região de deployment: mantenha esse dado fora das regras de roteamento duráveis e verifique o Model Studio no
 > momento da escolha.
 
 <!-- section: s-3 -->
@@ -506,7 +506,7 @@ Já não se fixa um par permanente Claude writer / Codex reviewer law. **O write
 
 Desde2026, uma terceira família foi imposta ao lado deAnthropic e deOpenAI : os modelos **Abiertos chineses de nível fronteiriço**, que atingem uma codificação de agentes perto de Sonnet/Opus a um custo por token muito inferior. Para um idoso Scala que já está pilotando Claude Code e Codex, não são substitutos do driver diário, mas ** uma alavanca de custo numa classe exata de subtareas** e uma **opção de soberania** (self-host) para código sensível.
 
-**Armadilha de categoria a apontar logo de início**: estes modelos **não** estão na mesma categoria que o Qwen4-35B-A3B. O Qwen local (35B/3B ativos) é realmente utilizável no seu laptop de 128 GB: UD-Q4_K_XL deixa uma margem muito ampla, UD-Q5_K_M é o melhor padrão e UD-Q6_K continua viável. UD-Q8_K_XL pode ser carregado, mas deve ser validado com o contexto, o IntelliJ e o sbt realmente abertos. GLM‑5.3 (753B) e sobretudo Kimi K3.1 Pro (2.8T) **não** cabem localmente em 128 GB: são modelos de **API** (Z.ai, Moonshot, OpenRouter) ou **self-host em servidor multi-GPU**. Conte com um nó de 8 GPUs H200 em FP8 para o GLM‑5.3, e pelo menos 8 GPUs da classe B300 para os cerca de 1,56 TB de pesos do Kimi K3.1 Pro. Nunca os coloque na caixa «Qwen local»: eles pertencem à caixa «API de terceiros» ou «servidor de equipe».
+**Armadilha de categoria a apontar logo de início**: estes modelos **não** estão na mesma categoria que o Qwen4-35B-A3B. O Qwen local (35B/3B ativos, 57B armazenados) é realmente utilizável no seu laptop de 128 GB: UD-Q4_K_XL deixa uma margem muito ampla, UD-Q5_K_M é o melhor padrão e UD-Q6_K continua viável. UD-Q8_K_XL pode ser carregado, mas deve ser validado com o contexto, o IntelliJ e o sbt realmente abertos. GLM‑5.3 (753B) e sobretudo Kimi K3.1 Pro (2.8T) **não** cabem localmente em 128 GB: são modelos de **API** (Z.ai, Moonshot, OpenRouter) ou **self-host em servidor multi-GPU**. Conte com um nó de 8 GPUs H200 em FP8 para o GLM‑5.3, e pelo menos 8 GPUs da classe B300 para os cerca de 1,56 TB de pesos do Kimi K3.1 Pro. Nunca os coloque na caixa «Qwen local»: eles pertencem à caixa «API de terceiros» ou «servidor de equipe».
 
 | Modelo      | Editor / Acesso                                                                                                    | Arquitetura                                                                                             | Antecedentes                 | Preço API (in / out /M)                | Base de referência (medidas independentes/editor)                                                                                             |
 |-------------|--------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|--------------------------|---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
