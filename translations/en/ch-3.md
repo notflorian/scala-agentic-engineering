@@ -69,54 +69,54 @@ A more expensive model can therefore be the best buy if it avoids a wrong explor
 | Massively parallelizable tests, exploration, and triage  | Multi-agent  | **GPT‑6.2 Sol Ultra**                        | Claude only for significant anomalies          | Parallelism pays when subtasks are independent and verifiable                      |
 | Several writers on the same files                        | —            | **Avoid**                                    | Run them sequentially                          | Coordination costs usually exceed the gain                                         |
 
-> **Note on running Qwen3-Coder-Next locally**: the official model is an MoE with **80B total parameters, 3B active**, 48
-> hybrid layers, a native context of **262 144 tokens**, and **non-thinking** operation only. The small
-> number
-> of active parameters lowers compute cost, but all **80B weights must still reside in
-> memory**:
-> “3B active” therefore does not mean it behaves like a dense 3B model in RAM.
+> **Note on Qwen4-35B-A3B locally**: the official model is a MoE with **35B total parameters, 3B active**, with 40
+> hybrid layers (Gated DeltaNet + sparse attention), a native context of **1M tokens**, vision input, and
+> **configurable thinking** (`xhigh`, `high` by default, `low`, off). The reduced
+> number of active parameters lowers compute cost, but the **35B weights, plus the 20B n-gram embedding
+> table (the “engram”, ~11,5 GB in GGUF), must still reside in
+> memory** — or be read from the SSD: “3B active” therefore does not mean it behaves in RAM like a dense 3B.
 >
-> The official GGUF sizes are **Q4_K_M 48,4 GB**, **Q5_K_M 56,7 GB**, **Q6_K 65,5 GB**, and **Q8_0 84,8 GB**. File
-> size is not total memory use, though: add the context cache, backend buffers, the
-> server, macOS, IntelliJ, sbt, and the project's JVMs. On **128 GB**, all four variants can in theory be
-> loaded, but they do not leave the same operational headroom.
+> The **Unsloth Dynamic v3.1** GGUFs are split into two files: the weights (with the optional **MTP** 2B head,
+> which enables speculative decoding with any quantization) and the engram. The useful sizes here are:
+> **UD-IQ4_XS 32 GB**, **UD-Q4_K_XL 36,2 GB**, **UD-Q5_K_M 42,4 GB**, **UD-Q6_K 50,9 GB** and **UD-Q8_K_XL 62,3 GB**. File
+> size is not total memory use, though: add the context cache, the backend buffers, the
+> server, macOS, IntelliJ, sbt, and the project's JVMs. On **128 GB**, all these variants fit with headroom, and
+> llama.cpp can keep the engram on the SSD (`--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU`) to
+> cut resident memory by about 11,5 GB (UD-Q4_K_XL ≈ 24,7 GB in RAM).
 >
 > ```text
-> Q4_K_M  → default for maximum headroom: enough room for the IDE, sbt, and several JVMs.
-> Q5_K_M  → recommended default: best trade-off between quality and memory on this machine.
-> Q6_K    → high-quality option: viable if other applications use moderate resources.
-> Q8_0    → evaluation option: possible, but with less headroom and benefits over Q5/Q6 yet to be proven.
+> UD-Q4_K_XL → default for maximum headroom: IDE, sbt, and several JVMs stay comfortable, engram on SSD possible.
+> UD-Q5_K_M  → recommended default: best trade-off between quality and memory on this machine, engram in RAM.
+> UD-Q6_K    → high-quality option: comfortably viable on 128 GB if other applications stay reasonable.
+> UD-Q8_K_XL → evaluation option: loadable with headroom, but benefits over Q5/Q6 yet to be proven.
 > ```
 >
-> Qwen's official documentation uses **Q5_K_M** in its `llama.cpp` example, with `-c 40960`, rather than the
-> maximum 256K context. For everyday agentic work, start at **32K to 64K**, and increase only when a
-> real task justifies it. The context size a model advertises is a maximum capacity, not a cost-effective
-> default
-> setting.
+> The context a model advertises (1M tokens) is a maximum capacity, not a cost-effective
+> default configuration: filling the window is very heavy in KV cache. For everyday agentic work, start at
+> **32K to 64K**, and increase only when a real task justifies it.
 >
-> **Recommendation for your 128 GB M5 Max**: keep **Q4_K_M and Q5_K_M** on the SSD. Use Q5_K_M as the
-> everyday profile for pre-analysis, module summaries, and simple test generation; switch to Q4_K_M when IntelliJ,
-> several sbt modules, Spark, or heavy JVMs already use a lot of memory. Keep Q6_K or Q8_0 only if
+> **Recommendation for your 128 GB M5 Max**: keep **UD-Q4_K_XL and UD-Q5_K_M** on the SSD. Use UD-Q5_K_M as the
+> everyday profile for pre-analysis, module summaries, and simple test generation; switch to UD-Q4_K_XL when IntelliJ,
+> several sbt modules, Spark, or heavy JVMs already use a lot of memory. Keep UD-Q6_K or UD-Q8_K_XL only if
 > a
 > Scala bake-off shows a measurable quality gain. With 8 TB of SSD, storage is not the constraint; memory
 > pressure,
 > latency, and per-task quality are.
 >
-> **Apple Silicon backend**: test **MLX-LM and llama.cpp** instead of committing to a single engine right away.
-> MLX 4-bit and 8-bit conversions exist, and a reproducible report on Qwen3-Coder-Next observed decoding
-> noticeably faster under MLX than under a given llama.cpp version on Apple Silicon. That result depends on
-> versions and is no guarantee for the M5 Max; it justifies a local benchmark with pinned versions.
-> `llama.cpp` remains the path Qwen documents best, though, and it easily exposes an OpenAI-compatible server.
+> **Apple Silicon backend**: test **MLX-LM and llama.cpp** instead of committing to a single engine right away. Unsloth publishes
+> an official **MLX 4-bit** conversion and its Dynamic GGUFs; `llama.cpp` easily exposes an OpenAI-compatible
+> server and handles the engram on SSD, while Unsloth Desktop and `unsloth run` give a ready-to-use API server.
+> Compare the backends with pinned versions before concluding.
 >
 > **Metal and wired memory**: do not present “75 %” as an absolute hardware limit. On startup, `llama.cpp` prints
 > `recommendedMaxWorkingSetSize`, which is the value to watch for your macOS version and Mac. The
 > undocumented `iogpu.wired_limit_mb` setting exists and the community uses it, but it should not become a
-> standard prerequisite: test the model without system changes first. Q8_0 can run on a 128 GB machine,
+> standard prerequisite: test the model without system changes first. UD-Q8_K_XL can run on a 128 GB machine,
 > but a long context or several slots can push the process toward this limit before physical RAM
 > is
 > fully used.
 >
-> **Minimal measurement protocol**: compare Q4_K_M, Q5_K_M, and possibly Q6_K on the same ten Scala tasks, with
+> **Minimal measurement protocol**: compare UD-Q4_K_XL, UD-Q5_K_M, and possibly UD-Q6_K on the same ten Scala tasks, with
 > the same context and the same harness. Measure separately prompt processing, generation throughput, time to
 > first token, peak memory, macOS memory pressure, and accepted-task rate. Do not infer speed
 > from the number of active parameters alone: the hybrid architecture and kernel implementations can produce
@@ -125,18 +125,18 @@ A more expensive model can therefore be the best buy if it avoids a wrong explor
 >
 > **Qwen3.8-27B.** The dense **Qwen3.8-27B** becomes the local quality-first challenger to add to the
 > Scala bake-off. Qwen publishes a context of up to 1M depending on deployment, and vendor scores of 73 on
-> Terminal-Bench 2.1 and 61,7 on SWE-bench Pro. These numbers do not justify replacing Coder-Next by default:
+> Terminal-Bench 2.1 and 61,7 on SWE-bench Pro. These numbers do not justify replacing Qwen4-35B-A3B by default:
 > test
-> both with the same harness, context, tools, and time budget. **Coder-Next remains the
-> specialized, low-cost local baseline; Qwen3.8-27B is the challenger to favor when quality matters more
-> than throughput.** Qwen3.8 API pricing depends on the region and should not be presented as a global price.
+> both with the same harness, context, tools, and time budget. **Qwen4-35B-A3B remains the
+> specialized, low-cost local baseline; Qwen3.8-27B is the dense challenger to measure**, especially since
+> Qwen4-35B-A3B leads it by about 19,6 points on DeepSWE v1.1 according to independent measurements. Qwen3.8 API pricing depends on the region and should not be presented as a global price.
 
 >
 > **Qwen3.8-Omni-Flash.** Since 17 September 2026, Alibaba also offers this multimodal API model: text, image,
 > audio, and video input, text output, function calling, configurable thinking, web search, context cache,
 > **1M tokens of context**, and up to **131 072 output tokens** via Chat Completions or the Responses API. It extends
 > routing to analyzing screencasts, talks, interfaces, or multimodal documentation; it **does not replace**
-> Qwen3-Coder-Next as the local code baseline, nor Qwen3.8-27B as the quality-first Scala challenger. Its pricing varies
+> Qwen4-35B-A3B as the local code baseline, nor Qwen3.8-27B as the quality-first Scala challenger. Its pricing varies
 > by deployment region: keep this data out of durable routing rules and check Model Studio when
 > you choose.
 
@@ -512,7 +512,7 @@ full trajectories in parallel is only justified for a bake-off or a genuinely fr
 
 Since mid-2026, a third family has established itself alongside Anthropic and OpenAI: **frontier-level Chinese open models**, which reach agentic coding close to Sonnet/Opus at a much lower cost per token. For a senior Scala developer who already drives Claude Code and Codex, they are not replacements for the daily driver, but **a cost lever for a specific class of subtasks** and a **sovereignty option** (self-hosting) for sensitive code.
 
-**Category trap to state up front**: these models are **not** in the same category as Qwen3-Coder-Next. Local Qwen (80B/3B active) is genuinely usable on your 128 GB laptop: Q4_K_M leaves a very wide margin, Q5_K_M is the best default and Q6_K remains viable. Q8_0 can be loaded, but must be validated with the context, IntelliJ and sbt actually open. GLM‑5.3 (753B) and above all Kimi K3.1 Pro (2.8T) do **not** fit locally in 128 GB: they are **API** models (Z.ai, Moonshot, OpenRouter) or **self-hosted on a multi-GPU server**. Plan for a node of 8 H200 GPUs in FP8 for GLM‑5.3, and at least 8 B300-class GPUs for the roughly 1,56 TB of Kimi K3.1 Pro weights. So never put them in the "local Qwen" box: they belong in the "third-party API" or "team server" box.
+**Category trap to state up front**: these models are **not** in the same category as Qwen4-35B-A3B. Local Qwen (35B/3B active) is genuinely usable on your 128 GB laptop: UD-Q4_K_XL leaves a very wide margin, UD-Q5_K_M is the best default and UD-Q6_K remains viable. UD-Q8_K_XL can be loaded, but must be validated with the context, IntelliJ and sbt actually open. GLM‑5.3 (753B) and above all Kimi K3.1 Pro (2.8T) do **not** fit locally in 128 GB: they are **API** models (Z.ai, Moonshot, OpenRouter) or **self-hosted on a multi-GPU server**. Plan for a node of 8 H200 GPUs in FP8 for GLM‑5.3, and at least 8 B300-class GPUs for the roughly 1,56 TB of Kimi K3.1 Pro weights. So never put them in the "local Qwen" box: they belong in the "third-party API" or "team server" box.
 
 | Model       | Vendor / access                                                                                                    | Architecture                                                                                             | Context                  | API price (in / out /M)               | Performance reference (independent / vendor measurements)                                                                                    |
 |-------------|--------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|--------------------------|---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
