@@ -30,7 +30,7 @@ Total realistic target for intensive solo use: **250 à 450 $/month**, to be adj
 
 Claude Code is included in the compatible Claude pay plans, but the exact use depends on the plan, the model and the session limits. The official pages indicate in particular Claude Pro to 20 $/month, Max from 100 $/month, and uses Max 5x/20x depending on the offer. So keep the guide in the form of forks, not as a permanent accounting truth.
 
-Side Codex, avoid changing model names and settings ChatGPT The active routing of this guide is **GPT‑6 Luna / GPT‑6.1 Terra / GPT‑6.2 Sol / GPT‑6.2 Astra**, with Sol 6.2 Medium as an agentic defect. The limits of use, access to Max/Ultra and billing depend on the plan, surface, region and rollout. So write the rules around the **task class and cost per change accepted**, then check the official page before industrializing a profile or budget.
+Side Codex, avoid changing model names and settings ChatGPT The active routing of this guide is **GPT‑6 Luna / GPT‑6.1 Terra / GPT‑6.2 Sol / GPT‑6.3 Astra**, with Sol 6.2 Medium as an agentic defect. The limits of use, access to Max/Ultra and billing depend on the plan, surface, region and rollout. So write the rules around the **task class and cost per change accepted**, then check the official page before industrializing a profile or budget.
 
 Important reminder: **Anthropic reserves Claude Free/Pro/Max/Team/Enterprise subscription usage for native applications Anthropic and the uses provided for in its conditions.** From the beginning 2026, Anthropic explicitly prohibits the use of OAuth tokens of these subscriptions in third party harnesses or unofficial tools: these flows must pass through a key API This is a dedicated (Claude Console or cloud provider) and respect commercial terms. Claude Code and Claude.ai for Claude subscriptions; OpenCode/Qwen Code/Aider for Qwen local, models API or BYOK keys, without ever reusing a Claude Pro/Max session token in an external tool.
 
@@ -52,7 +52,7 @@ In order not to explode the budget, structure the requests of agents in determin
 3. Place the dynamic context at the bottom: modified files, compilation errors, test logs.
 4. Avoid changing the prompt header at each iteration if you want to benefit from the cache.
 
-A successful hit cache can reduce the cost of **reading** of tokens of entry to about 10 % of normal input cost by supplier (on models) Anthropic Currents: 5 % for Opus 5.5 and Sonnet 5.5, 2,5 % for Fable 5.2, 10 % for Haiku 5.5 ; 5 % for GPT‑6.2 Sol/Astra and GPT‑6.1 SolIt's not a "Terra".90 % saving on the entire task: output tokens, cache writing, tool calls and loop errors remain billed.
+A successful hit cache can reduce the cost of **reading** of tokens of entry to about 10 % of normal input cost by supplier (on models) Anthropic Currents: 5 % for Opus 5.5 and Sonnet 5.5, 2,5 % for Fable 5.2, 10 % for Haiku 5.5 ; 5 % for GPT‑6.2 Sol, GPT‑6.3 Astra and GPT‑6.1 SolIt's not a "Terra".90 % saving on the entire task: output tokens, cache writing, tool calls and loop errors remain billed.
 
 <!-- section: s-4 -->
 ## Anti-credit rules burned
