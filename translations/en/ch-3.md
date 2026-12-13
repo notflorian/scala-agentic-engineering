@@ -9,7 +9,7 @@ Qwen / Haiku prepare and filter.
 Micro-development with close human oversight → GPT‑6 Luna High or Sonnet 5.5 Medium.
 End-to-end agentic coding → GPT‑6.2 Sol Medium or Opus 5.5 Medium.
 Difficult debugging / architecture → Opus 5.5 High or GPT‑6.2 Sol High.
-Occasional frontier work → GPT‑6.2 Astra Light or Fable 5.2 Low before blindly maxing out effort on the lower-tier model.
+Occasional frontier work → GPT‑6.3 Astra Light or Fable 5.2 Low before blindly maxing out effort on the lower-tier model.
 One writer per worktree.
 The other model family reviews or challenges the work without automatically duplicating the entire workflow.
 Use Ultra / multi-agent only when the subproblems are genuinely independent.
@@ -54,15 +54,15 @@ A more expensive model can therefore be the best buy if it avoids a wrong explor
 | Normal review of a PR written by Codex                   | Verification | **Opus 5.5 Medium**                          | None unless there is a critical finding        | Fresh context and a different model family                                         |
 | Normal review of a PR written by Claude                  | Verification | **GPT‑6.2 Sol Medium**                       | None unless there is a critical finding        | Author/reviewer symmetry                                                           |
 | Review of architecture, invariants, edge cases           | Verification | **Opus 5.5 High**                            | Astra Light if the stakes are especially high  | Look for conceptual errors rather than just rereading the diff                     |
-| Security, auth, critical contract                        | Critical     | **GPT‑6.2 Astra Light**                        | Opus 5.5 High as reviewer                      | Buy the higher capability without jumping straight to extreme effort               |
-| Highly ambiguous problem, end-to-end judgment            | Frontier     | **GPT‑6.2 Astra Light**                        | Opus 5.5 High to critique the plan             | Judgment matters more than the size of the diff                                    |
+| Security, auth, critical contract                        | Critical     | **GPT‑6.3 Astra Light**                        | Opus 5.5 High as reviewer                      | Buy the higher capability without jumping straight to extreme effort               |
+| Highly ambiguous problem, end-to-end judgment            | Frontier     | **GPT‑6.3 Astra Light**                        | Opus 5.5 High to critique the plan             | Judgment matters more than the size of the diff                                    |
 | Very hard decision in the middle of a normal task        | Advisor      | **Fable 5.2 Low**                            | Sol/Opus stays the executor                    | Buy frontier judgment on demand without handing over the whole task                |
-| Sol High fails on a capability limit                     | Escalation   | **GPT‑6.2 Astra Light**                        | Medium/High only if needed                     | Switching tiers can cost less than a prolonged Sol Extra High run                  |
+| Sol High fails on a capability limit                     | Escalation   | **GPT‑6.3 Astra Light**                        | Medium/High only if needed                     | Switching tiers can cost less than a prolonged Sol Extra High run                  |
 | Opus High fails on a capability limit                    | Escalation   | **Fable 5.2 Low**                            | Sol/Astra to challenge                         | Same logic: a low-effort frontier model before the lower tier at maximum effort   |
 | Simple CI failure after a correct implementation         | Recovery     | **GPT‑6 Luna High** or **Sonnet 5.5 Medium** | Escalate only for a conceptual problem         | Do not pay for Sol/Opus to make a local, verifiable fix                            |
 | Autonomous post-PR follow-up (CI, review, mergeability)  | Recovery     | **GPT‑6.2 Sol Medium**                      | High if the root cause is hard; Sol 6.1 as fallback | Goal mode, Heartbeats, or Cloud; a bounded sequential loop, not Ultra       |
 | Second failure that reveals a design flaw                | Recovery     | **GPT‑6.2 Sol High** or **Opus 5.5 High**    | Use the other family to break the anchoring    | The problem is no longer mechanical: the hypothesis must be reframed               |
-| Repeated failures despite Sol High / Opus High           | Escalation   | **GPT‑6.2 Astra Light** or **Fable 5.2 Low**   | The other frontier model as challenger         | Capability becomes the limiting factor; restart with a clean context               |
+| Repeated failures despite Sol High / Opus High           | Escalation   | **GPT‑6.3 Astra Light** or **Fable 5.2 Low**   | The other frontier model as challenger         | Capability becomes the limiting factor; restart with a clean context               |
 | Autonomous session > 30 min, sequential dependencies     | Long-horizon | **Opus 5.5 Extra (`xhigh`)**                 | Sol High at the end                            | Extra is justified by length, not by symbolic importance                           |
 | Extremely difficult work over several hours              | Frontier     | **Fable 5.2 High**                           | Astra Light/Medium for an independent review   | Reserve high frontier cost for trajectories where it prevents major rework         |
 | Decomposable codebase-scale exploration                  | Multi-agent  | **GPT‑6.2 Sol Ultra**                        | Opus Medium for synthesis/review               | Ultra pays off mainly on independent read-heavy axes                               |
@@ -328,42 +328,35 @@ Additional operational characteristics:
 <!-- section: s-4 -->
 ### OpenAI / Codex models
 
-**GPT‑6.2 Sol** is the recommended default for **complex coding and repeated agentic workflows** in Codex when it is available. OpenAI positions it as more efficient per task than Sol 6.1, at the same API price. **GPT‑6 Luna** targets focused, repeatable, high-volume tasks; **GPT‑6.1 Terra** is the intermediate tier. **GPT‑6.2 Astra** remains the capability escalation for the most demanding tasks.
+**GPT‑6.2 Sol** is the recommended default for **complex coding and repeated agentic workflows** in Codex when it is available. OpenAI positions it as more efficient per task than Sol 6.1, at the same API price. **GPT‑6 Luna** targets focused, repeatable, high-volume tasks; **GPT‑6.1 Terra** is the intermediate tier. **GPT‑6.3 Astra** remains the capability escalation for the most demanding tasks.
 
 | Model           | API ID        | Standard price / 1 M tokens (input / output) | Recommended role in this guide |
 |-----------------|---------------|---------------------------------------------|-------------------------------|
 | **GPT‑6 Luna**  | `gpt-6-luna`  | **$0.10 / $0.50** | Micro-dev, mechanical changes, simple tests, triage, and low-risk workers |
 | **GPT‑6.1 Terra** | `gpt-6.1-terra` | **$1 / $5** | Local patches and targeted review when Luna lacks judgment |
 | **GPT‑6.2 Sol** | `gpt-6.2-sol` | **$2 / $10** | **Default Codex agent at Medium**: end-to-end issues, multi-file features, tests, PRs, review, and stewardship |
-| **GPT‑6.2 Astra** | `gpt-6.2-astra` | **$8 / $40** | Frontier: highly ambiguous problems, critical contracts, capability escalation |
-| GPT‑6.1 Sol / GPT‑6 Astra | `gpt-6.1-sol` / `gpt-6-astra` | $2 / $10 ; $10 / $50 | Fallbacks if the 6.2 versions are unavailable; historical baselines |
+| **GPT‑6.3 Astra** | `gpt-6.3-astra` | **$8 / $40** | Frontier: highly ambiguous problems, critical contracts, capability escalation |
+| **GPT‑6.1 Sol** | `gpt-6.1-sol` | **$2 / $10** | Fallback if Sol 6.2 is unavailable |
 
 > **GPT‑6.1 Terra fills the gap between Luna and Sol.** Released on 26 October 2026 (`gpt-6.1-terra`),
 > it costs **$1/$5** (cached input $0.05/M), half the price of Sol 6.1, with the same window of about 1,05M tokens. It
 > is available in ChatGPT Work and Codex (Plus, Pro, Enterprise, Edu; not in the Chat tab) and requires a recent Codex
 > CLI (0.159+ depending on the source). OpenAI positions it for everyday bug fixes, computer use,
-> vision, and writing; for demanding coding, it now recommends **Sol 6.2 or Astra 6.2**. Published score:
+> vision, and writing; for demanding coding, it now recommends **Sol 6.2 or Astra 6.3**. Published score:
 > 50,3 % on Terminal-Bench 4.0 at max effort (21,5 % for GPT‑5.6 Terra). For this guide, Terra becomes the **natural
 > candidate for bounded patches and small-diff reviews** when Luna falls short and Sol costs too much: settle it
 > with a bake-off before changing the matrix.
 
-> **GPT‑6.2 Sol and Astra**: a 1,05M-token window, of which at most 922K input and at most 128K output.
-> Cache read: $0.10/M for Sol, $0.40/M for Astra; cache write 30 min at 1,25× input, 12 h at 2,5×.
-> Above 272K input tokens, input/cache prices double and the output price is multiplied by 1,5 for
-> the entire request. Batch costs 50 % of the Standard price; Flex is not offered on the new 6.2 models.
-> Do not map these prices onto subscription quotas. Sol 6.1 Medium and Astra 6 Light remain fallbacks if the
-> 6.2 versions are unavailable. Stewardship is a harness capability, not a model capability. Earlier
-> benchmarks remain historical baselines and should not be attributed to the 6.2 models.
+> **GPT‑6.2 Sol and GPT‑6.3 Astra**: a 1,05M-token context window, with at most 922K input and 128K output.
+> Cached input: $0.10/M for Sol, $0.40/M for Astra; cache writes for 30 min cost 1,25× input and 12 h cost 2,5×.
+> Above 272K input tokens, input and cache prices double and output costs 1,5× for the entire request.
+> Batch costs 50 % of Standard; Flex is unavailable for Sol 6.2 and Astra 6.3.
+> Do not map API prices to subscription quotas. Stewardship is a harness feature, not a model feature.
+> Evaluate both models in the same harness and repository before changing the route.
 
-> **Ultrafast is a service tier, not a new model or effort level.** Historical reference: for GPT-6 Astra, the Ultrafast API
-> targets up to ~8× Standard speed and, for short context, bills **$60/M input, $6/M cached input, $75/M cache
-> write, and $300/M output**. Use it only when latency truly dominates total cost; for
-> agentic loops with many tool calls, OpenAI recommends a persistent Responses connection over WebSocket. Ultrafast does
-> not support EU data residency: it runs with global processing or US residency. On the
-> product side, Astra Ultrafast is included in **Pro 500** and some Enterprise offerings, among others. So it does not change
-> this section's quality routing: `Astra Standard` and `Astra Ultrafast` have the same model capability.
-> On GPT‑6.2, check pricing and plan entitlements before enabling it; reserve fast tiers for
-> interactive loops that are genuinely latency-bound, not for waiting on CI.
+> **Fast is a service tier, not a model or effort level.** For GPT‑6.3 Astra it costs 2× Standard
+> for lower latency, without an SLA. Ultrafast is unavailable. Use Standard for long agentic missions;
+> measure whether Fast helps when interaction is actually limited by latency.
 
 In **Codex / Work**, reason with the visible levels **Light → Medium → High → Extra High → Ultra**. This guide's default is **Sol Medium**, with **Luna High** for micro-loops and **Astra Light** for capability escalation. `Ultra` goes beyond a single-agent run and only pays off if the work truly splits into independent axes. In the API, level names remain `low/medium/high/xhigh/max` depending on the model: do not confuse the product label with the portable value of `reasoning.effort`.
 
@@ -374,9 +367,9 @@ GPT‑5.6 models may remain available during the rollout, but they are no longer
 
 | Lever                             | What it changes                                                                                     | Practical rule                                                                                                           |
 |-----------------------------------|-----------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
-| **Model**                         | Capability, speed, and price: Luna, Terra, Sol 6.2, or Astra 6.2.                                   | Luna for bounded work; Sol 6.2 for repeated agentic work; Astra only when the higher capability reduces rework.          |
+| **Model**                         | Capability, speed, and price: Luna, Terra, Sol 6.2, or Astra 6.3.                                   | Luna for bounded work; Sol 6.2 for repeated agentic work; Astra only when the higher capability reduces rework.          |
 | **Effort**                        | Reasoning budget: Codex labels Light→Ultra; API `low/medium/high/xhigh/max` depending on the model. | Sol: Medium by default; Luna: High; Astra: Light; increase only if planning or verification justifies it.                |
-| **`reasoning.mode: "pro"`** (API) | More model work for a more reliable final answer.                                                   | Independent of effort; compare standard/pro on representative tasks.                                                     |
+| **`reasoning.mode: "pro"`** (API) | Mode for models that support it. | Unavailable on GPT‑6.3 Astra; remove this setting when migrating. |
 | **`ultra` as a Codex effort**     | Some Codex SDKs and harnesses now expose `ultra` as a reasoning level above `max`.                  | Treat it as a harness capability, not as a portable Responses API value.                                                 |
 | **Ultra / Multi-agent**           | Orchestration of several agents or sessions, depending on the product or API surface.               | Use it only if the work genuinely splits into independent parts.                                                         |
 
@@ -398,18 +391,28 @@ configuration updates
 → adjust effort mid-run without needlessly breaking the cache prefix
 ```
 
-For an agentic backend, prefer the **Responses API**: it is the reference surface for Astra tool calling. Astra does not accept `reasoning.effort = none`, nor custom `temperature` / `top_p` settings documented as incompatible. API **Fast mode** can be up to ~2× faster for **2× the standard price**; it has no latency SLA and should not become the default for a long mission.
+For an agentic backend, prefer the **Responses API**: it is the reference surface for Astra tool calling. Astra does not accept `reasoning.effort = none`, nor custom `temperature` / `top_p` settings documented as incompatible.
+
+**GPT‑6.3 Astra** accepts native audio input and the `video_read` tool in the Responses API. It can revisit
+specific parts of a recording and connect sound to images. **Persistent reasoning**, available in Codex and in beta
+in the Responses API, can work for up to 24 h per turn with tools and checks. It replaces a fixed effort for that run:
+omit `reasoning.effort`. Define scope, budget, and stopping rules; review external actions because OpenAI's evaluations
+found occasional cases in which the model continued beyond warnings or the requested scope.
+
+To adopt the new `gpt-6.3-astra` ID in Responses or Agents, keep compatible tools and efforts, remove
+`reasoning.mode: "pro"`, and replace `service_tier: "ultrafast"` with `"fast"` or the default tier. In Agents, change
+the tier in the same request as the model for saved agents or sessions. Validate on representative Scala tasks.
 
 <!-- section: s-7 -->
 #### Availability and ChatGPT / Codex surfaces
 
 | Surface                  | Model access and mode                                                                                                              |
 |--------------------------|------------------------------------------------------------------------------------------------------------------------------------|
-| **ChatGPT Work / Codex** | GPT‑6.2 Sol and Astra, GPT‑6.1 Terra, Luna, and fallbacks depending on plan, client, workspace, and rollout.                       |
-| **GPT‑6.2 Sol / Astra**  | Plus, Pro, Business, Enterprise, and Edu in Codex/Work depending on entitlements; Light→Ultra effort controls depending on available settings. |
+| **ChatGPT Work / Codex** | GPT‑6.2 Sol and GPT‑6.3 Astra, GPT‑6.1 Terra, Luna, and fallbacks depending on plan, client, workspace, and rollout.                       |
+| **Sol 6.2 / Astra 6.3**  | Plus, Pro, Business, Enterprise, and Edu in Codex/Work depending on entitlements; Light→Ultra effort controls depending on available settings. |
 | **GPT‑6 Luna**           | Low-cost model for focused, repeatable tasks in Work/Codex.                                                                        |
 | **Ultra / multi-agent**  | Reserve it for independent axes; do not equate it with “more thinking” on a sequential chain.                                      |
-| **API**                  | `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.1-terra`, `gpt-6-luna` via supported surfaces; check tools and effort levels per model.      |
+| **API**                  | `gpt-6.2-sol`, `gpt-6.3-astra`, `gpt-6.1-terra`, `gpt-6-luna` via supported surfaces; check tools and effort levels per model.      |
 
 Actual entitlements always depend on the plan, region, workspace, and rollout. Never hard-code a durable product rule based only on a subscription name.
 
@@ -419,23 +422,22 @@ Actual entitlements always depend on the plan, region, workspace, and rollout. N
 GPT‑6.2 Sol bills cached input at **$0.10/M** versus $2/M for standard input; cache writes stay at 1,25× input. GPT‑6 Luna goes down to **$0.01/M** for cached input. So keep the top of the prompt stable (`AGENTS.md`, Scala conventions, contracts, test rules) and put diffs, logs, and errors at the bottom.
 
 > **Two cost levers for volume work.** On GPT‑6.1 Sol and GPT‑6 Luna, Batch and Flex cost 50 % less than
-> Standard; on GPT‑6.2 Sol/Astra, Batch keeps this discount, but Flex is not offered.
+> Standard; on GPT‑6.2 Sol et GPT‑6.3 Astra, Batch keeps this discount, but Flex is not offered.
 > Use them for latency-tolerant work: scheduled audits, grouped PR summaries, fixture generation, and bulk
 > triage. Do not automatically map these API prices onto ChatGPT/Codex quotas: the right indicator remains cost per
 > completed task on the surface you actually use.
 
-GPT‑5.6 is still rated “High” but not “Critical” for cyber. **GPT‑6 Astra (original generation) is the first OpenAI model rated Critical in cybersecurity**: with the right tools, it can find unknown vulnerabilities and develop new exploit chains. This level of capability comes with stricter trajectory monitoring: in ChatGPT/Codex, a legitimate task may be slowed down, paused, or asked for validation; via the API, the work may be stopped.
+**GPT‑6.3 Astra is rated Critical for cybersecurity** under OpenAI’s preparedness evaluations. Safeguards can delay or interrupt legitimate work. Alignment tests also found cases where the model continued past warnings or the requested scope: check action boundaries and human approval points.
 
 This capability increase does not justify any extra autonomy. With Astra, be even more explicit about file scope, network access, external operations, destructive writes, budget, duration, stopping conditions, and human sign-off. A plus for sensitive code: **Astra supports Zero Data Retention for eligible API customers**, whereas Fable 5.2 requires 30 days by default unless Anthropic expressly authorizes otherwise.
 
 <!-- section: s-9 -->
 #### Benchmarks and caution
 
-Astra's launch figures are especially strong in **agentic coding and computer use**, but they must stay tied to their harness. OpenAI reports, among others: Terminal-Bench 4.0 **57,9 % Astra vs 55,8 % Fable 5.1**, DeepSWE 1.1 **74,1 % vs 67,4 %**, FrontierCode Extended **64,5 % vs 63,6 %**, and its internal DB migration tasks **63,9 % vs 57,8 %**. On AutomationBench, Astra reaches **41,4 % vs 31,4 %** for Fable 5.1. These are evaluations published by OpenAI: useful as a signal, never as a verdict on Scala.
-
-The independent Artificial Analysis evaluation strongly qualifies the picture. Historical reference (original GPT‑6 Astra and Fable 5.1): in its **Coding Agent Index v1.4**, Claude Code + Fable 5.1 (`max`, with fallback) scores **70** versus **67** for Codex + Astra (`max`), but Astra uses about **4,0M tokens/task versus 7,1M** and costs about **$4,72/task versus $9,18**. On the **Intelligence Index**, Fable 5.1 `max` also leads (**66 vs 61**). So the right takeaway is not “Astra > Fable”: **Fable keeps a small aggregate quality edge in these protocols, while Astra has a major per-task efficiency edge in Codex**.
-
-Astra also reports very good long-context recall on MRCR v2: **100 % at 256–512K** and **96,3 % at 512K–1M**. Do not turn these scores into permission to send the entire monorepo: above 272K, its price goes up, and *context rot* remains a reasoning problem, not just a matter of raw capacity.
+OpenAI's comparison for GPT‑6.3 Astra reports **67,3 % at $4,40/task** on Terminal-Bench 4.1
+(Fable 5.2: 65,8 % at $49,98) and **48,4 % at $7,78/task** on FrontierCode-AA 2.0
+(Fable 5.2: 48,8 % at $43,37). Harnesses, budgets, and tasks affect both the score and the cost;
+these benchmarks do not guarantee a better accepted change in a Scala repository.
 
 For this guide, the robust conclusion becomes:
 
@@ -443,7 +445,7 @@ For this guide, the robust conclusion becomes:
 GPT‑6 Luna High = micro-development and Codex workers with close human oversight.
 GPT‑6.2 Sol Medium = Codex default for end-to-end agentic coding.
 GPT‑6.2 Sol High = complex feature, migration, and difficult recovery.
-GPT‑6.2 Astra Light = capability escalation before automatically setting Sol to maximum effort.
+GPT‑6.3 Astra Light = capability escalation before automatically setting Sol to maximum effort.
 Sonnet 5.5 Medium = Claude micro-development and well-specified agentic tasks.
 Opus 5.5 Medium = Claude default for autonomous agentic coding.
 Opus 5.5 High = difficult architecture, debugging, and refactoring.
@@ -452,60 +454,25 @@ Astra vs Fable = decide by cost per accepted change, rather than price per token
 ```
 
 <!-- section: s-10 -->
-### GPT‑6 Astra vs Claude Fable 5.2: a historical reference point for two frontier models
+### GPT‑6.3 Astra and Claude Fable 5.2
 
-This comparison keeps the figures for the original GPT‑6 Astra: for current routing, use GPT‑6.2 Astra if
-your client offers it. Its short-context Standard price is $8/$40 (cache read $0.40/M); do not credit it with
-the old Astra's results. Compare current models on the same harness and the same repository.
-
-Compare the **model in its real harness**, not an isolated vendor figure. Fable 5.2 is cheaper per standard
-token than GPT‑6 Astra, but the per-task cost difference depends on caching, effort, tools, and rework.
-
-| Axis | GPT‑6 Astra | Claude Fable 5.2 | Practical consequence |
-|-----|-------------|------------------|---------------------|
-| Native harness | Codex / ChatGPT Work / Responses API | Claude Code / Messages API | Measure the whole system |
-| Standard input / output price (M tokens) | **$10 / $50** | **$8 / $40** | Fable is cheaper on paper |
-| Cache read (M tokens) | **$1** | **$0.20** | Fable wins on prefixes that are actually reused |
-| Long context | 1,05M; surcharge above 272K | 1M; standard price | Prefer targeted context in both cases |
-| Effort | Light→Ultra depending on surface; API low→max | low→max; adaptive thinking | Fable `high` for long autonomy, `low` for one-off advice |
-| Computer use | Capable, with orchestration and tools | Strong vendor results | Verify on reproducible scenarios |
-| Mergeable diff quality | Evaluations with the Codex harness | FrontierCode 2.0: 49,1 % at best effort according to Anthropic | Vendor protocols do not prove general superiority |
-| Independent measurements | Third-party evaluations available | Vals: parity with Opus on Terminal-Bench 4.0, behind on multimodal | Wait for a Fable 5.2 / Astra comparison on a comparable harness |
-| ZDR | Eligible API customers | 30 days by default, contractual exception required | Filter tasks by confidentiality requirements |
-| Long missions | Async tools, mid-turn steering | Per-turn effort, thinking bound to history | Protect state, tools, and stopping rules |
-
-**Reading the benchmarks.** Anthropic reports Fable 5.2 ahead of Astra on FrontierCode 2.0, FrontierSWE v2 and OSWorld 2.1, but these are **vendor results**. The Artificial Analysis Coding Agent Index now measures Fable 5.2: at the end of November 2026, Claude Code + Fable 5.2 scores **58,5** at `xhigh` and 58,2 at `high`, Claude Code + Opus 5.5 `max` 58,2, Codex + GPT‑6.2 Astra `max` 53,5 and Codex + GPT‑6.2 Sol `xhigh` 49,8. The Fable 5.2 / Opus 5.5 gap is within the noise, and the index says nothing about cost per task in your harness. The historical Fable 5.1/Astra comparison should no longer serve as a current routing rule. The independent Vals results also show that Fable 5.2 is not systematically better than Opus 5.5.
+Compare both models in their real harness with the same specification, tests, and cost per accepted change.
+Both have short-context Standard prices of **$8/$40 per million tokens**; Astra charges $0.40/M for cached input.
+OpenAI's Terminal-Bench 4.1 comparison reports 67,3 % at $4,40/task for Astra versus 65,8 % at $49,98 for Fable.
+On FrontierCode-AA 2.0, the scores are 48,4 % versus 48,8 %. These results alone cannot settle quality on Scala.
 
 Practical routing rule:
 
 ```text
-Interactive micro-development, human in the loop
-→ GPT‑6 Luna High or Sonnet 5.5 Medium
-
-Standard end-to-end issue
-→ GPT‑6.2 Sol Medium
-→ Opus 5.5 Medium for independent review
-
-Difficult architecture / root cause / refactor
-→ Opus 5.5 High
-→ GPT‑6.2 Sol Medium/High to challenge the approach
-
-Sol High falls short on capability
-→ GPT‑6.2 Astra Light, then Medium if needed
-
-Opus High falls short on capability
-→ Fable 5.2 Low, then Medium if needed
-
-Same genuinely frontier task, Astra vs Fable
-→ two worktrees / same spec / same tests
-→ compare total cost + human minutes + diff quality
-→ human decides
+Interactive micro-dev → GPT‑6 Luna High / Sonnet 5.5 Medium
+Standard end-to-end issue → GPT‑6.2 Sol Medium ; Opus 5.5 Medium
+Difficult architecture / root cause / refactor → Opus 5.5 High ; Sol 6.2
+Sol High lacks capability → GPT‑6.3 Astra Light, Medium
+Opus High lacks capability → Fable 5.2 Low, Medium
+Same genuinely frontier task → worktrees, tests, cost and quality
 ```
 
-Stop pairing a permanent “Claude writer / Codex reviewer”. **Choose the writer by the nature of the task**:
-Sol 6.2 usually owns the standard issue; Opus 5.5 is more likely to own architecture, debugging, and
-judgment-heavy refactors. The other family then acts as an independent reviewer or challenger. Running both
-full trajectories in parallel is only justified for a bake-off or a genuinely frontier decision.
+The writer depends on the task; the other model family can provide an independent review. Running both full paths in parallel makes sense for a bake-off or a high-impact decision.
 
 <!-- section: s-11 -->
 ### Chinese open-weight models (Kimi, GLM and the rest of the cluster)
@@ -516,7 +483,7 @@ Since mid-2026, a third family has established itself alongside Anthropic and Op
 
 | Model       | Vendor / access                                                                                                    | Architecture                                                                                             | Context                  | API price (in / out /M)               | Performance reference (independent / vendor measurements)                                                                                    |
 |-------------|--------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|--------------------------|---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| **Kimi K3.1 Pro** | Moonshot — API, OpenRouter (`moonshotai/kimi-k3.1-pro`), Kimi Code CLI ; **full weights published** under the Kimi K3.1 Pro license | MoE 2.8T total, **104B active** ; 896 experts, 16 active ; KDA + Gated DeepSeek Sparse Attention, native vision | 1M | **$2 / $10** (cache-hit input $0.20) ; Highspeed $4 / $20 | Vals Terminal-Bench 4.0: 63,64 % for $4,57/task, on par with GPT‑6.2 Astra; vendor: Terminal-Bench 4.0 65,7 with Claude Code, DeepSWE v1.1 75,5 |
+| **Kimi K3.1 Pro** | Moonshot — API, OpenRouter (`moonshotai/kimi-k3.1-pro`), Kimi Code CLI ; **full weights published** under the Kimi K3.1 Pro license | MoE 2.8T total, **104B active** ; 896 experts, 16 active ; KDA + Gated DeepSeek Sparse Attention, native vision | 1M | **$2 / $10** (cache-hit input $0.20) ; Highspeed $4 / $20 | Vals Terminal-Bench 4.0: 63,64 % for $4,57/task; vendor: Terminal-Bench 4.0 65,7 with Claude Code, DeepSWE v1.1 75,5 |
 | **GLM‑5.3** | Zhipu/Z.ai — API OpenAI- **and Anthropic-compatible**, GLM Coding Plan ; weights published under the GLM‑5.3 license (not MIT) | MoE **753B** total ; active count not officially documented | 1M (output 128K) | **$1.40 / $4.40** (cache input $0.26) | Vendor scores: Terminal-Bench 2.1 88.2 and Terminal-Bench 3.0 28.3; compare under an identical protocol |
 
 **GLM‑5.4** is only offered in the GLM Coding Plan, with vision. Until it has a pay-as-you-go API, GLM‑5.3 remains the reference for the API, OpenRouter and self-hosting. Before a bake-off, check which version each access path actually serves and pin it in the protocol.
@@ -782,7 +749,7 @@ Ultra       → only when the work splits into independent investigations
 ```
 
 <!-- section: s-25 -->
-### When to use **GPT‑6.2 Astra**
+### When to use **GPT‑6.3 Astra**
 
 ```text
 ✅ Sol High fails because it lacks capability or judgment rather than because the context is polluted
@@ -859,7 +826,7 @@ Difficult feature or bug                 → GPT‑6.2 Sol High or Opus 5.5 High
 Architecture or root cause dominates     → Opus 5.5 High
 Cross-review                             → opposite family to the author, Medium by default
 Codex post-PR follow-up                   → GPT‑6.2 Sol Medium (Goal / Heartbeat / Cloud)
-Sol High falls short                     → GPT‑6.2 Astra Light
+Sol High falls short                     → GPT‑6.3 Astra Light
 Opus High falls short                    → Fable 5.2 Low
 Sequential long-horizon work > 30 min    → Opus 5.5 Extra (`xhigh`)
 Parallelizable codebase-scale work       → GPT‑6.2 Sol Ultra, especially for read-heavy work
@@ -1050,7 +1017,7 @@ but a higher tier at low effort can cost less overall than a lower tier pushed t
 | Review of a Codex PR                                         | Opus 5.5 Medium               | High if the risk is critical                                                  |
 | Review of a Claude PR                                        | GPT‑6.2 Sol Medium            | High, then Astra Light if the risk is frontier-level                          |
 | Autonomous follow-up of a Codex PR                          | GPT‑6.2 Sol Medium            | High if diagnosis is hard; Sol 6.1 Medium if 6.2 is unavailable               |
-| Security / auth / critical contract                          | GPT‑6.2 Astra Light + human     | Astra Medium/High + Opus High review                                          |
+| Security / auth / critical contract                          | GPT‑6.3 Astra Light + human     | Astra Medium/High + Opus High review                                          |
 | Independent read-heavy axes                                  | GPT‑6.2 Sol Ultra             | Astra Ultra only if the extra capability is genuinely needed                  |
 | Change to `build.sbt`, dependencies, DB, public JSON contract | No automatic writes          | Plan + human validation                                                       |
 
@@ -1157,7 +1124,7 @@ In these cases, the router may only propose:
 <!-- section: s-35 -->
 ### Recommended Claude Code subagents
 
-**Codex 6.2 calibration.** For a GPT‑6.2 Sol or Astra parent, start subagents on the same model and the same effort
+**Codex calibration.** For a GPT‑6.2 Sol or GPT‑6.3 Astra parent, start subagents on the same model and the same effort
 (official OpenAI recommendation). Then lower the tier for genuinely mechanical tasks whose
 output can be checked: Luna/Haiku for grep, extraction, logs, and summaries; Sol/Opus for invariants, architecture, and
 root cause. The same measurement principle applies on the Claude side. A reviewer from the other family remains an
@@ -1532,7 +1499,7 @@ mechanically into API dollars)*
 | **GPT‑6.2 Sol**     |                        **$2 / $10** | Codex agentic default; an excellent value point before Astra                                      |
 | **Sonnet 5.5**      |                        **$2 / $10** | Claude micro-dev default; `medium` for well-specified agentic coding                              |
 | **Opus 5.5**        |                        **$4 / $20** | Claude agentic default at `medium`; `high` for hard tasks                                         |
-| **GPT‑6.2 Astra**   |                        **$8 / $40** | Capability escalation; start at Light                                                             |
+| **GPT‑6.3 Astra**   |                        **$8 / $40** | Capability escalation; start at Light                                                             |
 | **Fable 5.2**       |                        **$8 / $40** | Claude frontier; start at Low for a capability escalation                                         |
 | Extra / Max / Ultra |                            variable | Use only after measuring: more effort does not mean a better cost per completed task              |
 
@@ -1544,7 +1511,7 @@ mechanically into API dollars)*
 <!-- section: s-45 -->
 ## Rule against burning credits
 
-Only launch Fable 5.2, GPT‑6.2 Astra, Opus 5.5 `Extra/Max`, or a costly `Ultra` mode if you can provide:
+Only launch Fable 5.2, GPT‑6.3 Astra, Opus 5.5 `Extra/Max`, or a costly `Ultra` mode if you can provide:
 
 ```text
 - specific goal
@@ -1574,7 +1541,7 @@ A very strong model given a vague prompt does not produce a good result: it prod
 <!-- section: s-46 -->
 #### Pre-flight checklist before any task with an estimated cost > $2
 
-Before launching Fable 5.2, GPT‑6.2 Astra, high-effort Opus 5.5, or a multi-agent session, go through this checklist.
+Before launching Fable 5.2, GPT‑6.3 Astra, high-effort Opus 5.5, or a multi-agent session, go through this checklist.
 Every unchecked box is a reason NOT to launch, and to step down in model or scope.
 
 □ Goal stated in 1 sentence with an action verb □ Non-goals made explicit (at least 2)
@@ -1593,7 +1560,7 @@ Quick cost estimate (order of magnitude):
 | 3-file feature      | Sonnet 5.5  | ~20K in / ~5K out   | ~$0.09      |
 | Multi-module bug    | Opus 5.5    | ~50K in / ~10K out  | ~$0.40      |
 | Framework migration | Fable 5.2   | ~200K in / ~50K out | ~$3.60      |
-| Astra max audit     | GPT‑6.2 Astra | ~100K in / ~20K out | ~$1.60      |
+| Astra max audit     | GPT‑6.3 Astra | ~100K in / ~20K out | ~$1.60      |
 
 If the estimated cost is more than 3x the cost of the lower-tier model for the same task, the quality difference must be
 justified by the risk.

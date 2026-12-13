@@ -1,7 +1,7 @@
 {
   "chapter": {
-    "source_sha256": "5cb58b6b86d53d6e51b4dbf0243ae7184ae58f77578111bffe7c04fa2bb73486",
-    "translation_sha256": "d2fea1a7a957ea89800ff219f078272867109028b7c2cbe7b5e9165197a7c187"
+    "source_sha256": "28c09ba35364bc38616685f96d4f258ff682fdb7e0e0a642421e008eecff215d",
+    "translation_sha256": "06a4afe7fa849808ab420920f21e0a7504cd5a04cec91f79bc08e4033502f1ff"
   },
   "s-1": {
     "source_sha256": "1e033b47590a4569cf5aba72c7535be261824a66f622f4bec020ed945838ba15",
@@ -44,8 +44,8 @@
     "translation_sha256": "4acf7a94acb6f20d626ac9ed42a2b5a4e8d6087bdcdf8f8cbc6090320c26f333"
   },
   "s-11": {
-    "source_sha256": "46b4caa3aed0578c9e983829d6f06f42fa540bc3aff03dcfec3ce946e535d811",
-    "translation_sha256": "1b5660e23430fa33646002d4d9bb022d8b28b9bbf60cc6941e7bcc6f7a552b61"
+    "source_sha256": "3303377c95418498d556fa5bdd20e5a574e4e6a65e9912c64cb37fe2725edbeb",
+    "translation_sha256": "d455e7def54c9b362a2a1a5977680ea65da35ac786eee9678212bbd06cd38f18"
   },
   "s-12": {
     "source_sha256": "925ea02ad0133bae6b57062f32f568e1c0c302aef5cd940ef2a0d3ffdddff72f",

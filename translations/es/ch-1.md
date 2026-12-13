@@ -23,7 +23,7 @@ Aider = diffs pequeños y limpios con un flujo centrado en Git
 MCP + Sourcebot + Context7 = contexto específico
 RTK + Headroom = reducción del ruido
 Jev = capa de decisión probabilística para clasificar, puntuar y enrutar, nunca como modelo de programación ni como único control crítico
-GPT‑6 Luna / GPT‑6.2 Sol / GPT‑6.2 Astra = ruta de Codex según se trate de ciclos breves, trabajo agéntico o casos de máxima exigencia
+GPT‑6 Luna / GPT‑6.2 Sol / GPT‑6.3 Astra = ruta de Codex según se trate de ciclos breves, trabajo agéntico o casos de máxima exigencia
 Haiku 5.5 / Sonnet 5.5 / Opus 5.5 / Fable 5.2 = ruta de Claude según el volumen, el control humano y la autonomía
 Pruebas + Stryker4s + CI = árbitros finales (deterministas)
 ```

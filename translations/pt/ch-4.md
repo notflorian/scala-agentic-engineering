@@ -30,7 +30,7 @@ Total do objetivo realista para uso intensivo apenas: **250 à 450 $/mes**, que 
 
 Claude Code inclui-se nos planos Claude de pagamento compatíveis, mas o uso exato depende do plano, do modelo e dos limites de sessão. As páginas oficiais indicam especialmente Claude Pro a 20 $/mes, Max a partir de 100 $/mes, e utilizações Max 5x/20x de acordo com a oferta. Por conseguinte, mantenha o guia sob a forma de faixas, não como uma verdade contabilística permanente.
 
-Lado Codex, evita transformar os nomes de modelos e ajustes ChatGPT na verdade contabilística permanente. O roteamento activo deste guia é **GPT‑6 Luna / GPT‑6.1 Terra / GPT‑6.2 Sol / GPT‑6.2 Astra **, com Sol 6.2 Medium como defeito agente. Os limites de uso, o acesso a Max/Ultra e a facturação dependem do plano, da superfície, da região e do rolout. Escreva as regras em torno da **Clase de trabalho e custo por mudança aceite**, depois verifica a página oficial antes de industrializar um perfil ou orçamento.
+Lado Codex, evita transformar os nomes de modelos e ajustes ChatGPT na verdade contabilística permanente. O roteamento activo deste guia é **GPT‑6 Luna / GPT‑6.1 Terra / GPT‑6.2 Sol / GPT‑6.3 Astra **, com Sol 6.2 Medium como defeito agente. Os limites de uso, o acesso a Max/Ultra e a facturação dependem do plano, da superfície, da região e do rolout. Escreva as regras em torno da **Clase de trabalho e custo por mudança aceite**, depois verifica a página oficial antes de industrializar um perfil ou orçamento.
 
 Antecedentes importantes: **Anthropic Reserva o uso por assinatura Claude Free/Pro/Max/Team/Enterprise às aplicações nativas Anthropic e às utilizações previstas nas suas condições.** Desde o início 2026, Anthropic proibiu explicitamente o uso de tokens OAuth dessas assinaturas em arneses de terceiros ou ferramentas não oficiais: esses fluxos devem passar por uma chave API dedicada (Claude Console ou nuvem provider) e respeitar os termos comerciais. Especificamente: Claude Code e Claude.ai para as assinaturas Claude; OpenCode/Qwen Code/Aider para Qwen locais, modelos API ou chaves BYOK, sem usar nunca um token de sessão Claude Pro/Max numa ferramenta externa.
 
@@ -52,7 +52,7 @@ Para não explorar o orçamento, estrutura os pedidos dos agentes de forma deter
 3. Coloque o contexto dinâmico na parte inferior: ficheiros modificados, erros de compilação, logs de testes.
 4. Evite mudar o cabeçalho de prompt para cada iteração se quiser beneficiar da 'cache'.
 
-Uma 'cache' bem-sucedida pode reduzir o custo de ' **leitura** de Tokens de entrada ao redor de 10 % do custo input normal segundo os fornecedores (em modelos) Anthropic correntes: 5 % para Opus 5.5 y Sonnet 5.5, 2,5 % para Fable 5.2, 10 % para Haiku 5.5 ; 5 % para GPT‑6.2 Sol/Astra GPT‑6.1 Sol/Terra).90 % de poupança em toda a tarefa da rede: os tokens de saída, a escrita de cache, os tool calls e os erros de ciclo permanecem facturados.
+Uma 'cache' bem-sucedida pode reduzir o custo de ' **leitura** de Tokens de entrada ao redor de 10 % do custo input normal segundo os fornecedores (em modelos) Anthropic correntes: 5 % para Opus 5.5 y Sonnet 5.5, 2,5 % para Fable 5.2, 10 % para Haiku 5.5 ; 5 % para GPT‑6.2 Sol, GPT‑6.3 Astra GPT‑6.1 Sol/Terra).90 % de poupança em toda a tarefa da rede: os tokens de saída, a escrita de cache, os tool calls e os erros de ciclo permanecem facturados.
 
 <!-- section: s-4 -->
 ## Regras contra o crédito queimado
