@@ -1,10 +1,10 @@
 {
   "chapter": {
-    "source_sha256": "5e1031b509274952d1a561c02b122fa0d855a4a4fe197b60183a622b74ed3373",
-    "translation_sha256": "826b7eeca2ebec045516f450c38642badb767f180f32d805fc52b9d8691ec55b"
+    "source_sha256": "eef8b0bd1de54d8ec6535e2545539cc35ddc67fded7531d01a9c6baf91d444ef",
+    "translation_sha256": "527a87b8910c475ee54f3e13aaaa7fdc6221136895fd8b65c90aef81d44bc276"
   },
   "s-1": {
-    "source_sha256": "96ee2d7fff7321883d66065cd8d943964d54246f3a8dd6d06f3035b6225e91db",
-    "translation_sha256": "7bcc74b436a09cb7c0e9ecfd0878accf21c56c9b85b0ff3ff8687f9471dd6ac1"
+    "source_sha256": "945e3ab3b29253094ba672b24fda44ba165cf403df31c9344323294cc5a1b0c6",
+    "translation_sha256": "aa32385b7866029fb9811b423eddbfa49f498184746f1342c4499003ada64b1e"
   }
 }

@@ -53,18 +53,19 @@ Senza questo, si paga i modelli per scoprire il problema invece di risolverlo.
 > Tuttavia, principalmente concettuale e in gran parte basata sulla letteratura grigia; utilizza questa distinzione
 > come quadro di progettazione, non come prova empirica che un determinato quadro SDD migliora la produttività.
 
-> **Prima Real Practice Data.** Il CMU/Google Studio "Spec-Driven Development come Prescribed casual
-> e come praticato" ha osservato che i professionisti esperti applicano già il SDD
-> ** modo selettivo, soprattutto per nuove caratteristiche o cambiamenti rischiosi**, con specifiche scritte da agenti da un'intenzione
-> Il difetto principale è quello dell'essere umano, e poi leggere di nuovo, e un controllo principalmente da test scritti da agenti.
-> **Silent drift spec ↔ code[** quando non esiste un piano di manutenzione; Thoughtworks restituisce aggiungere ulteriore indicazione
-> [*] istruzioni bloat* (specs e contesto che crescono fino a quando l'agente perde il thread).
-> regole di questa guida: dosaggio di criticità, e spec versioned e recensito. Aggiunge solo una terza regola:
-> **un test scritto dall'agente non convalida la propria spec**; mantiene la prova riproduttiva che non riesce prima della patch
-> e il test di mutazione (sezione 5], passo 4). Nell'attrezzo, **`/speckit.converge`**] rilegge il codice contro l'interruzione
-> `spec.md`, `plan.md` e non è così `tasks.md` e non è così **aggiunge solo compiti mancanti per arrivare `tasks.md`**. E' un controllo della frequenza
-> la consistenza utile dopo l'implementazione, **non un oracolo**: né test indipendenti né revisione umana dovrebbero comportare
-> essere cancellato sul pretesto che Spec Kit annuncia "Converged".
+> **Primi dati sull’uso sul campo.** Lo studio di CMU e Google «Spec-Driven Development as Prescribed and as Practiced»
+> si basa sulle dichiarazioni dei partecipanti e non è ancora stato replicato. Secondo lo studio, i professionisti
+> esperti applicano già l’SDD **in modo selettivo, soprattutto per nuove funzionalità o modifiche rischiose**. Gli
+> agenti redigono le specifiche a partire dall’intento espresso da una persona, che poi le rivede. La verifica si
+> basa soprattutto su test scritti dagli agenti. Senza un piano di manutenzione, il rischio principale è che **specifiche
+> e codice divergano senza che nessuno se ne accorga**. Thoughtworks segnala anche l’accumulo di istruzioni (*instruction
+> bloat*). Le specifiche e il contesto crescono fino a far perdere il filo all’agente. Questo conferma due regole
+> della guida. Adegua l’impegno al rischio e sottoponi le specifiche al controllo di versione e alla revisione.
+> Aggiungi una sola regola. **Un test scritto da un agente non convalida la specifica redatta dall’agente stesso.**
+> Conserva il test che riproduce l’errore prima della patch e continua a usare i test di mutazione (sezione 5, passo
+> 4). **`/speckit.converge`** confronta il codice con `spec.md`, `plan.md` e `tasks.md` e **aggiunge a `tasks.md`
+> solo le attività mancanti**. È un utile controllo di coerenza dopo l’implementazione. Il messaggio «Converged»
+> di Spec Kit **non garantisce la correttezza del codice**. Mantieni i test indipendenti e la revisione umana.
 
 <!-- section: s-2 -->
 #### Modello di spec operativo (copy-paste) casuale
@@ -405,7 +406,8 @@ Questo passaggio spesso rimuove gli errori evidenti prima di una recensione este
 <!-- section: s-23 -->
 ## Passo. 7: recensione indipendente dall'altro modello famiglia casuale
 
-Prompt reviewer: probabilità **Opus 5.5 Medioriente** se non fosse Codex ha scritto; **GPT‑6.2 Sol Medioriente** se Claude ha scritto. Andare in alto per una PR rischiosa e a Astra Light/Fable Low solo se la capacità aggiuntiva è giustificata:
+Prompt del revisore: **Opus 5.6 Medium** se ha scritto Codex; **GPT‑6.2 Sol Medium** se ha scritto Claude. Sali a High
+per una PR rischiosa. Astra Light o Fable High servono solo a dirimere un punto critico ancora controverso:
 
 ```text
 Agisci come revisore senior indipendente di codice Scala/JVM.
@@ -444,16 +446,25 @@ La regola di cancello associata: `BLOCKING`] e `REGRESSION_RISK` devono essere t
 
 Queste etichette restano soggette **recensione presupposto**Ogni ritorno di blocco deve essere prova verificabile: file e linea, violazione del contratto, riproduzione, guasto di prova o regola statica precisa. Senza prova, va in ordine umano; l'autoetichetta di un modello non deve mai bloccare una fusione da solo. Questa validazione evita costosi falsi positivi e loop "autoritratto IA pianificazione ↔ Recensione IA" che bruciano crediti senza nuove informazioni.
 
-Il modello consigliato rimane: **uno scrittore, un recensore dell'altra famiglia**. Cross-examination è un'ipotesi di lavoro, non una garanzia: uno studio preliminare *Cross-Model alternative LLM Codice recensione* su di noi 116 problemi algoritmici con conseguente Opus 4.7 / GPT-5.5 osservato un guadagno Codex → Claude (in inglese)71,6 → 89,7 % successo) e una goccia Claude preoccupante → Codex (91,4 → 82,8 % o il programma è riscritto dal recensore senza eseguire le prove; Scala. Il recensore rileva e giustifica; lo scrittore corregge dopo la selezione. Misura i veri/falsi positivi, mancati difetti e regressioni introdotte dalle correzioni. Dopo una piccola correzione, mirata ri-revisione dei cambiamenti e degli invarianti; revisione completa solo se il rischio o la portata è cambiata.
+Il pattern consigliato resta: **un writer, un reviewer dell'altra famiglia**. La revisione incrociata è un'ipotesi di
+lavoro, non una garanzia. Il reviewer individua e giustifica; il writer corregge dopo il triage. Misura i veri e i falsi
+positivi, i difetti non rilevati e le regressioni introdotte dalle correzioni. Dopo una correzione minore, esegui una
+nuova revisione mirata delle modifiche e degli invarianti; la revisione completa serve solo se il rischio o la portata
+sono cambiati.
 
-> **Sforzo e limiti della recensione.** Suggerimenti 90 Django patches, uno studio preciso *Quanto sforzo fa un AI Code Reviewer urgente
-> Necessità?* Trovare Opus 5.5 Media non inferiore a quella alta in un margine predefinito di probabilità 15 punti, ad un costo medio
-> meno di circa 20 % Anche l'Alto accetta l'invito 45 % delle patch considerate errate dall'oracolo rinforzato; alcuni lievitazione
-> le etichette rimangono discutibili. CR-obiettivoBench-v2 (584 difetti verificabili associati alle PR) conferma che la copertura
-> Questi risultati rafforzano Media per la vita di tutti i giorni, ma non dimostrano che l'aggressione
-> l'equivalenza universale Medio/alto e l'efficacia dei modelli attuali su Scala. Nessun cancello autonomo LLM.
+> **Limiti della revisione.** CR-Bench-v2 (584 difetti revisionabili associati a PR) conferma che gli agenti rilevano
+> solo una parte dei difetti. Nessun gate autonomo basato su LLM.
+>
+> **Opus 5.6 nella revisione.** CodeRabbit misura i risultati sui commenti pubblicati dopo la verifica.
+> Il richiamo, ossia la quota di difetti noti rilevati, è del 73,8 % a Medium, del 75,5 % a High e del
+> 74,3 % a Extra. In questo test, il richiamo non giustifica il costo del livello Extra per la revisione.
+> A High, il 38,5 % dei commenti pubblicati corrisponde a un difetto noto. È un limite inferiore per la
+> precisione, perché alcuni commenti senza corrispondenza possono segnalare difetti reali. Richiedi una prova
+> per ogni rilievo e fai valutare i rilievi a una persona prima di correggerli. Il test non riporta risultati su Scala.
 
- Per impostazione predefinita: **Soil: Sol 6.2 Media scritta → Opus 5.5 Media recensione**, ou eccitazione **Opus 5.5 Medio/alto scritto → Soil: Sol 6.2 Media recensione**. Luna/Haiku sono utilizzati per compiti meccanici; Astra/Fable sono solo mobilitati in escalation. `Ultra` rimane riservato alle missioni decoupable in assassi indipendenti.
+ Per impostazione predefinita: **Sol 6.2 Medium scrive → Opus 5.6 Medium revisiona**, oppure **Opus 5.6 Medium/High
+scrive → Sol 6.2 Medium revisiona**. Luna/Haiku servono per le attività meccaniche; Astra/Fable si usano solo come
+passaggio successivo. `Ultra` resta riservato agli incarichi divisibili in assi indipendenti.
 
 ---
 

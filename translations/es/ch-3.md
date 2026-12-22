@@ -6,10 +6,10 @@
 
 ```text
 Qwen / Haiku preparan y filtran.
-Microdesarrollo bajo estrecho control humano → GPT‑6 Luna High o Sonnet 5.5 Medium.
-Programación agéntica de principio a fin → GPT‑6.2 Sol Medium u Opus 5.5 Medium.
-Depuración / arquitectura difíciles → Opus 5.5 High o GPT‑6.2 Sol High.
-Caso puntual de máxima exigencia → GPT‑6.3 Astra Light o Fable 5.2 Low antes de llevar a ciegas al máximo el esfuerzo del modelo inferior.
+Microdesarrollo bajo estrecho control humano → GPT‑6 Luna High o Sonnet 5.6 Medium.
+Programación agéntica de principio a fin → GPT‑6.2 Sol Medium u Opus 5.6 Medium.
+Depuración / arquitectura difíciles → Opus 5.6 High o GPT‑6.2 Sol High.
+Límite de capacidad demostrado → GPT‑6.3 Astra Light en Codex; Opus 5.6 Extra en Claude y después Fable 5.2 High si las evals siguen fallando.
 Un solo agente que escribe por worktree.
 La otra familia de modelos revisa o cuestiona, sin duplicar automáticamente todo el proceso.
 Ultra / varios agentes solo cuando los subproblemas son realmente independientes.
@@ -36,53 +36,57 @@ Por lo tanto, un modelo más caro puede ser la mejor compra si evita una explora
 | Tarea                                                    | Modo         | Agente principal recomendado                   | Segundo paso útil                           | ¿Por qué?                                                                           |
 |----------------------------------------------------------|--------------|----------------------------------------------|------------------------------------------------|------------------------------------------------------------------------------------|
 | Resuelve un módulo, grep, usos, logs simples            | Micro-dev    | **Haiku 5.5** o Qwen local                  | Ninguna salvo ambigüedad                           | Lectura de alta frecuencia, bajo riesgo                                             |
-| Modificación mecánica precisa, boilerplata, renombrado   | Micro-dev    | **GPT‑6 Luna High[**                          | Sonnet 5.5 Medium si los tipos sutiles             | Muy buen costo cuando el humano mantiene la dirección                                    |
-| Escribir una prueba simple de un comportamiento conocido   | Micro-dev    | **GPT‑6 Luna High[**                          | Sonnet 5.5 Medium si regla profesional rica        | Salida fácilmente verificable                                                       |
-| Stack rastro o fisuras precisas                           | Micro-dev    | **Sonnet 5.5 Medium[**                        | Luna High para aplicar un parche borné        | Sonnet trae más comprensión sin pagar Opus                               |
-| Pequeño error reproducido, perímetro conocido                     | Micro-dev    | **Sonnet 5.5 Medium[**                        | Luna High para pruebas/editar mecánica         | Pendientes cortos, feedback inmediato                                                 |
-| Patch local, tipos o invariantes no triviales            | Micro-dev    | **GPT‑6.1 Terra Medium[**                     | GPT‑6.2 Sol Medium si es necesario explorar  | Tercer intermedio que se medirá en los parches bornados |
-| Pequeño refactor local                                     | Micro-dev    | **Sonnet 5.5 Medium[**                        | Luna High para inspección mecánica          | El mayor conserva la arquitectura                                                  |
-| Revisión dirigida de un pequeño diff                            | Verificación | **GPT‑6.2 Sol Light**                        | Sonnet 5.5 Medium si la segunda opinión útil         | Más juicio que un worker, sin pagar una revisión de agente completa            |
-| Issue estándar completo, spec claro                     | Agente      | **GPT‑6.2 Sol Medium[**                       | **Opus 5.5 Medium** en review                  | Mejor defecto Codex para exploración → parche → pruebas → PR                        |
-| Fátura multiarchivo normal                           | Agente      | **GPT‑6.2 Sol Medium[**                       | Opus 5.5 Medium en review                      | Ownership end-to-end con costo contenido                                             |
-| Factura compleja, varias capas                      | Agente      | **GPT‑6.2 Sol High[**                         | Opus 5.5 Medium/High                           | Mayor planificación y verificación                                         |
-| Arquitectura o elección de migración                       | Agente      | **Opus 5.5 High[**                            | Sol Medium para desafiar el plan             | El juicio domina la producción de código                                           |
-| Causa desconocida / error Scala sutil                   | Agente      | **Opus 5.5 High[**                            | Sul Medium/High para hipótesis independientes    | Entender el problema cuesta más que el parche                                     |
-| Competencia, async, flaky test difícil                 | Agente      | **Opus 5.5 High[**                            | Sol High si la primera pista falla           | Reduce el riesgo de anclar una causa falsa                                    |
-| Migración / compatibilidad pública                       | Agente      | **GPT‑6.2 Sol High[**                         | Opus 5.5 High en revisión conceptual           | Ejecución disciplinada + segunda sentencia independiente                                |
-| Mayor refactor transversal                                | Agente      | **Opus 5.5 High[**                            | Sol Medium/High en review                      | Opus para la coherencia global; Sol para romper los ángulos muertos                     |
-| Revisión normal de un PR escrito por Codex                 | Verificación | **Opus 5.5 Medium[**                          | Ninguna excepto finding critique                    | Contexto fresco y otras familias de modelos                                         |
-| Revisión normal de una PR escrita por Claude                | Verificación | **GPT‑6.2 Sol Medium[**                       | Ninguna excepto finding critique                    | Simetría autor/reviewer                                                           |
-| Review arquitectura, invariantes, casos límite             | Verificación | **Opus 5.5 High[**                            | Astra Light tan alto en juego    | Buscar errores conceptuales en lugar de leer el diff             |
-| Seguridad, auth, contrato crítico                         | Crítica     | **GPT‑6.3 Astra Light**                        | Opus 5.5 High como reviewer                   | Comprar capacidad superior sin salir directamente en un esfuerzo extremo           |
-| Problema muy ambiguo, juicio end-to-end                | Frontier     | **GPT‑6.3 Astra Light**                        | Opus 5.5 High para criticar el plan           | La capacidad de juicio cuenta más que la longitud del diff                   |
-| Decisión muy difícil en medio de una tarea normal    | Advisor      | **Fable 5.2 Low[**                            | Sol/Opus sigue siendo el ejecutante                     | Comprar puntualmente el juicio fronterizo sin transferir toda la tarea         |
+| Cambio mecánico preciso, boilerplate, renombrado | Micro-dev | **GPT‑6 Luna High** | Sonnet 5.6 Medium si los tipos son sutiles | Muy buen coste cuando el humano mantiene la dirección |
+| Escribir una prueba simple a partir de un comportamiento conocido | Micro-dev | **GPT‑6 Luna High** | Sonnet 5.6 Medium si la regla de negocio es rica | Resultado fácil de verificar |
+| Pruebas de integración sobre un contrato conocido (HTTP, DB, serialización) | Micro-dev | **Sonnet 5.6 Medium** | Opus 5.6 Medium si hay que descubrir el harness de pruebas | Las fixtures y los efectos exigen más criterio que una prueba unitaria |
+| Stack trace o fallo preciso | Micro-dev | **Sonnet 5.6 Medium** | Luna High para aplicar un parche acotado | Sonnet aporta más comprensión sin pagar Opus |
+| Pequeño bug reproducido, alcance conocido | Micro-dev | **Sonnet 5.6 Medium** | Luna High para pruebas o edición mecánica | Bucles cortos, feedback inmediato |
+| Parche local, tipos o invariantes no triviales | Micro-dev | **GPT‑6.1 Terra Medium** | GPT‑6.2 Sol Medium si hace falta explorar | Nivel intermedio que conviene medir en parches acotados |
+| Pequeña refactorización local | Micro-dev | **Sonnet 5.6 Medium** | Luna High para verificación mecánica | El sénior conserva la arquitectura |
+| Revisión específica de un diff pequeño | Verificación | **GPT‑6.2 Sol Light** o **Sonnet 5.6 Medium** | Humano para clasificar los hallazgos | Usar la familia opuesta a la del autor, sin pagar una revisión agéntica completa |
+| Incidencia estándar completa, spec clara | Agentic | **GPT‑6.2 Sol Medium** | **Opus 5.6 Medium** en revisión | Mejor opción predeterminada de Codex para exploración → parche → pruebas → PR |
+| Funcionalidad normal en varios archivos | Agentic | **GPT‑6.2 Sol Medium** | Opus 5.6 Medium en revisión | Responsabilidad de principio a fin con coste contenido |
+| Funcionalidad compleja, varias capas | Agentic | **Opus 5.6 Medium** o **GPT‑6.2 Sol High** | La otra familia en revisión | Opus lidera el índice citado más abajo; Sol cuesta cerca de la mitad por tarea |
+| Arquitectura o elección de migración | Agentic | **Opus 5.6 High** | Sol Medium para cuestionar el plan | El criterio pesa más que la producción de código |
+| Causa raíz desconocida / bug sutil de Scala | Agentic | **Opus 5.6 High** | Sol Medium/High para una hipótesis independiente | Comprender el problema cuesta más que el parche |
+| Concurrencia, async, prueba inestable difícil | Agentic | **Opus 5.6 High** | Sol High si la primera pista falla | Reduce el riesgo de anclarse en una causa falsa |
+| Migración / compatibilidad pública | Agentic | **GPT‑6.2 Sol High** | Opus 5.6 High en revisión conceptual | Ejecución disciplinada + segundo juicio independiente |
+| Gran refactorización transversal | Agentic | **Opus 5.6 High** | Sol Medium/High en revisión | Opus para la coherencia global; Sol para detectar los puntos ciegos |
+| Revisión normal de una PR escrita por Codex | Verificación | **Opus 5.6 Medium** | Ninguno salvo hallazgo crítico | Contexto limpio y otra familia; clasificar los hallazgos antes de corregir |
+| Revisión normal de una PR escrita por Claude                | Verificación | **GPT‑6.2 Sol Medium**                       | Ninguno salvo hallazgo crítico                      | Simetría autor/reviewer                                                           |
+| Revisión de arquitectura, invariantes, casos límite | Verificación | **Opus 5.6 High** | Astra Light si hay mucho en juego | Buscar errores conceptuales en vez de limitarse a releer el diff |
+| Seguridad, auth, contrato crítico | Crítico | **GPT‑6.3 Astra Light** | Opus 5.6 High como revisor | Comprar la capacidad superior sin empezar con esfuerzo extremo |
+| Problema muy ambiguo, juicio de principio a fin | Frontier | **Opus 5.6 High** | Astra Light para criticar el plan | La capacidad de juicio cuenta más que la longitud del diff |
+| Decisión muy difícil en medio de una tarea normal | Advisor | **Opus 5.6 High** | Fable 5.2 High si Opus ya es el ejecutor | Comprar criterio de forma puntual sin transferir toda la tarea |
 | Sol High falla por límite de capacidad                   | Escalada     | **GPT‑6.3 Astra Light**                        | Medium/High sólo si es necesario            | Cambiar de tier puede costar menos que un Sol Extra High prolongado                    |
-| Opus High falla por límite de capacidad                  | Escalada     | **Fable 5.2 Low[**                            | Sol/Astra para challenger                      | La misma lógica: Limitar poco esfuerzo antes de esfuerzo máximo inferior               |
-| Fallo CI simple después de la implementación correcta            | Reanudación      | **GPT‑6 Luna High** o **Sonnet 5.5 Medium** | Escalada sólo si problema conceptual      | No pagar Sol/Opus por una corrección local y verificable                     |
-| Seguimiento post-PR autónomo (CI, review, mergeabilidad)         | Reanudación      | **GPT‑6.2 Sol Medium[**                      | High si root causa difícil; Sol 6.1 en fallback | Goal mode, Heartbeats o Cloud; bucle secuencial borneado, no Ultra           |
-| Segundo fracaso que revela una mala concepción          | Reanudación      | **GPT‑6.2 Sol High** o **Opus 5.5 High**    | Usar la otra familia para romper el ancla | El problema ya no es mecánico: hay que recalificar la hipótesis                 |
-| Fallos repetidos a pesar de Sol High / Opus High               | Escalada     | **GPT‑6.3 Astra Light** o **Fable 5.2 Low**   | La otra frontera en la que se encuentra la frontera                 | La capacidad se convierte en el factor limitante; volver a salir con un contexto propio         |
-| Sesión autónoma > 30 min, dependencias secuenciales     | Largo horizonte | **Opus 5.5 Extra (`xhigh`)**                 | Sol High al final                              | Extra está justificado por la longitud, no por la importancia simbólica                |
-| Trabajo extremadamente difícil durante varias horas    | Frontier     | **Fable 5.2 High[**                           | Astra Light/Medium en review indépendant      | Reservar el alto costo de la frontera a las trayectorias en las que se evita la repetición de grandes |
+| Opus High falla por límite de capacidad | Escalado | **Opus 5.6 Extra (`xhigh`)** y después **Fable 5.2 High** | Sol/Astra como contrapunto | Anthropic reserva Fable para las evals aún insuficientes con esfuerzo alto |
+| Fallo simple de CI tras una implementación correcta | Recuperación | **GPT‑6 Luna High** o **Sonnet 5.6 Medium** | Escalar solo si el problema es conceptual | No pagar Sol/Opus por una corrección local y verificable |
+| Seguimiento autónomo tras la PR (CI, revisión, posibilidad de merge) | Recuperación | **GPT‑6.2 Sol Medium** | High si la causa raíz es difícil; Sol 6.1 como fallback | Goal mode, Heartbeats o Cloud; bucle secuencial acotado, no Ultra |
+| Segundo fallo que revela un mal diseño | Recuperación | **GPT‑6.2 Sol High** u **Opus 5.6 High** | Usar la otra familia para romper el anclaje | El problema ya no es mecánico: hay que replantear la hipótesis |
+| Fallos repetidos a pesar de Sol High / Opus Extra | Escalado | **GPT‑6.3 Astra Light** o **Fable 5.2 High** | El otro modelo frontier como contrapunto | La capacidad pasa a ser el factor limitante; volver a empezar con un contexto limpio |
+| Sesión autónoma > 30 min, dependencias secuenciales | Long-horizon | **Opus 5.6 High** | Extra (`xhigh`) si hay mejora medida; Sol High al final | Extra cuesta alrededor de un 50 % más que High por un punto de índice |
+| Trabajo extremadamente difícil durante varias horas | Frontier | **Opus 5.6 High** | Extra (`xhigh`) solo si High no basta y se ha medido una mejora. Si Extra tampoco basta, usar Fable 5.2 High. Astra Light/Medium para la revisión. | Reservar el coste de Fable para las trayectorias en que evita grandes retrabajos |
 | Exploration codebase-scale descomposable                  | Multiagente  | **GPT‑6.2 Sol Ultra**                        | Opus Medium para síntesis/review               | Ultra se aplica sobre todo a los ejes read-heavy independientes                           |
 | Pruebas, exploración y clasificación en gran escala conexa | Multiagente  | **GPT‑6.2 Sol Ultra**                        | Claude sólo sobre las anomalías importantes | El paralelismo paga cuando las subtareas son independientes y verificables       |
 | Varios writers en los mismos archivos                 | —            | **Para evitar**                                 | Secacionalización                                 | El costo de coordinación suele ser superior al beneficio                               |
 
-> **Nota sobre Qwen4-35B-A3B en local**: el modelo oficial es un MoE de **35B parámetros sin el engram, 3B activados** (57B almacenados con el engram y la cabeza MTP), con 40
-> capas híbridas (Gated DeltaNet + atención dispersa), un contexto nativo de **1M de tokens**, la visión en entrada y un
-> **thinking configurable** (`xhigh`, `high` por defecto, `low`, off). El número
-> reducido de parámetros activos disminuye el coste de cómputo. Aun así, hay que cargar los **35B de pesos** y acceder
-> a la **tabla de embeddings de n-gramas de 20B** (el «engram»), en memoria o en el SSD. «3B activos» implica, por tanto,
-> un consumo de memoria distinto al de un modelo denso de 3B.
+> **Nota sobre Qwen4-35B-A3B en local**: el modelo oficial es un MoE de **35B parámetros sin el
+> engram, 3B activados** (57B almacenados con el engram y la cabeza MTP), con 40 capas híbridas
+> (Gated DeltaNet + atención dispersa), un contexto nativo de **1M de tokens**, la visión en entrada
+> y un **thinking configurable** (`xhigh`, `high` por defecto, `low`, off). El número reducido de
+> parámetros activos disminuye el coste de cómputo. Aun así, hay que cargar los **35B de pesos** y
+> acceder a la **tabla de embeddings de n-gramas de 20B** (el «engram»), en memoria o en el SSD. «3B
+> activos» implica, por tanto, un consumo de memoria distinto al de un modelo denso de 3B.
 >
-> Los GGUF **Unsloth Dynamic v3.1** se reparten en dos archivos: los pesos (con la cabeza **MTP** opcional de 2B,
-> que permite una decodificación especulativa con cualquier cuantización) y el engram. Los tamaños útiles aquí son:
-> **UD-IQ4_XS 32 GB**, **UD-Q4_K_XL 36,2 GB**, **UD-Q5_K_M 42,4 GB**, **UD-Q6_K 50,9 GB** y **UD-Q8_K_XL 62,3 GB** de descarga.
-> El engram ocupa **11,5 GB** en UD-IQ4_XS y UD-Q4_K_XL, **15,4 GB** en UD-Q5_K_M y **21,8 GB** en UD-Q6_K y UD-Q8_K_XL.
-> Con `--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU`, llama.cpp lee el engram del SSD bajo demanda.
-> Para UD-Q4_K_XL, Unsloth indica **unos 24,7 GB de pesos** con el engram en el SSD. Para calcular la RAM necesaria, añade
-> la caché KV, los búferes del backend y la memoria del servidor, macOS, IntelliJ, sbt y las JVM del proyecto.
+> Los GGUF **Unsloth Dynamic v3.1** se reparten en dos archivos: los pesos (con la cabeza **MTP**
+> opcional de 2B, que permite una decodificación especulativa con cualquier cuantización) y
+> el engram. Los tamaños útiles aquí son: **UD-IQ4_XS 32 GB**, **UD-Q4_K_XL 36,2 GB**, **UD-Q5_K_M
+> 42,4 GB**, **UD-Q6_K 50,9 GB** y **UD-Q8_K_XL 62,3 GB** de descarga. El engram ocupa **11,5
+> GB** en UD-IQ4_XS y UD-Q4_K_XL, **15,4 GB** en UD-Q5_K_M y **21,8 GB** en UD-Q6_K y
+> UD-Q8_K_XL. Con `--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU`, llama.cpp
+> lee el engram del SSD bajo demanda. Para UD-Q4_K_XL, Unsloth indica **unos 24,7 GB de
+> pesos** con el engram en el SSD. Para calcular la RAM necesaria, añade la caché KV, los
+> búferes del backend y la memoria del servidor, macOS, IntelliJ, sbt y las JVM del proyecto.
 >
 > ```text
 > UD-Q4_K_XL → defecto «margen máximo»: IDE, sbt y varias JVM siguen cómodos, engram en SSD posible.
@@ -91,45 +95,54 @@ Por lo tanto, un modelo más caro puede ser la mejor compra si evita una explora
 > UD-Q8_K_XL → opción de evaluación: cargable con margen, pero beneficio por demostrar frente a Q5/Q6.
 > ```
 >
-> El contexto declarado por el modelo (1M de tokens) es una capacidad máxima, no una configuración
-> económica por defecto: llenar la ventana pesa mucho en caché KV. Para el trabajo agéntico diario, empieza por
-> **32K a 64K**, y aumenta solo si una tarea real lo justifica.
+> El contexto declarado por el modelo (1M de tokens) es una capacidad máxima, no una
+> configuración económica por defecto: llenar la ventana pesa mucho en caché KV. Para el trabajo
+> agéntico diario, empieza por **32K a 64K**, y aumenta solo si una tarea real lo justifica.
 >
-> **Recomendación para tu M5 Max 128 GB**: conserva **UD-Q4_K_XL y UD-Q5_K_M** en el SSD. Usa UD-Q5_K_M como perfil
-> diario de preanálisis, resumen de módulos y generación de pruebas simples, con thinking `low`; cambia a UD-Q4_K_XL cuando IntelliJ,
-> varios módulos sbt, Spark o JVM pesadas ya consuman mucha memoria. Conserva UD-Q6_K o UD-Q8_K_XL solo si
-> un
-> bake-off Scala muestra una ganancia de calidad medible. Con 8 TB de SSD, el almacenamiento no es la restricción; la
-> presión
-> de memoria, la latencia y la calidad por tarea sí lo son.
+> **Recomendación para tu M5 Max 128 GB**: conserva **UD-Q4_K_XL
+> y UD-Q5_K_M** en el SSD. Usa UD-Q5_K_M como perfil diario de
+> preanálisis, resumen de módulos y generación de pruebas
+> simples, con thinking `low`; cambia a UD-Q4_K_XL cuando
+> IntelliJ, varios módulos sbt, Spark o JVM pesadas ya
+> consuman mucha memoria. Conserva UD-Q6_K o UD-Q8_K_XL solo
+> si un bake-off Scala muestra una ganancia de calidad
+> medible. Con 8 TB de SSD, el almacenamiento no es la
+> restricción; la presión de memoria, la latencia y la calidad
+> por tarea sí lo son.
 >
-> **Backend para Apple Silicon**: compara **MLX-LM y llama.cpp** en tareas de texto, con versiones fijadas y los mismos ajustes de decodificación.
-> La conversión **MLX de 4 bits de Unsloth** solo admite texto y carece de cabeza MTP. Para visión o decodificación especulativa con MTP,
-> usa los GGUF con `llama.cpp` y carga el proyector de visión si hace falta. `llama.cpp` ofrece un servidor
-> compatible con OpenAI y permite mantener el engram en el SSD. Unsloth Desktop y `unsloth run` también ofrecen un servidor API.
+> **Backend para Apple Silicon**: compara **MLX-LM y llama.cpp** en tareas de texto, con
+> versiones fijadas y los mismos ajustes de decodificación. La conversión **MLX de 4 bits
+> de Unsloth** solo admite texto y carece de cabeza MTP. Para visión o decodificación
+> especulativa con MTP, usa los GGUF con `llama.cpp` y carga el proyector de visión si
+> hace falta. `llama.cpp` ofrece un servidor compatible con OpenAI y permite mantener el
+> engram en el SSD. Unsloth Desktop y `unsloth run` también ofrecen un servidor API.
 >
-> **Metal y memoria wired**: no presentes «75 %» como un límite de hardware absoluto. `llama.cpp` muestra al
-> arranque `recommendedMaxWorkingSetSize`, que es el valor a observar en la versión de macOS y el Mac en cuestión. El
-> ajuste no documentado `iogpu.wired_limit_mb` existe y es usado por la comunidad, pero no debe convertirse en un
-> prerrequisito estándar: prueba primero el modelo sin modificación del sistema. En una máquina de 128 GB, UD-Q8_K_XL se carga con margen,
-> pero la caché KV de un contexto largo o de varios slots puede acercar el proceso a este límite antes de que la RAM física
-> esté
-> completamente ocupada.
+> **Metal y memoria wired**: no presentes «75 %» como un límite de hardware
+> absoluto. `llama.cpp` muestra al arranque `recommendedMaxWorkingSetSize`,
+> que es el valor a observar en la versión de macOS y el Mac en cuestión.
+> El ajuste no documentado `iogpu.wired_limit_mb` existe y es usado por la
+> comunidad, pero no debe convertirse en un prerrequisito estándar: prueba
+> primero el modelo sin modificación del sistema. En una máquina de 128 GB,
+> UD-Q8_K_XL se carga con margen, pero la caché KV de un contexto largo o
+> de varios slots puede acercar el proceso a este límite antes de que la
+> RAM física esté completamente ocupada.
 >
-> **Protocolo de medición mínimo**: compara UD-Q4_K_XL, UD-Q5_K_M y eventualmente UD-Q6_K sobre las mismas diez tareas Scala, con
-> el mismo contexto, el mismo nivel de thinking y el mismo harness. Mide por separado el prompt processing, el caudal de generación, el tiempo hasta el
-> primer token, la memoria máxima, la presión de memoria macOS y la tasa de tareas aceptadas. No deduzcas la velocidad
-> del solo número de parámetros activos: la arquitectura híbrida y la implementación de los kernels pueden producir
-> diferencias
-> importantes entre backends.
+> **Protocolo de medición mínimo**: compara UD-Q4_K_XL, UD-Q5_K_M y
+> eventualmente UD-Q6_K sobre las mismas diez tareas Scala, con el mismo
+> contexto, el mismo nivel de thinking y el mismo harness. Mide por
+> separado el prompt processing, el caudal de generación, el tiempo hasta
+> el primer token, la memoria máxima, la presión de memoria macOS y la
+> tasa de tareas aceptadas. No deduzcas la velocidad del solo número de
+> parámetros activos: la arquitectura híbrida y la implementación de los
+> kernels pueden producir diferencias importantes entre backends.
 >
 > **Qwen3.8-27B.** El denso **Qwen3.8-27B** se convierte en el challenger local quality-first a añadir al
-> bake-off Scala. Qwen publica un contexto que puede llegar hasta 1M según el despliegue y puntuaciones del fabricante de 73 en
-> Terminal-Bench 2.1 y 61,7 en SWE-bench Pro. Estas cifras no justifican reemplazar Qwen4-35B-A3B por defecto:
-> prueba
-> los dos con el mismo harness, el mismo contexto, las mismas herramientas y el mismo presupuesto de tiempo. **Qwen4-35B-A3B sigue siendo la
-> baseline local generalista y económica; Qwen3.8-27B es el challenger que conviene priorizar cuando la calidad importa más
-> que el rendimiento.** Las tarifas API Qwen3.8 dependen de la región y no deben presentarse como un precio mundial.
+> bake-off Scala. Qwen publica un contexto que puede llegar hasta 1M según el despliegue y puntuaciones del
+> fabricante de 73 en Terminal-Bench 2.1 y 61,7 en SWE-bench Pro. Estas cifras no justifican reemplazar
+> Qwen4-35B-A3B por defecto: prueba los dos con el mismo harness, el mismo contexto, las mismas herramientas
+> y el mismo presupuesto de tiempo. **Qwen4-35B-A3B sigue siendo la baseline local generalista y económica;
+> Qwen3.8-27B es el challenger que conviene priorizar cuando la calidad importa más que el rendimiento.**
+> Las tarifas API Qwen3.8 dependen de la región y no deben presentarse como un precio mundial.
 
 >
 > **Qwen3.8-Omni-Flash.** Desde el 17 de septiembre de 2026, Alibaba propone también este modelo API multimodal: texto, imagen,
@@ -145,29 +158,89 @@ Por lo tanto, un modelo más caro puede ser la mejor compra si evita una explora
 
 | Modelo         | API ID              | Tarifa (input/output / M tokens) | Antecedentes          | Esfuerzo predeterminado | Función activa en esta guía                                                           |
 |----------------|---------------------|---------------------------------|-------------------|-------------------|------------------------------------------------------------------------------------|
-| **Fable 5.2**  | `claude-fable-5-2`  | $8 / $40                        | 1M (salida 128K)  | `high`            | Frontier: razonamiento exigente y largo horizonte cuando Opus 5.5 no es suficiente      |
-| **Opus 5.5**   | `claude-opus-5-5`   | $4 / $20                        | 1M (salida 128K)  | **`medium`**      | Fallo agente: coding autónomo, arquitectura, debugging y grandes refactors      |
-| **Sonnet 5.5** | `claude-sonnet-5-5` | $2 / $10                        | 1M (salida 128K)  | `high` API        | Micro-dev / tareas bien especificadas; `medium` recomendado para Agentic coding borné |
+| **Fable 5.2** | `claude-fable-5-2` | $8 / $40 | 1M (salida 128K) | `high` | Frontier: razonamiento exigente y tareas de largo recorrido cuando Opus 5.6 Extra no basta |
+| **Opus 5.6** | `claude-opus-5-6` | $4 / $20 | 1M (salida 128K) | **`medium`** | Opción agéntica predeterminada: programación autónoma, arquitectura, depuración y grandes refactorizaciones |
+| **Sonnet 5.6** | `claude-sonnet-5-6` | $2 / $10 | 1M (salida 128K) | **`medium`** | Microdesarrollo, correcciones y tareas bien especificadas; `low` solo con una prueba específica |
 | **Haiku 5.5**  | `claude-haiku-5-5`  | $0.10 / $0.50 (prompt ≤ 100K)   | 1M (salida 128K)  | `medium`          | Trabajadores, clasificación, extracción, logs, subagentes de bajo riesgo                     |
 
-> **Rodamiento corriente:** Anthropic recomienda iniciar la mayoría de los workloads con **Opus 5.5**,
-> cuyo esfuerzo por defecto es `medium`, y luego ajustar el esfuerzo antes de cambiar de modelo. Para **Sonnet 5.5**, el
-> coding agentifique bien especificado comienza útilmente a `medium` y sube a `high` para tareas más largas o
-> Es difícil.
-> `xhigh` (notado **Extra** en esta guía) y `max` se reservan para los casos en que los evals muestran una ganancia. **Haiku 4.5 n
-> no soporta el parámetro de esfuerzo; Haiku 5.5, que lo reemplaza, lo soporta con `medium` por defecto.** Los párrafos que aparecen a continuación en Sonnet 5 / Opus 5 siguen siendo puntos de referencia de
-> migración
-> históricos; no sustituyen a esta matriz activa.
+> **Enrutamiento actual:** Anthropic recomienda empezar la mayoría de las cargas con **Opus 5.6** y sitúa **Sonnet 5.6**
+> en la programación bien especificada y las correcciones. Ambos empiezan en `medium`, su esfuerzo predeterminado;
+> ajusta el esfuerzo antes de cambiar de modelo. Los precios son los de los modelos 5.5, pero los niveles de esfuerzo se
+> han recalibrado: vuelve a probar cualquier ajuste heredado de 5.5. `xhigh` (llamado **Extra** en esta guía) y `max` se
+> reservan para los casos en que las evals muestran una mejora. **Haiku 4.5 no admite el parámetro de esfuerzo; Haiku
+> 5.5, que lo sustituye, sí lo admite, con `medium` como valor predeterminado.** Los párrafos siguientes sobre Sonnet 5
+> / Opus 5 son referencias históricas de migración; no sustituyen a esta matriz activa.
 
-> **Migración API vers Opus 5.5 / Sonnet 5.5.** Ambos modelos imponen más disciplina al cliente que los
-> generaciones anteriores: el adaptive thinking es el régimen normal, el *forced tool use* (`tool_choice: any/tool`)
-> devuelve un error 400, y los *thinking blocks[* deben permanecer unidos a su modelo y a la conversación que los tiene
-> productos. **Opus 5.5** también rechaza los parámetros de Sampling no estándar y el asistente prefill; su esfuerzo por
-> falta es `medium`. **Sonnet 5.5** utilizar `thinking: {"type": "between_tools"}` para eliminar el thinking inicial
-> (`low` a `high` únicamente), y ahora devuelve el texto intermedio entre tool calls en bloques `thinking`.
-> En Claude API y Google Cloud, ambos modelos utilizan el toolset computador-uso actual
-> `computer_toolset_20260801` en lugar de `computer_20251124`. Por lo tanto, una migración de modelos debe probar **payloads,
-> streaming, tools y reanudación de conversación**, no sólo reemplazar el ID del modelo.
+La comparación independiente más útil aquí es el Coding Agent Index v2.1 de Artificial Analysis, que prueba Claude en
+Claude Code y GPT en Codex. Las filas de Claude muestran los resultados con la configuración de respaldo predeterminada
+(«Default Fallback»). Los costes se calculan con los precios de la API, al margen de la cuota de suscripción:
+
+| Modelo | Esfuerzo | Índice | Coste de API por tarea | Duración por tarea |
+|---|---|---:|---:|---:|
+| **Sonnet 5.6** | Medium | 50 | $0.66 | 15,4 min |
+| **Sonnet 5.6** | High | 54 | $1.00 | 17,6 min |
+| **Sonnet 5.6** | Extra | 57 | $1.68 | 24,1 min |
+| **Opus 5.6** | Medium | 58 | $1.64 | 14,9 min |
+| **Opus 5.6** | High | 59 | $2.06 | 18,2 min |
+| **Opus 5.6** | Extra | 60 | $3.11 | 24,3 min |
+| **Opus 5.6** | Max | 60 | $10.92 | 1,1 h |
+| **Fable 5.2** | High | 58 | $7.51 | 31,3 min |
+| **GPT‑6.2 Sol** | Medium | 45 | $0.57 | 8,4 min |
+| **GPT‑6.2 Sol** | High | 47 | $0.76 | 10,6 min |
+| **GPT‑6.3 Astra** | Light | 34 | $0.52 | 6,1 min |
+| **GPT‑6.3 Astra** | High | 54 | $2.15 | 10,5 min |
+
+Lo que esta guía concluye:
+
+- **Sonnet Medium y después Opus Medium.** Sonnet 5.6 Medium es el ajuste 5.6 más barato de la tabla y sirve cuando
+  una prueba específica verifica el resultado. Más allá, Opus 5.6 Medium supera a Sonnet 5.6 Extra, con un coste
+  similar y en menos tiempo.
+- **El esfuerzo alto aporta poco en promedio.** Opus High cuesta alrededor de un 26 % más que Medium y Extra alrededor
+  de un 51 % más que High, por un punto de índice en cada caso. Max cuesta unas 3,5 veces lo que Extra, con la misma
+  puntuación. Sube por una dificultad concreta, no por defecto.
+- **Sol conserva una ventaja de coste y velocidad.** Sigue siendo la opción predeterminada de Codex para una
+  incidencia estándar. En cambio, el índice sitúa Astra Light por debajo de Sol High: mide ese escalado en tus tareas
+  antes de confiar en él.
+- **La clasificación depende del benchmark.** En FrontierCode 2.0, Cognition mide 57,6 % para Opus 5.6 Extra y 50,2 %
+  para Fable 5.2 Extra. El Vals Index, en cambio, sitúa Fable 5.2 con 70,35 % por delante de Opus 5.6 con 70,03 %.
+  Ninguno de estos resultados es específico de Scala: decide tu benchmark privado.
+
+En Claude Code, conviene conocer algunos puntos prácticos con Opus 5.6 y Sonnet 5.6:
+
+- **Alias e ID.** Los alias `opus` y `sonnet` y las selecciones de 5.5 guardadas en la cuenta pasan a 5.6 en cuanto
+  están disponibles los nuevos modelos. Un ID completo en la configuración queda fijado. Para volver a la versión
+  anterior, usa `/model claude-opus-5-5`.
+- **Esfuerzo.** El nivel guardado para 5.5 no se conserva: la sesión vuelve a empezar en `medium`. La variable
+  `CLAUDE_CODE_EFFORT_LEVEL` tiene prioridad al determinar el nivel solicitado. El esfuerzo efectivo está sujeto
+  a `maxEffortLevel` y al límite del rol cuando sean aplicables. Si se aplican ambos, prevalece el límite más bajo.
+- **Valores predeterminados por plan.** Opus 5.6 es el modelo predeterminado en Pro, Max, Ultra, Team y la API.
+  En Enterprise, Opus 5.5 sigue siendo el predeterminado aunque un administrador habilite 5.6. Al habilitar los
+  nuevos modelos, se pueden seleccionar y se migran los alias y las selecciones guardadas. Foundry usa Sonnet 5.6
+  por defecto. Ese mismo modelo se usa por defecto con `claude setup-token` en una máquina sin un inicio de sesión
+  guardado, por ejemplo, en CI. Indica el modelo de forma explícita.
+- **Retención y fast mode.** Opus 5.6 exige 30 días de retención por defecto, salvo para las organizaciones
+  habilitadas para utilizarlo con ZDR. Si tu acuerdo de ZDR no cubre Opus 5.6, sigue usando `claude-opus-5-5`,
+  que además conserva el fast mode en la API de Claude.
+- **Rechazos.** Un clasificador de seguridad puede pasar la sesión a un modelo anterior, que sigue activo hasta un
+  nuevo `/model`. Comprueba qué modelo se ejecutó realmente antes de aceptar el resultado.
+
+> **Migración de API a Opus 5.6 / Sonnet 5.6.** No basta con sustituir el ID. Cuatro puntos cambian respecto a 5.5. El
+> thinking ya no se puede desactivar, ni siquiera en Sonnet. `between_tools` devuelve un error 400. Una salida estructurada
+> o una llamada a una herramienta con esquema estricto puede fallar con `stop_reason: "schema_enforcement_failed"` en una
+> respuesta HTTP 200. Bedrock señala este fallo mediante un error HTTP 400 en solicitudes sin streaming o un evento `error`
+> durante el streaming. En estos casos, descarta la salida sin decodificarla ni ejecutar llamadas a herramientas. La API
+> rechaza palabras clave ajenas a JSON Schema, como `nullable`. Al reenviar un bloque de razonamiento, la API comprueba que
+> el prefijo (prompt de sistema, herramientas y mensajes anteriores) sigue intacto. Si hay discrepancias, devuelve un error
+> HTTP 400 por defecto. Con Message Batches, la API puede descartar los bloques que no superen la comprobación sin devolver
+> un error. Mantén un historial al que solo se añadan elementos al final. Al igual que en 5.5, la API rechaza el *forced
+> tool use* (`tool_choice: {"type": "any"}` o `tool_choice: {"type": "tool", "name": "report_review"}`), el prefill del
+> asistente y el muestreo no estándar. Con `tool_choice: {"type": "auto"}`, el prompt puede pedir una llamada sin
+> garantizarla. Para `report_review`, decodifica los argumentos a `ReviewResult` solo si la respuesta termina correctamente
+> con `stop_reason: "tool_use"` y contiene un bloque `tool_use` completo llamado `report_review`. Computer use pasa por
+> `computer_toolset_20260801`, también en Bedrock. El thinking cuenta en `max_tokens`. Deja margen y activa el streaming.
+> Prueba **los payloads, el streaming, las herramientas y la reanudación de la conversación**. **Compatibilidad con 5.5.**
+> Los dos modelos anteriores siguen disponibles. Sonnet 5.5 aún acepta `thinking: {"type": "between_tools"}` de `low` a
+> `high` y mantiene `high` como esfuerzo predeterminado en la API.
 
 > **Sonnet 5** sustituye Sonnet 4.6 (`claude-sonnet-4-6` siempre disponible a la misma tarifa
 > $3/$15) como driver diario. *drop-in replacement* lado API, con tres cambios de comportamiento en
@@ -186,17 +259,18 @@ Por lo tanto, un modelo más caro puede ser la mejor compra si evita una explora
 > (300K en batch a través del header beta `output-300k-2026-03-24`. También es el nuevo modelo predeterminado de los planos
 > Free y Pro en claud.ai.
 
-> **Envíos conjuntos**: el pronto caching y el batch (el –50% input y el output) se aplican a * todos* los modelos
-> Claude. Sin embargo, la tarifa de lectura del caché depende del modelo: **Fable 5.2 cuesta $0.20/M tokens en caché leído**
-> (contra $0.25/M para Fable 5.1). La lucha sigue siendo útil para el trabajo no urgente: PR summaries agrupados,
-> auditorías planificadas y generación de fixturas. Fable 5.2, Opus 5.5 y Sonnet 5.5 incluyen el contexto 1M al precio
-> estándar, sin sobrecarga de contexto largo.
+> **Descuentos comunes**: el prompt caching y el batch (–50% en input y output) se aplican a *todos* los
+> modelos Claude. La tarifa de lectura de caché depende, sin embargo, del modelo: **Fable 5.2 cuesta
+> $0.20/M tokens en caché leída** (frente a $0.25/M en Fable 5.1). El batch sigue siendo útil para el
+> trabajo no urgente: resúmenes de PR agrupados, auditorías planificadas y generación de fixtures. Fable
+> 5.2, Opus 5.6 y Sonnet 5.6 incluyen el contexto 1M a la tarifa estándar, sin recargo por contexto largo.
 >
-> **Precisión arancelaria.** La caché read vale la pena **0,025× Input** sobre Fable 5.2/5.1 ($0.20 y $0.25/M),
-> **0,05×** sobre Opus 5.5 y Sonnet 5.5 ($0.20 y $0.10/M) y 0,1× sobre Haiku 4.5. Haiku 5.5 es el único modelo actual
-> con un **paso de longitud de prompt** : más allá de 100 000 tokens de entrada (caché incluido), todas sus tarifas son
-> Multiplicados por cinco. Fable 5.2 $4/$20, Opus 5.5 $2/$10, Sonnet 5.5 $1/$5. Fast mode: Fable 5.2 $16/$80,
-> Opus 5.5 $8/$40. `inference_geo: "us"` aplica un multiplicador de 1,1× en las categorías correspondientes.
+> **Precisión sobre los precios.** La lectura de caché cuesta **0,025× el input** en Fable 5.2/5.1 ($0.20 y
+> $0.25/M), **0,05×** en Opus 5.6/5.5 y Sonnet 5.6/5.5 ($0.20 y $0.10/M) y 0,1× en Haiku 4.5. Haiku 5.5 es el
+> único modelo actual con un **tramo por longitud del prompt**: por encima de 100 000 tokens de entrada (caché
+> incluida), todas sus tarifas se multiplican por cinco. Batch: Fable 5.2 $4/$20, Opus 5.6 $2/$10, Sonnet 5.6
+> $1/$5. Fast mode: Fable 5.2 $16/$80; Opus $8/$40, en la API de Claude para Opus 5.5 y solo en Google Cloud
+> para Opus 5.6. `inference_geo: "us"` aplica un multiplicador de 1,1× a las categorías afectadas.
 
 > **Claude Fable 5.2 Reemplazar Fable 5.1 en el enrutamiento activo de esta guía.** Ficha
 > técnica: ID `claude-fable-5-2` (`anthropic.claude-fable-5-2` sobre Bedrock), contexto **1M**, salida **128K**,
@@ -207,24 +281,17 @@ Por lo tanto, un modelo más caro puede ser la mejor compra si evita una explora
 > outputs para las organizaciones CMEK. El modelo genera alrededor de 30 % más rápido que 5.1. **Mythos 5.2** es el mismo
 > modelo con menos salvaguardias, reservado a las organizaciones verificadas.
 >
-> **Posicionamiento.** La matriz oficial sigue siendo el siguiente: Opus 5.5 - se pasa a
-> Fable 5.2 si los evals `xhigh` o `max` siguen siendo insuficientes en razonamiento exigente o largo horizonte.
-> Novedades para integrar en el enrutamiento: en FrontierCode 2.0 (que mide si los sostenedores merecían el cambio),
-> Anthropic informa **Fable 5.2 `high` à 45,3 %, a nivel deOpus 5.5 al mejor esfuerzo (45,5 % (%), aproximadamente la
-> mitad del costo por tarea**. Puntuación editor al mejor esfuerzo: FrontierCode 2.0 **49,1 %** (Opus 5.5 45,5 ; Astra
-> 42,8 ; Fable 5.1 32,4), FrontierSWE v2 **69,9 %** (Opus 62,3 ; Astra 65,5), Remote Labor Index 41,3 % en contra 21,3 %
-> Para Opus. En el coding corto la diferencia es baja: Terminal-Bench 4.0 67,6 % contra 66,4 % (Opus `xhigh`, en la
-> margen de error. Las medidas independientes Vals confirman el matiz: igualdad con Opus 5.5 en Terminal-Bench 4.0
-> (65,15 %), Opus frente a SWE-bench Multimodal (70,2 % frente a 62,3 %).
-> **Mini-SWE-agent** de Vals, esta igualdad corresponde sin embargo a alrededor de **$14,56/tarea para Fable contra
-> $12,04 para Opus**, con Fable más rápido (55 min contra 64 min) : la ventaja de coste por trabajo anunciado
-> por Anthropic en FrontierCode **no se generaliza** a los demás arneses.
+> **Posicionamiento.** La matriz oficial es «la mayoría de las cargas empiezan con Opus 5.6»; se pasa a Fable
+> 5.2 si las evals en `xhigh` o `max` siguen siendo insuficientes en razonamiento exigente o tareas de largo
+> recorrido. El índice de Artificial Analysis anterior da 58 a Fable 5.2 High por $7.51 por tarea, frente a 59
+> para Opus 5.6 High por $2.06. El atajo «Fable con esfuerzo bajo antes que Opus con esfuerzo alto» ya no
+> vale, por tanto, como regla general. Consecuencia práctica:
 >
 > ```text
-> Opus 5.5 High insuficiente (capacidad)   → Fable 5.2 antes de Opus 5.5 Max, a medir en el benchmark privado de Scala
-> Decisión difícil puntual (asesor)       → Fable 5.2 low/medium
-> Misión autónoma larga                   → Fable 5.2 high (low/medium suelen dar por terminado el turno demasiado pronto)
-> Tarea acotada, error de UI/frontend o revisión habitual → Opus 5.5 o Sonnet 5.5 siguen ofreciendo mejor relación calidad-precio
+> Opus 5.6 High insuficiente (capacidad)      → Opus 5.6 Extra y después Fable 5.2 High, medido en el benchmark privado de Scala
+> Decisión difícil puntual (advisor)          → Opus 5.6 High; Fable 5.2 High si Opus ya es el ejecutor
+> Tarea larga y autónoma                      → Opus 5.6 High o Extra; Fable 5.2 High si las evals de Opus fallan
+> Tarea acotada, error de UI/frontend o revisión habitual → Opus 5.6 o Sonnet 5.6 siguen ofreciendo mejor relación calidad-precio
 > ```
 >
 > **Breaking changes desde Fable 5.1** (verificados en la guía de migración oficial):
@@ -235,10 +302,10 @@ Por lo tanto, un modelo más caro puede ser la mejor compra si evita una explora
 >   `inline-tools-2026-09-15`, a través de mensajes `role: "system"`.
 >   solicitud modificando `tools`;
 > - **Fable 5.1 y Opus 5.5 no leen los thinking blocks de Fable 5.2** (se eliminan sin error, así que el
->   razonamiento se pierde en silencio); Fable 5.2 lee los de 5.1 y los de Opus 5.5. Los fallbacks del servidor
->   (beta `server-side-fallback-2026-07-01`) cambian a otro modelo cuando se rechaza una solicitud: `fallbacks: "default"`
->   elige el destino según la categoría de rechazo y la forma de array nombra el modelo de respaldo. El razonamiento de
->   Fable 5.2 no se transfiere: registra el modelo que se ejecutó realmente;
+>   razonamiento se pierde en silencio), mientras que Opus 5.6 sí los lee. Fable 5.2 lee los de 5.1 y Opus
+>   5.5, pero **no los de Opus 5.6**. Los fallbacks de servidor (beta `server-side-fallback-2026-07-01`)
+>   pasan a otro modelo en caso de rechazo: `fallbacks: "default"` elige el destino según la categoría de
+>   rechazo y la forma de array nombra el modelo de reserva. Registra siempre el modelo ejecutado;
 > - `computer_20251124` devuelve 400 (excepto Bedrock): utilizar `computer_toolset_20260801` ;
 > - el advisor de un ejecutante Fable 5.2 debe ser `claude-fable-5-2` o `claude-mythos-5-2` ;
 > - el thinking cuenta en `max_tokens` (riesgo de `stop_reason: "max_tokens"` antes de cualquier texto) y Fable 5.2 a su
@@ -320,9 +387,9 @@ Características operativas complementarias:
 
 | Modelo         | Latencia relativa | Prompt caching     | Batch (Beef[–50% ]%) | Especificaciones operacionales                                                                        |
 |----------------|------------------|--------------------|--------------|---------------------------------------------------------------------------------------------------|
-| **Fable 5.2**  | Moderada          | Sí; read $0.20/M | Sí.          | Adaptive thinking siempre on ; defecto `high` ; esfuerzo por mensaje ; fast $16/$80            |
-| **Opus 5.5**   | Moderada          | Sí.                | Sí.          | Adaptive thinking siempre on ; defecto **`medium`** ; Low→Max                                     |
-| **Sonnet 5.5** | Rápido           | Sí.                | Sí.          | Adaptive thinking ; defecto API `high`, pero `medium` recomendado para agentic coding bien especificado |
+| **Fable 5.2** | Moderada | Sí; lectura $0.20/M | Sí | Adaptive thinking siempre activo; predeterminado `high`; esfuerzo por mensaje; fast mode $16/$80 |
+| **Opus 5.6** | Moderada | Sí; lectura $0.20/M | Sí | Adaptive thinking siempre activo; predeterminado **`medium`**; Low→Max; retención de 30 días |
+| **Sonnet 5.6** | Rápida | Sí; lectura $0.10/M | Sí | Adaptive thinking siempre activo; predeterminado **`medium`**; Low→Max |
 | **Haiku 5.5**  | La más rápida   | Sí; read $0.01/M | Sí.          | Adaptive thinking por defecto; esfuerzo `medium` por defecto; nivel de precios más allá de 100K tokens |
 
 <!-- section: s-4 -->
@@ -338,14 +405,15 @@ Características operativas complementarias:
 | **GPT‑6.3 Astra** | `gpt-6.3-astra` | **$8 / $40** | Frontier: problema muy ambiguo, contrato crítico, escalada de capacidad |
 | **GPT‑6.1 Sol** | `gpt-6.1-sol` | **$2 / $10** | Alternativa si Sol 6.2 no está disponible |
 
-> **GPT‑6.1 Terra llena el agujero entre Luna y Sol.** Salió el 26 octubre 2026 (`gpt-6.1-terra`),
-> Cuesta **$1/$5** (cached input $0.05/M), es decir, la mitad de Sol 6.1, con la misma ventana de alrededor 1,05M tokens.
-> está disponible en ChatGPT Work y Codex (Plus, Pro, Enterprise, Edu; no en la pestaña Chat) y pide una Codex
-> CLI reciente (0.159+ según las fuentes). OpenAI lo coloca en las correcciones de errores corrientes, computer use,
-> la visión y la escritura; para el coding exigente, ahora prefiere **Sol 6.2 o Astra 6.3**. Puntuación publicada:
-> 50,3 % en Terminal-Bench 4.0 a máximo esfuerzo (21,5 % para GPT‑5.6 TerraPara esta guía, Terra se convierte en el **Candidato
-> natural para parches bornados y repaso de pequeños diffs** cuando Luna es demasiado justo y Sol demasiado caro: para partir
-> por bake-off antes de cambiar la matriz.
+> **GPT‑6.1 Terra llena el hueco entre Luna y Sol.** Salió el 26 de octubre de 2026 (`gpt-6.1-terra`) y
+> cuesta **$1/$5** (cached input $0.05/M), es decir, la mitad que Sol 6.1, con la misma ventana de
+> alrededor de 1,05M tokens. Está disponible en ChatGPT Work y Codex (Plus, Pro, Enterprise, Edu; no
+> en la pestaña Chat) y requiere una Codex CLI reciente (0.159+ según las fuentes). OpenAI lo posiciona para
+> las correcciones de errores habituales, computer use, la visión y la escritura. Para las tareas de programación
+> más exigentes, esta guía recomienda **Sol 6.2 o Astra 6.3**. Puntuación publicada: 50,3 % en Terminal-Bench 4.0
+> con esfuerzo max. Para esta guía, Terra pasa a ser el **candidato natural para los parches
+> acotados y la revisión de diffs pequeños** cuando Luna se queda corto y Sol resulta demasiado caro:
+> conviene compararlos en un bake-off antes de modificar la matriz.
 
 > **GPT‑6.2 Sol y GPT‑6.3 Astra**: ventana de contexto de 1,05M tokens, con un máximo de 922K de entrada y 128K de salida.
 > Entrada en caché: $0.10/M para Sol y $0.40/M para Astra; escribir caché durante 30 min cuesta 1,25× la entrada y durante 12 h, 2,5×.
@@ -446,10 +514,10 @@ GPT‑6 Luna High = microdesarrollo y workers de Codex bajo estrecho control hum
 GPT‑6.2 Sol Medium = opción predeterminada de Codex para programación agéntica de principio a fin.
 GPT‑6.2 Sol High = funcionalidad compleja, migración y retrabajo difícil.
 GPT‑6.3 Astra Light = escalado de capacidad antes de llevar automáticamente Sol al esfuerzo extremo.
-Sonnet 5.5 Medium = microdesarrollo con Claude y tareas agénticas bien especificadas.
-Opus 5.5 Medium = opción predeterminada de Claude para programación agéntica autónoma.
-Opus 5.5 High = arquitectura, depuración y refactorizaciones difíciles.
-Fable 5.2 Low = escalado al nivel más alto cuando Opus High sigue siendo insuficiente.
+Sonnet 5.6 Medium = microdesarrollo con Claude y tareas agénticas bien especificadas.
+Opus 5.6 Medium = opción predeterminada de Claude para programación agéntica autónoma.
+Opus 5.6 High = arquitectura, depuración y refactorizaciones difíciles.
+Opus 5.6 Extra y después Fable 5.2 High = escalado cuando Opus High sigue siendo insuficiente.
 Astra frente a Fable = decidir según el coste por cambio aceptado, sin guiarse por el precio por token.
 ```
 
@@ -464,12 +532,12 @@ En FrontierCode-AA 2.0 obtienen 48,4 % y 48,8 %, respectivamente. Esto no decide
 Regla práctica de selección:
 
 ```text
-Microdesarrollo interactivo → GPT‑6 Luna High / Sonnet 5.5 Medium
-Incidencia completa estándar → GPT‑6.2 Sol Medium ; Opus 5.5 Medium
-Arquitectura / causa raíz / refactorización difícil → Opus 5.5 High ; Sol 6.2
-Sol High no tiene capacidad suficiente → GPT‑6.3 Astra Light, Medium
-Opus High no tiene capacidad suficiente → Fable 5.2 Low, Medium
-Misma tarea realmente fronteriza → worktrees, tests, cost and quality
+Pequeños cambios interactivos → GPT‑6 Luna High o Sonnet 5.6 Medium
+Incidencia estándar de principio a fin → GPT‑6.2 Sol Medium con Opus 5.6 Medium para la revisión
+Arquitectura, análisis de causa raíz o refactorización complejos → Opus 5.6 High con Sol 6.2 para cuestionar el enfoque
+Sol High alcanza su límite de capacidad → GPT‑6.3 Astra Light y después Medium si hace falta
+Opus High alcanza su límite de capacidad → Opus 5.6 Extra y después Fable 5.2 High si hace falta
+Misma tarea al límite de las capacidades de los modelos → Usa dos worktrees y las mismas pruebas para comparar coste y calidad
 ```
 
 Elige el agente que escribe según la tarea; la otra familia puede ofrecer una revisión independiente. Ejecutar ambos recorridos completos en paralelo solo se justifica para una comparación controlada o una decisión de gran impacto.
@@ -502,7 +570,7 @@ Desde2026, una tercera familia se impuso al lado deAnthropic y deOpenAI : los mo
 ```
 
 ```text
-❌ Modelo principal para Scala a diario en lugar de Sonnet 5.5: capaz, pero pierdes el ecosistema (Claude Code, subagentes, Metals MCP maduros)
+❌ Modelo principal para Scala a diario en lugar de Sonnet 5.6: capaz, pero pierdes el ecosistema (Claude Code, subagentes, Metals MCP maduros)
 ❌ Tarea interactiva corta con Kimi K3.1 Pro en esfuerzo max: latencia y verbosidad, mala compra; usa low/high
 ❌ Decisión crítica de arquitectura en solitario: mantener Opus/Fable o buscar una segunda opinión real con Sol; un modelo de pesos abiertos sigue siendo una alternativa, no el árbitro
 ❌ «Sustituir» Qwen local: categoría equivocada (véase el error anterior)
@@ -560,33 +628,37 @@ Aproba GLM o Kimi en un flujo sólo si reduce el coste por cambio aceptado **sin
 ## Regla de decisión por tarea
 
 <!-- section: s-18 -->
-### Cuando utilice **Fable 5.2** (Mythos-class)
+### Cuándo usar **Fable 5.2** (Mythos-class)
 
-Fable 5.2 cuesta dos veces Opus 5.5 por token ($8/$40 contra $4/$20). Anthropic recomienda comenzar con **Opus 5.5 `medium`**, subir hacia `high`y luego reservar Fable 5.2 para una escalada de capacidad, prueba **Fable `low`** antes de empujar Opus sistemáticamente a `Extra`/`Max` :
+Fable 5.2 cuesta el doble que Opus 5.6 por token ($8/$40 frente a $4/$20). Anthropic recomienda empezar con **Opus 5.6
+`medium`**, subir a `high` y luego a `xhigh`, y reservar Fable 5.2 para las evals que sigan siendo insuficientes.
+Fable `low` ya no es un atajo de escalado por defecto: el índice de Artificial Analysis le da 48 por $2.49 por tarea,
+frente a 58 por $1.64 para Opus 5.6 Medium. Casos en que merece la pena probarlo:
 
 ```text
 ✅ Migración completa de un framework (Play 2 → 3, Pekko, actualización de Spark)
 ✅ Sesión autónoma de varias horas / varios días sin supervisión
 ✅ Refactorización entre módulos que afecta a > 10 archivos interdependientes
 ✅ Depuración de un error de negocio cuya causa está muy alejada del síntoma
-✅ Decisión arquitectónica sin una «respuesta correcta evidente» después de probar Opus 5.5 High
+✅ Decisión arquitectónica sin una «respuesta correcta evidente» después de probar Opus 5.6 Extra
 ✅ Tarea por la que, de otro modo, pagarías media jornada a un ingeniero sénior
 ```
 
 ```text
-❌ Tarea de alcance claro y acotado: Sonnet 5.5 u Opus 5.5 ofrecen mejor relación calidad-precio
+❌ Tarea de alcance claro y acotado: Sonnet 5.6 u Opus 5.6 ofrecen mejor relación calidad-precio
 ❌ Revisión de diff o resumen de PR: excesivo y costoso sin necesidad
 ❌ Generación de código repetitivo o fixtures: basta con Qwen o Haiku
-❌ Cambio de una línea o parche específico: Luna High, Sonnet 5.5 Medium o Aider
-❌ Tarea difícil pero interactiva y con tu participación: suele bastar con Opus 5.5 Medium/High
+❌ Cambio de una línea o parche específico: Luna High, Sonnet 5.6 Medium o Aider
+❌ Tarea difícil pero interactiva y con tu participación: suele bastar con Opus 5.6 Medium/High
 ```
 
-> **Posicionamiento 5.2.** Anthropic recomienda que se conserve **Opus 5.5 como punto de partida** para la mayoría de los
-> workloads. Fable 5.2 `low` es un **advisor puntual**, a evaluar en una tarea limitada y verificable; para una misión
-> Realmente autosuficiente, comienza en `high` para reducir los fines de la vuelta prematura. **costo por cambio
-> aceptado** en el benchmark Scala privado, en lugar de generalizar los resultados del proveedor.
-> $0.20/M mejora la economía de los prefijos largos estables. Cuando el verificador es fiable, también prueba el esquema
-> **Low → retry High sur fail** incluyendo repetidos, latencia, revisión y validación humana.
+> **Posicionamiento de 5.2.** Anthropic recomienda mantener **Opus 5.6 como punto de partida** para la
+> mayoría de las cargas. Prueba Fable 5.2 tras un fallo medido de Opus 5.6 Extra, en un contexto limpio, y
+> empieza en `high`: en `low` y `medium` son más frecuentes los turnos que terminan antes de tiempo. Mide
+> el **coste por cambio aceptado** en el benchmark privado de Scala, en vez de generalizar los resultados
+> del proveedor. La lectura de caché a $0.20/M, igual que en Opus 5.6, mejora la economía de los prefijos
+> largos y estables. Cuando el verificador es fiable, prueba también el esquema **Opus Medium → Opus High
+> → Opus Extra → Fable High en caso de fallo**, incluyendo reintentos, latencia, revisión y validación humana.
 
 <!-- section: s-19 -->
 ### Prompting Fable 5.2 : estructurar una misión larga
@@ -628,20 +700,25 @@ Detenerse e informar de inmediato si:
 [estado]
 ```
 
-> **Continuidad Fable 5.2.** No retrograde silenciosamente una sesión: Fable 5.1 y Opus 5.5 no conectan los
-> thinking blocks de Fable 5.2. Tampoco edita mensajes antiguos, el prefijo del sistema o la lista de herramientas
-> reutilizando estos bloques: el control de coherencia puede producir un error 400. Si un cambio de herramientas o de
-> modelo es indispensable, guarda el estado útil en `MIGRATION_STATE.md`, y luego vuelve a salir con un contexto propio.
-> `tool_choice: any/tool` está prohibido en Fable 5.2 ; utiliza `auto` y valida el resultado con un esquema estricto.
+> **Continuidad de Fable 5.2.** No degrades una sesión en silencio: Fable 5.1 y Opus 5.5 no leen los
+> thinking blocks de Fable 5.2. Opus 5.6 sí los lee, pero no al revés: escalar de Opus 5.6 a Fable 5.2
+> pierde el razonamiento, de ahí la utilidad de un handoff escrito. Tampoco edites los mensajes antiguos,
+> el prefijo del sistema ni la lista de herramientas al reutilizar esos bloques: el control de coherencia
+> puede producir un error 400. Si es imprescindible cambiar de herramientas o de modelo, guarda el estado
+> útil en `MIGRATION_STATE.md` y vuelve a empezar con un contexto limpio. `tool_choice: any/tool` está
+> prohibido en Fable 5.2; usa `auto` y valida el resultado con un esquema estricto.
 
 > **Nota operativa**: una variable de seguridad puede cambiar el modelo realmente ejecutado. Si la misión toca el
 > código cripto o seguridad bajo nivel, logice este modelo, compruebe que mantiene el nivel de capacidad esperado y previsto
 > este caso en la regla de parada en lugar de descubrirlo durante la sesión.
 
 <!-- section: s-20 -->
-### Cuando utilice **Opus 5.5**
+### Cuándo usar **Opus 5.6**
 
-Es el **defecto Claude Code para el agente autónomo**. Su esfuerzo por defecto es `medium`, lo que cambia el enrutamiento en comparación con Opus 5 : comienza en `medium`, sube a `high` cuando la tarea es difícil, a continuación, utilizar `Extra` (`xhigh`) o `Max` si la duración o los evals lo justifican.
+Es la **opción predeterminada de Claude Code para la programación agéntica autónoma** en Pro, Max, Ultra, Team y la
+API. Empieza en `medium`, su esfuerzo predeterminado. Sube a `high` cuando la dificultad esté en el razonamiento, y
+usa `Extra` (`xhigh`) o `Max` solo si tus evals muestran una mejora. Cuando la tarea está acotada y basta una prueba
+específica para verificarla, Sonnet 5.6 `medium` cuesta menos.
 
 ```text
 ✅ Incidencia completa cuando Claude se ocupa de todo el proceso: exploración → parche → pruebas
@@ -653,16 +730,19 @@ Es el **defecto Claude Code para el agente autónomo**. Su esfuerzo por defecto 
 ```
 
 ```text
+low    → poco ahorro frente a medium; medir antes de usarlo
 medium → opción agéntica predeterminada
-high   → depuración / arquitectura / trabajo complicado de largo recorrido
-Extra  → >30 min y una secuencia realmente larga; no para una simple tarea «importante»
-Max    → excepcional, máxima prioridad a la calidad y mejora medida
+high   → depuración, arquitectura, concurrencia o tarea larga difícil
+Extra  → High insuficiente en un contexto limpio; no para una tarea simplemente «importante»
+Max    → excepcional, mejora medida obligatoria: misma puntuación que Extra en el índice citado, por 3,5 veces el coste
 ```
 
 <!-- section: s-21 -->
-### Cuando utilice **Sonnet 5.5**
+### Cuándo usar **Sonnet 5.6**
 
-La mejor opción Claude cuando **el senior mantiene fuerte la mano** o cuando la tarea de agente esté bien especificada. Anthropic recomienda explícitamente `medium` para el coding agente y el uso multistep de herramientas bien articuladas, luego `high` para tareas más largas o difíciles.
+La mejor opción de Claude cuando **el sénior mantiene un control estrecho** o cuando la tarea agéntica está bien
+especificada. Su esfuerzo predeterminado es `medium`, también en la API. En `low`, Anthropic señala que verifica menos
+su propio trabajo: exige entonces la prueba específica.
 
 ```text
 ✅ Error pequeño y reproducible
@@ -677,10 +757,12 @@ La mejor opción Claude cuando **el senior mantiene fuerte la mano** o cuando la
 low    → transformación simple / prioridad a la latencia
 medium → opción predeterminada para microdesarrollo y programación agéntica bien especificada
 high   → tarea más larga o más difícil
-Extra / Max → solo si tus evaluaciones muestran una mejora; si no, pasar a Opus 5.5
+Extra / Max → evitar salvo mejora medida; pasar a Opus 5.6 Medium
 ```
 
-Por lo tanto, la regla económica ya no es la de Sonnet con el máximo esfuerzo antes de Opus. Si Sonnet High falla por un límite de capacidad, **Opus Medium** es a menudo una mejor compra que un Sonnet Extra/Max prolongado.
+La regla económica no es, por tanto, «Sonnet al máximo esfuerzo antes que Opus». En el índice citado, Sonnet 5.6 Extra
+obtiene 57 por $1.68 y 24,1 min por tarea; **Opus 5.6 Medium** obtiene 58 por $1.64 y 14,9 min. Si Sonnet High falla
+por un límite de capacidad, pasa a Opus en lugar de forzar Sonnet.
 
 <!-- section: s-22 -->
 ### Cuando utilice **Haiku 5.5**
@@ -805,30 +887,42 @@ Salida esperada:
 ## Matriz de selección modelo rápido
 
 ```text
-Microdesarrollo bajo control humano       → GPT‑6 Luna High / Sonnet 5.5 Medium
+Microdesarrollo bajo control humano       → GPT‑6 Luna High / Sonnet 5.6 Medium
 Worker de lectura / triaje de bajo riesgo → Haiku 5.5 / Qwen local / GPT‑6 Luna
 Parche local que requiere criterio medio  → GPT‑6.1 Terra Medium
 Incidencia habitual de principio a fin   → GPT‑6.2 Sol Medium
-Agente Claude de principio a fin          → Opus 5.5 Medium
-Funcionalidad / error difícil             → GPT‑6.2 Sol High u Opus 5.5 High según el caso
-Predomina la arquitectura / causa raíz   → Opus 5.5 High
+Agente Claude de principio a fin          → Opus 5.6 Medium
+Funcionalidad / error difícil             → GPT‑6.2 Sol High u Opus 5.6 High según el caso
+Predomina la arquitectura / causa raíz   → Opus 5.6 High
 Revisión cruzada                          → familia distinta a la del autor, Medium por defecto
 Seguimiento de PR con Codex               → GPT‑6.2 Sol Medium (Goal / Heartbeat / Cloud)
 Sol High insuficiente                     → GPT‑6.3 Astra Light
-Opus High insuficiente                    → Fable 5.2 Low
-Tarea secuencial de largo recorrido > 30 min → Opus 5.5 Extra (`xhigh`)
+Opus High insuficiente → Opus 5.6 Extra y después Fable 5.2 High
+Tarea secuencial de largo recorrido > 30 min → Opus 5.6 High; Extra (`xhigh`) si hay mejora medida
 Base de código completa, trabajo paralelo → GPT‑6.2 Sol Ultra, sobre todo para tareas intensivas en lectura
-Máxima exigencia                          → Astra Medium+ / Fable Medium+ una vez demostrada la necesidad
+Máxima exigencia → Astra Medium+ / Fable High una vez demostrada la necesidad
 ```
+
+En Claude, cuatro situaciones cubren la mayor parte del trabajo en Scala:
+
+| Situación | Punto de partida | Supervisión | Escalado |
+|---|---|---|---|
+| Pequeña corrección Scala reproducible | **Sonnet 5.6 Medium** | Tú en el bucle; una prueba roja pasa a verde | Opus 5.6 Medium si la causa no es local |
+| Cambio Scala de principio a fin | **Opus 5.6 Medium** | Plan validado; después el agente compila y prueba | High si hay invariantes sutiles o concurrencia; Extra solo con mejora medida |
+| Diagnóstico difícil (givens, efectos, concurrencia) | **Opus 5.6 High** | Hipótesis y pruebas antes de cualquier parche | GPT‑6.2 Sol High para una hipótesis independiente; luego Opus Extra; luego Fable 5.2 High |
+| Revisión de código de un diff escrito por Codex | **Opus 5.6 Medium**; Sonnet 5.6 Medium para un diff pequeño | Una prueba por hallazgo, triaje humano | High si el riesgo es crítico; Extra no aporta ninguna mejora medida |
+
+Si Claude escribió el código, encarga la revisión a GPT‑6.2 Sol Medium. El paso 7 de la sección 5 recoge las
+mediciones de revisión.
 
 Regla práctica:
 
 ```text
 El sénior dirige el trabajo → modelo rápido y económico.
-El agente se ocupa de todo el proceso → Sol 6.2 u Opus 5.5.
+El agente se ocupa de todo el proceso → Sol 6.2 u Opus 5.6.
 Comprender importa más que escribir el parche → priorizar Opus.
 Predomina la ejecución de principio a fin → priorizar Sol 6.2.
-Aparece un límite de capacidad → Astra Light o Fable Low antes de llevar al extremo el esfuerzo del modelo inferior.
+Aparece un límite de capacidad → Astra Light en Codex; Opus Extra y después Fable High en Claude.
 Ultra solo si el problema contiene varios frentes realmente independientes.
 ```
 
@@ -871,7 +965,7 @@ CLI / IDE / ticket
 | `model-router`     | Elegir el modelo más pequeño aceptable                      | Reglas deterministas + Jev como señal probabilista; OpenRouter sólo para escalada puntual  |
 | `agent-runner`     | Ejecutar con los permisos correctos                         | Codex, Claude Code subagentes, Aider, OpenCode, Qwen Code                                              |
 | `test-runner`      | Validar de manera determinista                              | sbt, IntelliJ, Metals MCP, CI                                                                         |
-| `reviewer`         | Leer sin escribir                                           | Familia opuesta al writer: Opus 5.5 Medium o GPT‑6.2 Sol Medium; Astra/Fable sólo tan crítico |
+| `reviewer` | Revisar sin escribir | Familia opuesta a la del writer: Opus 5.6 Medium o GPT‑6.2 Sol Medium; Astra/Fable solo si es crítico |
 | `cost-quality log` | Medir costo, calidad, retroalimentación y repaso            | Scripts locales, cuadro de seguimiento                                                                      |
 
 <!-- section: s-30 -->
@@ -947,7 +1041,7 @@ El router debe producir una decisión estructurada, no una respuesta libre. Ejem
   "touches_build": false,
   "touches_security": false,
   "touches_concurrency": false,
-  "model": "qwen | haiku55 | sonnet55 | opus55 | fable52 | gpt6_luna | gpt61_terra | gpt62_sol | gpt62_astra | gpt61_sol | gpt6_astra",
+  "model": "qwen | haiku55 | sonnet56 | opus56 | fable52 | gpt6_luna | gpt61_terra | gpt62_sol | gpt62_astra | gpt61_sol | gpt6_astra",
   "reasoning_effort": "light | low | medium | high | extra | xhigh | max | ultra | null",
   "reasoning_mode": "standard | pro | null",
   "multi_agent": false,
@@ -964,24 +1058,29 @@ El router debe producir una decisión estructurada, no una respuesta libre. Ejem
 
 **Jerarquía de las señales** : los criterios deterministas (`touches_*`, `expected_files`, tamaño de diff esperado) son los disparadores *primaria* Enrutamiento y escalada. Si la clasificación viene de **Haiku/Qwen**, `confidence` Sigue siendo una autoestima secundaria y mal calibrada. Si viene de **Jev**, utiliza la distribución y la `confidence` vueltas, pero con un **umbral calibrado por pregunta y nivel de riesgo**, nunca uno `0.75` universal. En ambos casos, una confianza elevada nunca debe *de escalada* una señal determinista crítica.
 
-`reasoning_effort` debe ser estandarizado por superficie: Claude utiliza `low | medium | high | xhigh | max` en modelos compatibles, con **Opus 5.5 y Haiku 5.5 `medium`** por defecto; Codex cartel **Light | Medium | High | Extra High | Ultra**, mientras que elAPI OpenAI exposición de valores `low | medium | high | xhigh | max` según modelo. `multi_agent` El esfuerzo es una palanca de calidad y de coste, pero un tierno superior a bajo esfuerzo puede ser más barato en total que un tier inferior empujado al extremo.
+`reasoning_effort` debe normalizarse por superficie: Claude usa `low | medium | high | xhigh | max` en los modelos
+compatibles, con **Opus 5.6, Sonnet 5.6 y Haiku 5.5 en `medium`** por defecto; Codex muestra **Light | Medium | High |
+Extra High | Ultra**, mientras que la API de OpenAI expone valores `low | medium | high | xhigh | max` según el
+modelo. `multi_agent` sigue siendo una decisión de orquestación aparte. El esfuerzo es una palanca de calidad y coste,
+pero un nivel superior con esfuerzo moderado puede salir más barato en total que un nivel inferior llevado al extremo.
 
 <!-- section: s-32 -->
 ### Matriz automática de enrutamiento
 
 | Señal detectada                                               | Modelo inicial                | Escalada                                                                      |
 |--------------------------------------------------------------|-------------------------------|-------------------------------------------------------------------------------|
-| Resumen, clasificación, grep, logs simples                           | Haiku 5.5 / Qwen              | Sonnet 5.5 Medium si ambiguo                                                   |
-| Boilerplate, DTO, fixtures, edición mecánica                | GPT‑6 Luna High               | Sonnet 5.5 Medium si type/dominio sutil                                    |
-| Prueba simple o no-regresión localizada                      | GPT‑6 Luna High               | Sonnet 5.5 Medium si regla profesional importante                                  |
-| Patch objetivo, humano mantiene la dirección                       | Luna High / Sonnet 5.5 Medium | Sol 6.2 Light/Medium si es necesario explorar                                |
+| Resumen, clasificación, grep, logs simples                           | Haiku 5.5 / Qwen              | Sonnet 5.6 Medium si ambiguo                                                   |
+| Boilerplate, DTO, fixtures, edición mecánica | GPT‑6 Luna High | Sonnet 5.6 Medium si los tipos o el dominio son sutiles |
+| Prueba simple o de no regresión localizada | GPT‑6 Luna High | Sonnet 5.6 Medium si hay una regla de negocio importante |
+| Pruebas de integración sobre un contrato conocido | Sonnet 5.6 Medium | Opus 5.6 Medium si hay que descubrir el harness de pruebas |
+| Parche específico, el humano mantiene la dirección | Luna High / Sonnet 5.6 Medium | Sol 6.2 Light/Medium si hace falta explorar |
 | Patch bornado con juicio intermedio                      | GPT‑6.1 Terra Medium           | GPT‑6.2 Sol Medium si es necesario explorar |
-| Facturación profesional limitada, 1 à 5 archivos                        | GPT‑6.2 Sol Medium            | Sol High si dificultad ; Opus Medium en review                                |
-| Factura 5 a 10 archivos con invariantes                      | GPT‑6.2 Sol Medium/High       | Opus 5.5 High si arquitectura/root causa domina                               |
-| Bug Scala sutil, implicacits, givens, efectos                  | Opus 5.5 High                 | Suelo High para la hipótesis independiente ; Fable Low si capacidad insuficiente     |
-| Migración de múltiples módulos borneados                               | GPT‑6.2 Sol High              | Opus High en review ; Astra Light si Sol techo                             |
-| Refactor codebase-scale                                      | Opus 5.5 High                 | Extra tan largo horizonte; Fable Low si Opus techo                            |
-| Revisión de una PR Codex                                        | Opus 5.5 Medium               | High si riesgo crítico                                                       |
+| Funcionalidad de negocio acotada, 1 a 5 archivos | GPT‑6.2 Sol Medium | Sol High si es difícil; Opus Medium en revisión |
+| Funcionalidad de 5 a 10 archivos con invariantes | Opus 5.6 Medium / GPT‑6.2 Sol High | Opus 5.6 High si domina la arquitectura o la causa raíz |
+| Bug sutil de Scala, implicits, givens, efectos | Opus 5.6 High | Sol High para una hipótesis independiente; Opus Extra y después Fable High si falta capacidad |
+| Migración multimódulo acotada | GPT‑6.2 Sol High | Opus High en revisión; Astra Light si Sol llega a su límite |
+| Refactorización de toda la base de código | Opus 5.6 High | Extra si hay mejora medida; Fable High si Opus Extra llega a su límite |
+| Revisión de una PR Codex                                        | Opus 5.6 Medium               | High si riesgo crítico                                                       |
 | Revisión de una PR Claude                                       | GPT‑6.2 Sol Medium            | High y luego Astra Light si hay riesgo de frontera                                      |
 | Seguimiento autónomo de un PR Codex                               | GPT‑6.2 Sol Medium            | High si diagnóstico difícil; Sol 6.1 Medium si 6.2 no está disponible             |
 | Seguridad / Auth / contrato crítico                           | GPT‑6.3 Astra Light + humano    | Astra Medium/High + review Opus High                                          |
@@ -994,16 +1093,19 @@ El router debe producir una decisión estructurada, no una respuesta libre. Ejem
 El enrutamiento automático debe funcionar como una cascada controlada:
 
 ```text
-Ciclo breve verificable: Qwen / Haiku / GPT‑6 Luna High / Sonnet 5.5 Medium
-→ el agente se encarga de la tarea: GPT‑6.2 Sol Medium / Opus 5.5 Medium
+Ciclo breve verificable: Qwen / Haiku / GPT‑6 Luna High / Sonnet 5.6 Medium
+→ el agente se encarga de la tarea: GPT‑6.2 Sol Medium / Opus 5.6 Medium
 → dificultad: Sol High / Opus High
-→ límite de capacidad: Astra Light / Fable Low
+→ límite de capacidad: Astra Light / Opus Extra y después Fable High
 → aumentar el esfuerzo solo si la capacidad basta pero falta razonamiento
 → Ultra solo si se puede paralelizar
 → intervención humana
 ```
 
-**No cambies de modelo en medio de una conversación que se desvíe.** Si el fracaso viene de una trayectoria contaminada  la hipótesis falsa repetida, alucinaciones que se acumulan, correcciones que recrean otros errores  la situación es en sí misma parte del problema. Sonnet 5.5 → Opus 5.5, Sol 6.2 → Astra o Opus 5.5 → Fable 5.2 :
+**No cambies simplemente de modelo en medio de una conversación que se ha torcido.** Si el fallo viene de una
+trayectoria contaminada (hipótesis falsa repetida, alucinaciones que se acumulan, correcciones que crean otros
+errores), el propio contexto forma parte del problema. Antes de pasar de Sonnet 5.6 → Opus 5.6, Sol 6.2 → Astra u Opus
+5.6 → Fable 5.2:
 
 ```text
 1. Detener el modo de escritura.
@@ -1099,20 +1201,20 @@ researcher
 - Función: encontrar archivos, usos, pruebas y documentación
 
 scala-implementer
-- Modelo: Sonnet 5.5 `medium`
+- Modelo: Sonnet 5.6 `medium`
 - Modo: escritura limitada al repositorio
 - Función: implementar tareas acotadas siguiendo un plan claro
 
 hard-debugger
-- Modelo: Opus 5.5 `high`
+- Modelo: Opus 5.6 `high`
 - Modo: escritura limitada, plan obligatorio
 - Función: errores sutiles de Scala, implicits, efectos y causas alejadas del síntoma
 
 migration-planner
-- Modelo: Opus 5.5 `high`; Fable 5.2 `low` (decisión puntual) o `high` (tarea larga) si Opus llega a su límite
+- Modelo: Opus 5.6 `high`; `xhigh` y después Fable 5.2 `high` si Opus llega a su límite
 - Modo: plan primero, worktree dedicado
 - Función: migraciones entre módulos, refactorizaciones largas y estrategia de división
-- Nota: evaluar Dynamic Workflows (Opus 5.5 + muchos subagentes en paralelo)
+- Nota: evaluar Dynamic Workflows (Opus 5.6 + muchos subagentes en paralelo)
   como alternativa a usar Fable como único agente en migraciones de toda la base de código
 
 reviewer
@@ -1432,21 +1534,22 @@ con una regla de escalado explícita en cuanto aumenten el riesgo o la incertidu
 | **GPT‑6 Luna**      |                   **$0.10 / $0.50** | Micro-dev Codex, workers, clasificación, pruebas simples                                                   |
 | **Haiku 5.5**       |                   **$0.10 / $0.50** | Subagentes, clasificación ; nivel ×5 si input > 100K; esfuerzo `medium` Configurable                        |
 | **GPT‑6.2 Sol**     |                        **$2 / $10** | Falta Codex agente; excelente punto de rendimiento antes de Astra                                 |
-| **Sonnet 5.5**      |                        **$2 / $10** | Falta de micro-dev Claude; `medium` para agente coding bien especificado                              |
-| **Opus 5.5**        |                        **$4 / $20** | Falta de Claude agente a `medium` `high` para tareas difíciles                             |
+| **Sonnet 5.6** | **$2 / $10** | Opción predeterminada de Claude para microdesarrollo; `medium` para programación agéntica bien especificada |
+| **Opus 5.6** | **$4 / $20** | Opción agéntica predeterminada de Claude en `medium`; `high` para las tareas difíciles |
 | **GPT‑6.3 Astra**   |                        **$8 / $40** | Escalada de capacidad ; comenzar en Light                                                          |
-| **Fable 5.2**       |                        **$8 / $40** | Frontier Claude; comenzar en Low durante una escalada de capacidad                                 |
+| **Fable 5.2** | **$8 / $40** | Frontier de Claude; tras un fallo medido de Opus 5.6 Extra, empezar en High |
 | Extra / Max / Ultra |                            variable | Usar sólo después de la medición: más esfuerzo no es sinónimo de mejor coste por tarea terminada |
 
-> **El precio por token no es el TCO.** Evalua también Fable 5.2 `low` sobre tareas limitadas y verificables: puede costar menos por tarea resuelta
-> que un modelo inferior que busque , relee y backtracke más; viceversa , Opus 5.5 `medium` puede alcanzar la
-> la misma calidad que Fable en algunos workloads para una fracción del coste. Por lo tanto, el benchmark local debe medir
-> **costo por cambio aceptado**, reproducidos y minutos humanos.
+> **El precio por token no es el TCO.** Sonnet 5.6 cuesta la mitad que Opus 5.6 por token. Sin embargo,
+> en el índice citado en la sección de Anthropic, Opus 5.6 `medium` supera a Sonnet 5.6 `xhigh` con un
+> coste por tarea similar: un modelo más barato que busca, relee y retrocede más puede acabar costando lo
+> mismo. El benchmark local debe medir, por tanto, **coste por cambio aceptado**, reintentos y minutos
+> humanos. Con una suscripción, compara el consumo que muestra `/usage`, no estos precios de API.
 
 <!-- section: s-45 -->
 ## Regla anti-créditos quemados
 
-No lances Fable 5.2, GPT‑6.3 Astra, Opus 5.5 `Extra/Max` o un modo `Ultra` costoso que si usted puede proporcionar:
+Lanza Fable 5.2, GPT‑6.3 Astra, Opus 5.6 `Extra/Max` o un modo `Ultra` costoso solo si puedes proporcionar:
 
 ```text
 - objetivo preciso;
@@ -1462,21 +1565,22 @@ No lances Fable 5.2, GPT‑6.3 Astra, Opus 5.5 `Extra/Max` o un modo `Ultra` cos
 
 Un modelo muy fuerte en un rápido borrón no produce un buen resultado: produce una deriva más cara.
 
-> **Limitaciones de ejecución en lugar de disciplina por sí sola.** Varios ajustes Claude Code Transforman esta regla en
-> guardafuegos: `maxEffortLevel` limita el esfuerzo a todos los proveedores; una regla deny que apunta a un parámetro de herramienta
-> (por ejemplo, `Agent(model:opus)`) prohíbe lanzar un subagente a un modelo caro; `CLAUDE_CODE_SUBAGENT_MODEL`
-> fija el modelo de los subagentes; `fallbackModel` lista hasta tres modelos de retroceso probados en orden (a
-> periodizar, véase supra); `/usage` ventila el consumo por skill, subagente, plugin y servidor MCP ; y
-> hooks ven el esfuerzo corriente vía `$CLAUDE_EFFORT`. Lado API, las **Grupo de presupuesto** (beta
-> `task-budgets-2026-03-13`, `output_config.task_budget`) dan al modelo un presupuesto de tokens para todo el bucle
-> Agente: Es un presupuesto. **indicativo**, no un techo, que debe ser duplicado con un `max_tokens` y un techo
-> lado cliente; su valor es parte de la rápida rendición, por lo que cambiarla rompe la caché. Verifica en la doc la lista
-> Modelos que se soportan antes de usarlo en Fable 5.2 o Opus 5.5.
+> **Límites ejecutables en lugar de solo disciplina.** Varios ajustes de Claude Code convierten esta regla en una
+> salvaguarda: `maxEffortLevel` limita el esfuerzo en todos los proveedores; una regla deny sobre un parámetro de
+> herramienta (por ejemplo `Agent(model:opus)`) impide lanzar un subagente con un modelo caro;
+> `CLAUDE_CODE_SUBAGENT_MODEL` fija el modelo de los subagentes; `fallbackModel` enumera hasta tres modelos de
+> reserva que se prueban en orden (regístralos, véase más arriba); `/usage` desglosa el consumo por skill,
+> subagente, plugin y servidor MCP; y los hooks ven el esfuerzo actual mediante `$CLAUDE_EFFORT`. En la API, los
+> **task budgets** (beta `task-budgets-2026-03-13`, `output_config.task_budget`) dan al modelo un presupuesto de
+> tokens para todo el bucle agéntico: es un presupuesto **indicativo**, no un tope, y debe acompañarse de un
+> `max_tokens` y de un tope en el cliente; su valor forma parte del prompt generado, así que modificarlo rompe la
+> caché. Comprueba en la documentación la lista de modelos compatibles antes de usarlo con Fable 5.2 u Opus 5.6.
 
 <!-- section: s-46 -->
 #### Checklist pre-flight antes de cualquier tarea > $2 de costo estimado
 
-Antes de iniciar Fable 5.2, GPT‑6.3 Astra, Opus 5.5 con esfuerzo alto o una sesión multiagente, valida este checklist. Cada casilla sin marcar es una razón para NO iniciar y bajar en modelo o scope.
+Antes de lanzar Fable 5.2, GPT‑6.3 Astra, Opus 5.6 con esfuerzo alto o una sesión multiagente, repasa esta checklist.
+Cada casilla sin marcar es una razón para NO lanzar y para bajar de modelo o de alcance.
 
 □ Objetivo formulado en 1 frase con verbo de acción □ No objetivos explícitos (al menos 2) □ Archivos y módulos pertinentes identificados (vías exactas) □ Criterios de aceptación de prueba definidos □ Orden de prueba dirigida lista para ejecutar □ Diff máximo aceptable fijado (por ejemplo: < 300 líneas) □ Límite máximo de costo fijado (por ejemplo: $5) y límite de duración (por ejemplo: 30 min) □ Regla de parada formulada ("detener si [condición]") □ El plan ha sido validado por el humano ANTES del modo write □ Worktree dedicado creado si la tarea toca > 5 archivos □ Contexto mínimo preparado (no hay "toda la repos")
 
@@ -1484,8 +1588,8 @@ Estimación de los costes rápidos (orden de magnitud):
 
 | Tarea               | Modelo      | Tokens estimados      | Costo estimado |
 |---------------------|-------------|---------------------|-------------|
-| Feature 3 archivos  | Sonnet 5.5  | ~20K in / ~5K out   | ~$0.09      |
-| Bug de múltiples módulos   | Opus 5.5    | ~50K in / ~10K out  | ~$0.40      |
+| Feature 3 archivos  | Sonnet 5.6  | ~20K in / ~5K out   | ~$0.09      |
+| Bug de múltiples módulos   | Opus 5.6    | ~50K in / ~10K out  | ~$0.40      |
 | Migración marco de trabajo | Fable 5.2   | ~200K in / ~50K out | ~$3.60      |
 | Auditoría Astra max     | GPT‑6.3 Astra | ~100K in / ~20K out | ~$1.60      |
 

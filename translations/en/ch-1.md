@@ -24,7 +24,7 @@ MCP + Sourcebot + Context7 = targeted context
 RTK + Headroom = noise reduction
 Jev = probabilistic decision layer for classification, scoring, and routing — never a coding model, and never a critical gate on its own
 GPT‑6 Luna / GPT‑6.2 Sol / GPT‑6.3 Astra = Codex routing for micro-loops, agentic work, and frontier tasks
-Haiku 5.5 / Sonnet 5.5 / Opus 5.5 / Fable 5.2 = Claude routing by volume, human oversight, and autonomy
+Haiku 5.5 / Sonnet 5.6 / Opus 5.6 / Fable 5.2 = Claude routing by volume, human oversight, and autonomy
 Tests + Stryker4s + CI = final arbiters (deterministic)
 ```
 

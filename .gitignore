@@ -1,5 +1,6 @@
 /.bundle/
 /.generated/
+.idea/
 /.jekyll-cache/
 /.jekyll-metadata
 /_site/
@@ -7,3 +8,4 @@
 __pycache__/
 .DS_Store
 /vendor/cache/
+*.iml

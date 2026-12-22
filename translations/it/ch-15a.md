@@ -38,9 +38,9 @@ Esempio per il repository a due moduli in sezione casuale 11 (sbt 1.x). Fig le a
 name: ai-review
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [ opened, synchronize, reopened, ready_for_review ]
   merge_group:
-    types: [checks_requested]
+    types: [ checks_requested ]
 
 permissions:
   contents: read

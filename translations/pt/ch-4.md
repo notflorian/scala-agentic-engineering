@@ -52,7 +52,13 @@ Para não explorar o orçamento, estrutura os pedidos dos agentes de forma deter
 3. Coloque o contexto dinâmico na parte inferior: ficheiros modificados, erros de compilação, logs de testes.
 4. Evite mudar o cabeçalho de prompt para cada iteração se quiser beneficiar da 'cache'.
 
-Uma 'cache' bem-sucedida pode reduzir o custo de ' **leitura** de Tokens de entrada ao redor de 10 % do custo input normal segundo os fornecedores (em modelos) Anthropic correntes: 5 % para Opus 5.5 y Sonnet 5.5, 2,5 % para Fable 5.2, 10 % para Haiku 5.5 ; 5 % para GPT‑6.2 Sol, GPT‑6.3 Astra GPT‑6.1 Sol/Terra).90 % de poupança em toda a tarefa da rede: os tokens de saída, a escrita de cache, os tool calls e os erros de ciclo permanecem facturados.
+Um acerto de cache pode reduzir o custo de **leitura** dos tokens de entrada para cerca de 10 % do preço normal de
+input, conforme o fornecedor (nos modelos atuais da Anthropic: 5 % para Opus 5.6 e Sonnet 5.6, 2,5 % para Fable 5.2,
+10 % para Haiku 5.5; 5 % para GPT‑6.2 Sol, GPT‑6.3 Astra e GPT‑6.1 Sol/Terra). Não é “90 % de economia na tarefa
+inteira”: os tokens de saída, a escrita do cache, as chamadas de ferramentas e os erros de laço continuam sendo
+cobrados. No Opus 5.6 e no Sonnet 5.6, um prefixo com menos de 512 tokens não entra no cache, sem mensagem de erro.
+Mudar o esforço no nível da requisição durante a conversa pode invalidar todo o cache ou parte dele. Nos modelos e
+plataformas compatíveis com a versão beta, mudar o esforço por mensagem preserva o prefixo em cache.
 
 <!-- section: s-4 -->
 ## Regras contra o crédito queimado

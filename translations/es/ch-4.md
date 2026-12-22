@@ -52,7 +52,14 @@ Para no explotar el presupuesto, estructura las peticiones de los agentes de man
 3. Coloque el contexto dinámico en la parte inferior: archivos modificados, errores de compilación, logs de pruebas.
 4. Evita cambiar el encabezado de prompt a cada iteración si quieres beneficiarse de la caché.
 
-Una caché exitosa puede reducir el costo de **lectura** de tokens de entrada a alrededor de 10 % del coste input normal según los proveedores (en los modelos Anthropic corrientes: 5 % para Opus 5.5 y Sonnet 5.5, 2,5 % para Fable 5.2, 10 % para Haiku 5.5 ; 5 % para GPT‑6.2 Sol, GPT‑6.3 Astra GPT‑6.1 Sol/Terra).90 % de ahorro en toda la tarea de la red: los tokens de salida, la escritura de caché, los tool calls y los errores de bucle permanecen facturados.
+Un acierto de caché puede reducir el coste de **lectura** de los tokens de entrada a alrededor del 10 % del precio
+normal de input, según el proveedor (en los modelos actuales de Anthropic: 5 % para Opus 5.6 y Sonnet 5.6, 2,5 % para
+Fable 5.2, 10 % para Haiku 5.5; 5 % para GPT‑6.2 Sol, GPT‑6.3 Astra y GPT‑6.1 Sol/Terra). No es un «90 % de ahorro en
+toda la tarea»: los tokens de salida, la escritura de caché, las llamadas a herramientas y los errores de bucle se
+siguen facturando. En Opus 5.6 y Sonnet 5.6, un prefijo de menos de 512 tokens no se guarda en caché, sin mensaje de
+error. Cambiar el esfuerzo a nivel de la solicitud durante la conversación puede invalidar toda la caché o parte de
+ella. En los modelos y plataformas compatibles con la beta, cambiar el esfuerzo por mensaje conserva el prefijo
+almacenado en caché.
 
 <!-- section: s-4 -->
 ## Normas contra el crédito quemado

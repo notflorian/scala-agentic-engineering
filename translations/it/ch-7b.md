@@ -43,7 +43,19 @@ Tre regole non negoziabili, echoing sezione carrello 7:
 
 La decodifica tipod cattura le uscite malformate; ancora meglio è renderle rare forzando il diagramma lato interferenza API:
 
-* **Anthropic** : dichiarare uno strumento con frequenza `input_schema` (JSON Schema). Per i modelli che accettano la scelta dello strumento forzato, conseguente `tool_choice: {"type": "tool", "name": "report_review"}` Intenderò l'appello. **Eccezione Fable 5.2 / Opus 5.5** : `tool_choice: "any"` e non è così `tool_choice: {"type": "tool", ...}` ritorna un errore 400 ; usi `tool_choice: "auto"`un'istruzione esplicita ("chiariamo `report_review` In tutti i casi, decodificare gli argomenti per arrivare `ReviewResult`.
+* **Anthropic**. Dichiara uno strumento con `input_schema` (JSON Schema). Sui modelli che supportano la scelta
+  forzata dello strumento, `tool_choice: {"type": "any"}` impone una chiamata a uno strumento e
+  `tool_choice: {"type": "tool", "name": "report_review"}` impone una chiamata a `report_review`. Su **Fable 5.2,
+  Opus 5.6/5.5 e Sonnet 5.6/5.5**, entrambe le forme restituiscono un errore HTTP 400. Usa
+  `tool_choice: {"type": "auto"}`, un'istruzione esplicita («chiama `report_review` prima di concludere») e uno
+  schema rigoroso. Anche con questa istruzione, il modello può rispondere senza chiamare lo strumento. Su
+  Opus 5.6 e Sonnet 5.6, evita `nullable` nello schema e gestisci prima gli errori di schema, segnalati da
+  `stop_reason: "schema_enforcement_failed"` in una risposta HTTP 200 o, su Bedrock, da un errore HTTP 400
+  nelle richieste senza streaming o da un evento `error` durante lo streaming. In tutti i casi, decodifica
+  gli argomenti in `ReviewResult` solo se la risposta si conclude correttamente con `stop_reason: "tool_use"`
+  e contiene un blocco `tool_use` completo chiamato `report_review`. Se manca la chiamata, viene chiamato un
+  altro strumento, la risposta è incompleta o lo schema non è rispettato, scarta il risultato senza
+  decodificare gli argomenti né eseguire la chiamata.
 * **OpenAI** : nel vuoto **Risposta API**, il formato strutturato è dichiarato via casuale `text.format` con la forza `type: "json_schema"` e non è così `strict: true` ; `response_format` Lo schema forza una risposta completa normalmente, ma il cliente deve ancora trattare esplicitamente con rifiuto, risposta incompleta, errore verifica API e invarianti nelle compravendite non espressi in JSON Schema.
 * **Jev** Per una decisione chiusa, le opzioni fanno parte dell'interfaccia del modello e la risposta fornisce una risposta diretta al problema. **distribuzione delle probabilità** Per produrre testo, una spiegazione o una struttura aperta, tenere un vuoto LLM generative + decodifica digitata.
 

@@ -43,7 +43,19 @@ Drei nicht handelbare Regeln, entsprechend dem Abschnitt 7:
 
 Typische Dekodierung fängt die schlecht geformten Ausgänge; noch besser ist es, sie selten zu machen, indem man das Schema Seite API zwang:
 
-* **Anthropic** : ein Werkzeug mit `input_schema` (JSON Für Modelle, die erzwungenes Tool Choice akzeptieren, `tool_choice: {"type": "tool", "name": "report_review"}` Sie müssen den Anruf machen. **Ausnahme Fable 5.2 / Opus 5.5** : `tool_choice: "any"` und `tool_choice: {"type": "tool", ...}` geben einen Fehler zurück 400 ; verwendet `tool_choice: "auto"`, eine ausdrückliche Anweisung (siehe auch `report_review` Vor dem Abschluss ✓) und einem strengen Schema. In jedem Fall dekodieren Sie die Argumente auf `ReviewResult`.
+* **Anthropic**. Deklariere ein Tool mit `input_schema` (JSON Schema). Bei Modellen, die eine erzwungene Tool-Auswahl
+  unterstützen, erzwingt `tool_choice: {"type": "any"}` einen Tool-Aufruf und
+  `tool_choice: {"type": "tool", "name": "report_review"}` einen Aufruf von `report_review`. Bei **Fable 5.2,
+  Opus 5.6/5.5 und Sonnet 5.6/5.5** führen beide Formen zu einem HTTP-400-Fehler. Nutze
+  `tool_choice: {"type": "auto"}`, eine ausdrückliche Anweisung („rufe `report_review` auf, bevor du abschließt“)
+  und ein strikt geprüftes Schema. Auch mit dieser Anweisung kann das Modell ohne Tool-Aufruf antworten.
+  Verwende bei Opus 5.6 und Sonnet 5.6 kein `nullable` im Schema und behandle zuerst Fehler bei der Schemaerfüllung.
+  Sie werden durch `stop_reason: "schema_enforcement_failed"` in einer HTTP-200-Antwort gemeldet, auf Bedrock
+  ohne Streaming als HTTP 400 oder beim Streaming als `error`-Ereignis. Dekodiere die Argumente in jedem Fall nur
+  dann zu `ReviewResult`, wenn die Antwort erfolgreich mit `stop_reason: "tool_use"` abgeschlossen wurde und einen
+  vollständigen `tool_use`-Block namens `report_review` enthält. Wenn der Aufruf fehlt, ein anderes Tool aufgerufen
+  wurde, die Antwort unvollständig ist oder das Schema nicht eingehalten wurde, verwirf das Ergebnis, ohne die
+  Argumente zu dekodieren oder den Aufruf auszuführen.
 * **OpenAI** : dans la **Responses API**, wird das strukturierte Format durch `text.format` mit `type: "json_schema"` und `strict: true` ; `response_format` gehört zur Chat Completions-Oberfläche. Das Schema zwingt zu einer normalerweise beendeten Antwort, aber der Client muss immer noch ausdrücklich ablehnen, unvollständige Antwort, Fehler API und invariants nicht expressiblen Beruf in JSON Schema.
 * **Jev** : reduziert es nicht auf weniger kostspielige Struktur und Outputs       . Bei einer geschlossenen Entscheidung sind die Optionen Teil der Schnittstelle des Modells und die Antwort liefert direkt eine **Wahrscheinlichkeitsverteilung** Durch den Code verwertbar. Um Text, eine Erklärung oder eine offene Struktur zu erzeugen, hält ein LLM Generativ + Typisch-Dekodierung.
 

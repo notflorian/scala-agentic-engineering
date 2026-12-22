@@ -52,7 +52,14 @@ Um den Haushalt nicht zu explodieren, Struktur der Anfragen der Agenten determin
 3. Legt den dynamischen Kontext unten: Geänderte Dateien, Kompilierungsfehler, Testlogs.
 4. Vermeide es, den Schnellkopf bei jeder Iteration zu ändern, wenn du von dem Cache profitieren möchtest.
 
-Ein erfolgreicher Hit-Cache kann die Kosten für **Lesen** von Eintrittstoken bei ca. 10 % der normalen Inputkosten je nach Lieferanten (auf den Modellen) Anthropic Strommengen: 5 % für Opus 5.5 und Sonnet 5.5, 2,5 % für Fable 5.2, 10 % für Haiku 5.5 ; 5 % für GPT‑6.2 Sol, GPT‑6.3 Astra und GPT‑6.1 Sol- Das ist nicht " ^.90 % Einsparungen auf der gesamten Aufgabe n: Ausgabetoken, Cache-Schreiben, Tool calls und Schleiffehler bleiben in Rechnung.
+Ein Cache-Treffer kann die Kosten für das **Lesen** von Input-Tokens je nach Anbieter auf etwa 10 % des normalen
+Input-Preises senken (bei aktuellen Anthropic-Modellen: 5 % für Opus 5.6 und Sonnet 5.6, 2,5 % für Fable 5.2, 10 % für
+Haiku 5.5; 5 % für GPT‑6.2 Sol, GPT‑6.3 Astra und GPT‑6.1 Sol/Terra). Das sind nicht „90 % Ersparnis bei der gesamten
+Aufgabe“: Output-Tokens, Cache-Schreibzugriffe, Tool-Aufrufe und Schleifenfehler werden weiterhin berechnet. Bei Opus
+5.6 und Sonnet 5.6 wird ein Präfix mit weniger als 512 Tokens ohne Fehlermeldung vom Cache ausgeschlossen. Eine
+Änderung der Aufwandsstufe auf Anfrageebene während des Gesprächs kann den Cache ganz oder teilweise ungültig machen.
+Unterstützen Modell und Plattform die Beta-Funktion, bleibt das gecachte Präfix bei einer Änderung der Aufwandsstufe
+pro Nachricht erhalten.
 
 <!-- section: s-4 -->
 ## Regeln für die Kreditverringerung

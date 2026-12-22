@@ -53,18 +53,19 @@ Ohne das bezahlst du die Modelle, um das Problem herauszufinden, anstatt es zu l
 > , jedoch hauptsächlich konzeptuell und weitgehend auf der grauen Literatur basiert; verwendet diese Unterscheidung
 > als Designrahmen, nicht als empirischer Beweis dafür, dass ein gegebenes Framework SDD die Produktivität verbessert.
 
-> **Erste tatsächliche Praxisdaten.** Die CMU/Google-Studie ✓ Spec-Driven Development as Prescribed
-> und as Practiced     ✓ (deklarativ, nicht repliziert) stellt fest, dass erfahrene Praktiker bereits SDD von
-> **selektive Art und Weise, besonders für neue Funktionen oder riskante Änderungen**, mit Spektakeln, die von Agenten aus einer Absicht geschrieben wurden
-> Der Hauptfehler ist, dass die
-> **stiller Ablauf spec ↔ code**, wenn kein Instandhaltungsplan existiert; die Thoughtworks-Rückgaben fügen hinzu
-> [*instruction bloat* (Spektrume und Kontexte, die wachsen, bis der Agent den Faden verliert). Dies bestätigt zwei
-> Regeln dieses Leitfadens: Dosierung durch Criticity, und spec Version und überarbeitet. Fügt nur eine dritte Regel hinzu:
-> ** ein Test, der vom Agenten geschrieben wurde, bestätigt nicht seine eigene spec[** ; hält den Reproduktionstest, der vor dem Patch fehlschlägt
-> und die Mutation testing (Abschnitt 5, Schritt 4) Werkzeug, **`/speckit.converge`** relinkt den Code vor dem
-> `spec.md`, `plan.md` und `tasks.md` und **fügt nur die fehlenden Aufgaben hinzu zu `tasks.md`**Es ist eine Kontrolle von
-> Nützliche Konsistenz nach der Implementierung, **kein Orakel**: Weder unabhängige Tests noch die Beurteilung durch den Menschen sollten
-> unter dem Vorwand gelöscht werden, dass Spec Kit kündigt ✓ Converged  ✓.
+> **Erste Erkenntnisse aus der Praxis.** Die Studie „Spec-Driven Development as Prescribed and as Practiced“ von CMU
+> und Google beruht auf Selbstauskünften und wurde bisher nicht repliziert. Demnach setzen erfahrene Entwickler SDD
+> bereits **gezielt ein, vor allem bei neuen Funktionen oder riskanten Änderungen**. Menschen beschreiben ihr Ziel
+> und prüfen anschließend die Spezifikationen, die Agenten daraus erstellen. Zur Überprüfung dienen vor allem Tests,
+> die Agenten geschrieben haben. Ohne Wartungsplan besteht die größte Gefahr darin, dass **Spezifikation und Code
+> unbemerkt auseinanderdriften**. Thoughtworks berichtet außerdem von *instruction bloat*. Spezifikationen und Kontext
+> wachsen so lange, bis der Agent den Faden verliert. Das bestätigt zwei Regeln dieses Leitfadens. Richte den Aufwand
+> nach dem Risiko aus und stelle sicher, dass die Spezifikationen versioniert und geprüft werden. Eine dritte Regel
+> kommt hinzu. **Ein Test, den ein Agent schreibt, kann dessen eigene Spezifikation nicht bestätigen.** Behalte den
+> Test, der den Fehler vor dem Patch reproduziert, und nutze weiterhin Mutationstests (Abschnitt 5, Schritt 4).
+> **`/speckit.converge`** gleicht den Code mit `spec.md`, `plan.md` und `tasks.md` ab und **ergänzt in `tasks.md`
+> nur fehlende Aufgaben**. Diese Konsistenzprüfung ist nach der Implementierung hilfreich. Die Meldung „Converged“
+> von Spec Kit **garantiert keinen fehlerfreien Code**. Behalte unabhängige Tests und die menschliche Prüfung bei.
 
 <!-- section: s-2 -->
 #### Operatives speclat (Kopier-Einfügen)
@@ -405,7 +406,9 @@ Dieser Schritt entfernt häufig offensichtliche Fehler vor externer Review. **Si
 <!-- section: s-23 -->
 ## Schritt 7: unabhängige Bewertung durch die andere Modellfamilie
 
-Prompt reviewer: **[Opus 5.5 Medium** wenn Codex geschrieben hat; **GPT‑6.2 Sol Medium[**, wenn Claude schrieb. Steigen Sie nach High für eine riskante PR und zu Astra Light/Fable Low nur , wenn die zusätzliche Kapazität gerechtfertigt ist:
+Reviewer-Prompt: **Opus 5.6 Medium**, wenn Codex geschrieben hat; **GPT‑6.2 Sol Medium**, wenn Claude geschrieben hat.
+Erhöhe bei einer riskanten PR auf High. Astra Light oder Fable High dienen nur dazu, einen weiterhin strittigen
+kritischen Punkt zu klären:
 
 ```text
 Arbeite als unabhängiger Senior-Reviewer für Scala/JVM-Code.
@@ -444,16 +447,25 @@ Die zugehörige Gate-Regel: `BLOCKING` und `REGRESSION_RISK` müssen vor merge b
 
 Diese Labels bleiben ** reviewhypothesen**, keine Fakten. Jede blockierte Rückkehr muss einen nachprüfbaren Nachweis erbringen: Datei und Zeile, Vertrag verletzt, Reproduktion, Test fehlschlägt oder genaue statische Regel. Ohne Beweise geht es in die menschliche Sortierung; das Auto-Etiketten eines Modells darf niemals allein ein Merge blockieren. Diese Validierung verhindert die teuren falschen Positiven und die Schleifen, die Autor IA ↔, IA Neufassungen, die ohne neue Informationen Credits verbrennen.
 
-Die empfohlene Pattern bleibt: **ein writer, ein revier der anderen Familie**. Die Kreuzbewertung ist eine Arbeitshypothese, keine Garantie: eine Studie *Cross-Model LLM Review-Code* über 116 Algorithmische Probleme mit Opus 4.7 / GPT-5.5 beobachtet einen Gewinn Codex → Claude (71,6 → 89,7 % Erfolg) und ein Rückgang Claude → Codex (91,4 → 82,8 %, wenn der Reviewer das Programm neu schreibt, ohne die Tests durchzuführen. Scala. Der reviewer erkennt und rechtfertigt ; der writer korrigiert nach Sortierung. Messen Sie die realen/falschen positiven Fehler, fehlende Fehler und Regressionen, die durch die Korrekturen eingeführt werden. Nach einer geringfügigen Korrektur, gezielte Neuinterview der Änderungen und Invariants; review vollständig nur, wenn das Risiko oder der Wurf geändert hat.
+Das empfohlene Muster bleibt: **ein Writer, ein Reviewer aus der anderen Familie**. Das Cross-Review ist eine
+Arbeitshypothese, keine Garantie. Der Reviewer findet und begründet, der Writer korrigiert nach der Triage. Miss
+richtige und falsche Treffer, übersehene Fehler und durch Korrekturen eingeführte Regressionen. Nach einer kleinen
+Korrektur genügt ein gezieltes erneutes Review der Änderungen und Invarianten; ein vollständiges Review ist nur nötig,
+wenn sich Risiko oder Umfang geändert haben.
 
-> **Aufwand und Grenzen der Bewertung.** Über 90 Django-Pflaster, eine Studie *How Much Effort Does an AI Code Reviewer
-> Need?* findet Opus 5.5 Medium nicht weniger als High innerhalb einer vorgegebenen Marge von 15 Punkten, für mittlere Kosten
-> 20 % unterlegen. Auch High akzeptiert 45 % der Patches, die durch das verstärkte Orakel als falsch eingestuft werden; einige
-> Etiketten bleiben fragwürdig. CR-[Bench-v2 (584 revidierbare Fehler im Zusammenhang mit PRs) bestätigt, dass die Abdeckung
-> Diese Ergebnisse unterstützen Medium für den Alltag, aber nicht beweisen, dass
-> die universelle Gleichwertigkeit Medium/High und die Wirksamkeit der aktuellen Modelle auf Scala. Kein eigenständiges Gate [LLM.
+> **Grenzen des Reviews.** CR-Bench-v2 (584 überprüfbare Fehler im Zusammenhang mit PRs) bestätigt, dass Agenten nur
+> einen Teil der Fehler finden. Kein autonomes LLM-Gate.
+>
+> **Opus 5.6 im Review.** CodeRabbit misst die Ergebnisse anhand der nach der Überprüfung veröffentlichten Kommentare.
+> Der Recall, also der Anteil der bekannten Fehler, die das Modell erkennt, liegt bei 73,8 % mit Medium, 75,5 % mit High
+> und 74,3 % mit Extra. In diesem Test rechtfertigt der Recall die Kosten der Aufwandsstufe Extra für Reviews nicht. Bei
+> High entsprechen 38,5 % der veröffentlichten Kommentare einem bekannten Fehler. Das ist eine Untergrenze der Präzision,
+> denn auch Kommentare ohne Zuordnung können auf echte Fehler hinweisen. Verlange für jeden Befund einen Beleg und lass
+> die Befunde vor der Korrektur von einem Menschen sichten und bewerten. Der Test nennt keine Scala-Ergebnisse.
 
- Standard: **Sol 6.2 Schriftliches Medium → Opus 5.5 Medium review**oder **Opus 5.5 Medium/High schreibt → Sol 6.2 Medium review**. Luna/Haiku dienen mechanischen Aufgaben; Astra/Fable wird nur beim Klettern mobilisiert. `Ultra` bleibt den entkoppelbaren Missionen in unabhängigen Achsen vorbehalten.
+ Standardmäßig: **Sol 6.2 Medium schreibt → Opus 5.6 Medium prüft**, oder **Opus 5.6 Medium/High schreibt → Sol 6.2
+Medium prüft**. Luna/Haiku übernehmen mechanische Aufgaben; Astra/Fable kommen nur bei Eskalation zum Einsatz. `Ultra`
+bleibt Aufträgen vorbehalten, die sich in unabhängige Achsen zerlegen lassen.
 
 ---
 

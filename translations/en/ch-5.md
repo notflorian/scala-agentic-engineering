@@ -53,18 +53,19 @@ Without that, you pay the models to find out the problem instead of solving it.
 > However, mainly conceptual and largely based on grey literature; uses this distinction
 > as a design framework, not as empirical evidence that a given framework SDD improves productivity.
 
-> **First Real Practice Data.** The CMU/Google Study "Spec-Driven Development as Prescribed
-> and as Practiced" noted that experienced practitioners already apply the SDD
-> **selective way, especially for new features or risky changes**, with specs written by agents from an intention
-> The main flaw is that of the human being, and then read again, and a check mainly by tests written by agents.
-> **silent drift spec ↔ code** when no maintenance plan exists; Thoughtworks returns add
-> the [*] instruction bloat* (specs and context that grow until the agent loses the thread).
-> rules of this guide: criticality dosing, and versioned and reviewed spec. Adds only a third rule:
-> **a test written by the agent does not validate its own spec**; keeps the reproductive test that fails before the patch
-> and the mutation testing (section 5], step 4). In the tooling, **`/speckit.converge`** rereads the code against
-> `spec.md`, `plan.md` and `tasks.md` and **adds only missing tasks to `tasks.md`**. It is a control of
-> useful consistency after implementation, **not an oracle**: neither independent tests nor human review should
-> be deleted on the pretext that Spec Kit announces "Converged".
+> **Early evidence from practice.** The CMU/Google study “Spec-Driven Development as Prescribed and
+> as Practiced” draws on self-reports and has yet to be replicated. It found that experienced
+> practitioners already use SDD **selectively, especially for new features or risky changes**. Agents
+> draft specifications from a person’s stated intent. People then review the drafts, and verification
+> relies mostly on tests written by agents. Without a maintenance plan, the main risk is that **the
+> specification and the code quietly drift apart**. Thoughtworks also reports *instruction bloat*,
+> where specifications and context grow until the agent loses track of the task. This supports the
+> guide’s advice to scale the effort to the risk and to version and review specifications. Add one
+> more rule. **An agent’s test cannot validate the agent’s own specification.** Keep the test that
+> reproduces the failure before the patch, and use mutation testing (section 5, step 4).
+> **`/speckit.converge`** checks the code against `spec.md`, `plan.md` and `tasks.md` and **adds only
+> missing tasks to `tasks.md`**. Use it to check consistency after implementation. A “Converged”
+> result from Spec Kit **does not guarantee correctness**. Keep independent tests and human review.
 
 <!-- section: s-2 -->
 #### Operational spec template (copy-paste)
@@ -405,7 +406,8 @@ This step often removes obvious errors before external review. **It is never wor
 <!-- section: s-23 -->
 ## Step 7: independent review by the other model family
 
-Prompt reviewer: **Opus 5.5 Medium** if Codex has written; **GPT‑6.2 Sol Medium** if Claude has written. Go to High for a risky PR and to Astra Light/Fable Low only if the additional capacity is justified:
+Reviewer prompt: **Opus 5.6 Medium** if Codex wrote the code; **GPT‑6.2 Sol Medium** if Claude did. Move up to High
+for a risky PR. Use Astra Light or Fable High only to settle a critical point that is still disputed:
 
 ```text
 Act as an independent senior Scala/JVM code reviewer.
@@ -444,16 +446,24 @@ The associated gate rule: `BLOCKING`] and `REGRESSION_RISK` must be treated or e
 
 These labels remain **review assumptions**, not facts. Each blocking return must bear verifiable proof: file and line, contract breached, reproduction, test failure or precise static rule. Without proof, it goes into human sorting; the self-label of a model must never block a merge alone. This validation avoids costly false positives and loops "author IA ↔ Review IA" that burn credits without new information.
 
-The recommended pattern remains: **a writer, a reviewer of the other family**. Cross-examination is a working hypothesis, not a guarantee: a study *Cross-Model LLM Code Review* on 116 algorithmic problems with Opus 4.7 / GPT-5.5 observed a gain Codex → Claude (71,6 → 89,7 % success) and a drop Claude → Codex (91,4 → 82,8 % o the program is rewritten by the reviewer without performing the tests; Scala. The reviewer detects and justifies ; the writer corrects after sorting. Measures the true/false positives, missed defects and regressions introduced by the corrections. After a minor correction, targeted re-review of changes and invariants; complete review only if the risk or scope has changed.
+The recommended pattern remains: **one writer, one reviewer from the other family**. Cross-review is a working
+hypothesis, not a guarantee. The reviewer detects and justifies; the writer fixes after triage. Measure true and false
+positives, missed defects, and regressions introduced by the fixes. After a minor fix, run a targeted re-review of the
+changes and invariants; run a full review only if the risk or scope has changed.
 
-> **Effort and limits of the review.** On 90 Django patches, a study *How Much Effort Does an AI Code Reviewer
-> Need?* finds Opus 5.5 Medium not lower than High in a predefined margin of 15 points, at an average cost
-> less than about 20 % Even High accepts 45 % of patches considered incorrect by the reinforced oracle; some
-> labels remain questionable. CR-Bench-v2 (584 reviewable defects associated with PRs) confirms that coverage
-> These results reinforce Medium for everyday life, but do not prove that the
-> the universal equivalency Medium/High and the effectiveness of current models on Scala. No autonomous gate LLM.
+> **Limits of review.** CR-Bench-v2 (584 reviewable defects associated with PRs) confirms that agents catch only part
+> of the defects. No autonomous LLM gate.
+>
+> **Opus 5.6 for review.** CodeRabbit measures results using the comments it publishes after verification.
+> Recall, the share of known defects detected, is 73,8 % at Medium, 75,5 % at High, and 74,3 % at Extra. In this
+> test, recall does not justify paying for Extra on reviews. At High, 38,5 % of published comments match a known
+> defect. This is a lower bound on precision because some unmatched comments may identify real defects. Require
+> evidence for each finding and have a person triage the findings before fixing them. The test reports no Scala
+> results.
 
- By default: **Sol 6.2 Medium written → Opus 5.5 Medium review**, ou **Opus 5.5 Medium/High written → Sol 6.2 Medium review**. Luna/Haiku are used for mechanical tasks; Astra/Fable are only mobilized in escalation. `Ultra` remain reserved for missions decoupable in independent axes.
+ By default: **Sol 6.2 Medium writes → Opus 5.6 Medium reviews**, or **Opus 5.6 Medium/High writes → Sol 6.2 Medium
+reviews**. Luna/Haiku handle mechanical tasks; Astra/Fable are used only for escalation. `Ultra` remains reserved for
+assignments that split into independent axes.
 
 ---
 

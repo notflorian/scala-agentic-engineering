@@ -51,7 +51,13 @@ Per non far esplodere il bilancio, strutturare le richieste di agenti in modo de
 3. Posizionare il contesto dinamico in basso: file modificati, errori di compilazione, log di prova.
 4. Evitare di cambiare l'intestazione del prompt in ogni iterazione se si desidera beneficiare della cache.
 
-Una cache di successo può ridurre il costo di autorizzazione **lettura** di gettoni di entrata a circa 10 % del normale costo di ingresso da parte del fornitore (su modelli) Anthropic Correnti: 5 % per l'acquisto Opus 5.5 e non è così Sonnet 5.5, 2,5 % per l'acquisto Fable 5.2, 10 % per l'acquisto Haiku 5.5 ; 5 % per l'acquisto GPT‑6.2 Sol, GPT‑6.3 Astra e dintorni GPT‑6.1 SolNon è una "Terra".90 % di risparmio sull'intero compito: token di uscita, scrittura cache, chiamate degli strumenti e errori del loop rimangono fatturati.
+Un cache hit può ridurre il costo di **lettura** dei token di input a circa il 10 % del normale prezzo di input, a
+seconda del fornitore (sui modelli Anthropic attuali: 5 % per Opus 5.6 e Sonnet 5.6, 2,5 % per Fable 5.2, 10 % per
+Haiku 5.5; 5 % per GPT‑6.2 Sol, GPT‑6.3 Astra e GPT‑6.1 Sol/Terra). Non è un «90 % di risparmio sull'intera attività»:
+i token di output, la scrittura della cache, le chiamate agli strumenti e gli errori di ciclo restano fatturati. Su
+Opus 5.6 e Sonnet 5.6, un prefisso con meno di 512 token non viene messo in cache, senza messaggi di errore. Cambiare
+lo sforzo a livello di richiesta durante la conversazione può invalidare tutta la cache o parte di essa. Sui modelli e
+sulle piattaforme che supportano la beta, cambiare lo sforzo per messaggio mantiene il prefisso nella cache.
 
 <!-- section: s-4 -->
 ## Anti-credito regole bruciate
