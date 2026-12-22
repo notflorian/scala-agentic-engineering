@@ -52,7 +52,13 @@ In order not to explode the budget, structure the requests of agents in determin
 3. Place the dynamic context at the bottom: modified files, compilation errors, test logs.
 4. Avoid changing the prompt header at each iteration if you want to benefit from the cache.
 
-A successful hit cache can reduce the cost of **reading** of tokens of entry to about 10 % of normal input cost by supplier (on models) Anthropic Currents: 5 % for Opus 5.5 and Sonnet 5.5, 2,5 % for Fable 5.2, 10 % for Haiku 5.5 ; 5 % for GPT‑6.2 Sol, GPT‑6.3 Astra and GPT‑6.1 SolIt's not a "Terra".90 % saving on the entire task: output tokens, cache writing, tool calls and loop errors remain billed.
+A successful cache hit can bring the cost of **reading** input tokens down to about 10 % of the normal input price,
+depending on the provider (on current Anthropic models: 5 % for Opus 5.6 and Sonnet 5.6, 2,5 % for Fable 5.2, 10 % for
+Haiku 5.5; 5 % for GPT‑6.2 Sol, GPT‑6.3 Astra, and GPT‑6.1 Sol/Terra). This is not “90 % savings on the whole task”:
+output tokens, cache writes, tool calls, and loop errors are still billed. On Opus 5.6 and Sonnet 5.6, a prefix
+shorter than 512 tokens is not cached, and no error is returned. Changing request-level effort mid-conversation can
+invalidate all or part of the cache. On models and platforms that support the beta, changing effort per message
+preserves the cached prefix.
 
 <!-- section: s-4 -->
 ## Anti-credit rules burned

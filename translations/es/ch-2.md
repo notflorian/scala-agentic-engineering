@@ -5,9 +5,9 @@ Con un **MacBook Pro 16" M5 Max, CPU de 18 núcleos, GPU de 40 núcleos, Neural 
 
 | Capa                 | Herramienta                                                 | Función                                                                                                                                   |
 |------------------------|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| IDE principal          | **IntelliJ Ultimate[**                                 | Navegación, tipografía, refactor, error, pruebas y puesto de control de agentes                                                             |
-| Asistencia IDE         | **JetBrains AI**                                      | Código Completion, Next Edit Sugerencias, AI Acciones y pequeñas transformaciones sin sustituir al agente principal                         |
-| Agente Claude principal | **Claude Code Max**                                   | Opus 5.5 `medium` para agentic coding, arquitectura y debugging; Sonnet 5.5 `medium` para micro-dev; Fable 5.2 en escalada fronteriza |
+| IDE principal          | **IntelliJ Ultimate**                                 | Navegación, tipado, refactor, depuración, pruebas y puesto de control de los agentes                                                        |
+| Asistencia IDE         | **JetBrains AI**                                      | Code Completion, Next Edit Suggestions, AI Actions y pequeñas transformaciones sin sustituir al agente principal                            |
+| Agente Claude principal | **Claude Code Max** | Opus 5.6 `medium` para programación agéntica, `high` para arquitectura y depuración difíciles; Sonnet 5.6 `medium` para microdesarrollo; Fable 5.2 como escalado después de Opus |
 | Modelo local           | **Qwen4-35B-A3B (GGUF Unsloth) / Qwen3.8-27B**        | Qwen4-35B-A3B como baseline rápida; Qwen3.8-27B como challenger quality-first para medir                                                |
 | Harness local          | **Qwen Code o OpenCode**                             | Qwen Code es ahora un arness agente completo; OpenCode sigue siendo una alternativa a medir                                        |
 | Agente Codex / reviewer | **Codex en IntelliJ / ChatGPT Desktop / Codex CLI** | GPT‑6.2 Sol `Medium` para el end-to-end-end; GPT‑6 Luna `High` en micro-dev; GPT‑6.3 Astra `Light`+ para las tareas fronterizas      |
@@ -27,7 +27,7 @@ Situación y madurez de las herramientas:
 
 | Herramienta                   | Situación                                           | Punto de vigilancia antes de la adopción                                                                                                                                  |
 |-------------------------|--------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Claude Code             | Estable, herramienta oficial                           | Opus 5.5 es el modelo Opus actual para la larga coding larga; Sonnet 5.5 es el tier rápido; Agente Teams sigue siendo experimental, Ultrareview en research preview   |
+| Claude Code | Estable, herramienta oficial | Opus 5.6 es el modelo Opus actual para programación agéntica larga; Sonnet 5.6 es el nivel rápido; Agent Teams sigue siendo experimental, Ultrareview en research preview |
 | Claude Code — Code Mode | Experimental, activación voluntaria | Agrupa las llamadas a herramientas en JavaScript. Pruébalo en exploraciones MCP de gran volumen tras validar los permisos y los hooks. Véase la sección 10. |
 | Claude Ship             | Código de revisión GA ; Steward / Approvals beta     | Servicio de Team/Enterprise facturado por separado; `/ship` y `/steward` locales son de uso local Claude CodeVéase sección 12.                                             |
 | Codex post-PR           | Goal mode, Scheduled tasks, Cloud y Code Review oficiales | Heartbeats por superficie; permisos y cuotas para comprobar; Watch and Fix no confirmado; sin mermelada automática. Véase sección 12. |

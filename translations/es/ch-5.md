@@ -53,18 +53,19 @@ Sin eso, pagas los modelos para descubrir el problema en lugar de resolverlo.
 > Sin embargo, principalmente conceptual y se apoya ampliamente en la literatura gris; utiliza esta distinción
 > como marco de diseño, no como prueba empírica de que un marco SDD dado mejora la productividad.
 
-> **Primera información sobre la práctica real.** El estudio CMU/Google
-> and as Practicad  ¡Despertad! (declarative, no replicada) observa que los profesionales experimentados ya aplican SDD de
-> manera **selectiva, especialmente para nuevas funciones o cambios riesgosos**, con speces redactados por los agentes a partir de una intención
-> humaine puis relues, et une vérification surtout par tests écrits par les agents. Le défaut principal est la
-> **deriva silenciosa spec ↔ código[** cuando no existe ningún plan de mantenimiento; las devoluciones Thoughtworks añaden
-> la * instrucción bloat* (espejos y contextos que crecen hasta que el agente pierde el hilo). Esto confirma dos
-> reglas de esta guía: dosificación por criticidad, y spec versión y repasada. Añade solamente una tercera regla:
-> **una prueba escrita por el agente no valida su propia spec** ; mantenga la prueba de reproducción que falla antes del parche
-> y la mutación de testing (sección 5, etapa 4) En el lado de herramientas, **`/speckit.converge`** relee el código frente a
-> `spec.md`, `plan.md` y `tasks.md` y **añade solamente las tareas que faltan a `tasks.md`**Es un control de
-> coherencia útil después de la implementación, **no un oráculo** : ni las pruebas independientes ni la revisión humana deben
-> ser suprimidos con el pretexto de que Spec Kit anuncia  ¡Converged!
+> **Primeros datos sobre la práctica real.** El estudio de CMU y Google «Spec-Driven Development as Prescribed and as
+> Practiced» se basa en lo que declaran los participantes y aún no se ha replicado. Según el estudio, los profesionales
+> con experiencia ya aplican el SDD **de forma selectiva, sobre todo al añadir funcionalidades o introducir cambios
+> arriesgados**. Los agentes redactan las especificaciones a partir de la intención expresada por una persona, que
+> luego las revisa. La verificación se basa principalmente en pruebas escritas por agentes. Sin un plan de mantenimiento,
+> el principal riesgo es que **la especificación y el código diverjan sin que nadie lo advierta**. Thoughtworks
+> también señala la acumulación de instrucciones (*instruction bloat*). Las especificaciones y el contexto crecen
+> hasta que el agente pierde el hilo. Esto respalda dos reglas de la guía. Ajusta el esfuerzo al riesgo y versiona
+> y revisa las especificaciones. Añade una tercera regla. **Una prueba escrita por un agente no valida la especificación
+> que él mismo redactó.** Conserva la prueba que reproduce el fallo antes del parche y las pruebas de mutación
+> (sección 5, paso 4). **`/speckit.converge`** contrasta el código con `spec.md`, `plan.md` y `tasks.md` y **solo añade a `tasks.md`
+> las tareas que faltan**. Es una comprobación de coherencia útil tras la implementación. Que Spec Kit indique
+> «Converged» **no garantiza que el código sea correcto**. Mantén las pruebas independientes y la revisión humana.
 
 <!-- section: s-2 -->
 #### Templato de spec operativo (copiar y pegar)
@@ -405,7 +406,8 @@ Este paso a menudo elimina errores evidentes antes de revisión externa. **Nunca
 <!-- section: s-23 -->
 ## Paso 7: revisión independiente por otra familia de modelos
 
-Prompt reviewer: **Opus 5.5 Medium** si Codex escribió , **GPT‑6.2 Sol Medium** Si Claude escribió. Sube a High para un PR arriesgado y hacia Astra Light/Fable Low sólo si la capacidad adicional está justificada:
+Prompt del revisor: **Opus 5.6 Medium** si escribió Codex; **GPT‑6.2 Sol Medium** si escribió Claude. Sube a High para
+una PR arriesgada. Astra Light o Fable High solo sirven para arbitrar un punto crítico todavía discutido:
 
 ```text
 Actúa como revisor independiente de código con experiencia sénior en Scala/JVM.
@@ -444,16 +446,25 @@ La regla de gate asociada: `BLOCKING` y `REGRESSION_RISK` deberán ser tratados 
 
 Estas etiquetas siguen siendo ** hipótesis de repaso**, no hechos. Cada retorno bloqueado debe llevar una prueba verificable: archivo y línea, contrato violado, reproducción, prueba que falla o regla estática precisa. Sin prueba, pasa a la clasificación humana; la autoetiqueta de un modelo nunca debe bloquear por sí sola una mierda. Esta validación evita los falsos positivos costosos y los rizos del autor IA ↔ repasar IA  ¡que queman créditos sin nueva información.
 
-El pattern recomendado sigue siendo: **un writer, un reviewer de la otra familia**. La revisión cruzada es una hipótesis de trabajo, no una garantía: un estudio *Cross-Model LLM Code Review* sobre 116 problemas algoritmicos con Opus 4.7 / GPT-5.5 observa una ganancia Codex → Claude (71,6 → 89,7 % de éxito) y una disminución Claude → Codex (91,4 → 82,8 % cuando el repaso reescribe el programa sin realizar las pruebas. No deduzco ninguna clasificación de los modelos actuales en Scala. El revisor detecta y justifica; el writer corrige después de la clasificación. Medirá los verdaderos/falso positivo, defectos faltados y retrocesos introducidos por las correcciones. Después de una corrección menor, re-revisión dirigida de los cambios e invariantes; revisión completa sólo si el riesgo o el alcance ha cambiado.
+El patrón recomendado sigue siendo: **un writer, un reviewer de la otra familia**. La revisión cruzada es una hipótesis
+de trabajo, no una garantía. El reviewer detecta y justifica; el writer corrige tras el triaje. Mide los verdaderos y
+falsos positivos, los defectos no detectados y las regresiones introducidas por las correcciones. Tras una corrección
+menor, haz una nueva revisión centrada en los cambios y los invariantes; la revisión completa solo es necesaria si ha
+cambiado el riesgo o el alcance.
 
-> **Esfuerzo y límites de la revisión.** Sobre 90 parches Django, un estudio *How Much Effort Does an AI Code Reviewer
-> ¿Need?* Encontrar Opus 5.5 Medium no inferior a High en un margen predeterminado de 15 puntos, a un coste medio
-> inferior en aproximadamente 20 %. Incluso High acepta 45 % de los parches considerados incorrectos por el oráculo reforzado; algunos
-> Las etiquetas siguen siendo cuestionables.Bench-v2 (584 defectos reutilizables asociados a PRs) confirma que la cobertura
-> los defectos por los agentes son limitados. Estos resultados consienten Medium para el día a día, pero no demuestran ni
-> la equivalencia universal Medium/High ni la eficacia de los modelos actuales en Scala. Sin gate autonome LLM.
+> **Límites de la revisión.** CR-Bench-v2 (584 defectos revisables asociados a PRs) confirma que los agentes solo
+> detectan una parte de los defectos. Ningún gate autónomo basado en LLM.
+>
+> **Opus 5.6 en revisión.** CodeRabbit mide los resultados a partir de los comentarios publicados tras la verificación. La
+> exhaustividad, es decir, la proporción de defectos conocidos que se detectan, alcanza el 73,8 % en Medium, el 75,5 % en
+> High y el 74,3 % en Extra. En esta prueba, la exhaustividad no justifica pagar por el esfuerzo Extra para la revisión. En
+> High, el 38,5 % de los comentarios publicados corresponde a un defecto conocido. Es un límite inferior de la precisión,
+> ya que algunos comentarios sin correspondencia pueden señalar defectos reales. Exige una prueba por hallazgo y asegúrate
+> de que una persona evalúe los hallazgos antes de corregirlos. La prueba no detalla ningún resultado en Scala.
 
- Por defecto: **Suelo 6.2 Medium escribe → Opus 5.5 Medium review**, o **Opus 5.5 Medium/High escrito → Suelo 6.2 Medium review**- Luna/Haiku se utilizan para tareas mecánicas; Astra/Fable sólo se movilizan en escalada. `Ultra` se reserva a las misiones desvinculadas en ejes independientes.
+ Por defecto: **Sol 6.2 Medium escribe → Opus 5.6 Medium revisa**, u **Opus 5.6 Medium/High escribe → Sol 6.2 Medium
+revisa**. Luna/Haiku sirven para las tareas mecánicas; Astra/Fable solo se usan como escalado. `Ultra` queda reservado
+para tareas divisibles en ejes independientes.
 
 ---
 

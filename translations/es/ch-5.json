@@ -4,8 +4,8 @@
     "translation_sha256": "02baec2fed7c83f327a86bbb50ef9c9a2ae5952e64fdfa3abe5fe57f944998b7"
   },
   "s-1": {
-    "source_sha256": "d78229362bad38e1b6c8b597a1182d4914788b0a5686df66f8df6e6dcabc1864",
-    "translation_sha256": "9ee4baee27006ec447f576af42e09d4fc90f3ade220162903142b3c9fdc4928a"
+    "source_sha256": "ecd0c715a16b4ca82e0c1a92eff54cdefb49ceec3ab844e3ab1dc86826a3fff0",
+    "translation_sha256": "b8f632fdaca183718f7783efcfc8a7be65b02218dd1021ed41a693e49361df21"
   },
   "s-2": {
     "source_sha256": "9c485af467fc6e48b2ad44a679f4246204495e541c4cbe5f6f0b3f3b5766831e",
@@ -92,8 +92,8 @@
     "translation_sha256": "0abb5761f4dfb38b57c283a0bce047614dcacacdc63e6279ad4c8ddaa8c8f1ff"
   },
   "s-23": {
-    "source_sha256": "6d27a21f62ab68d23a96ce6fcb5f6ec6d36f38da5d756d9ac8334fff5fc48abb",
-    "translation_sha256": "1cf4a933e68bcb879f5dca102ac9a88c3ac52c60153b59e841d952736a28abf8"
+    "source_sha256": "9eeccebd14b56d5bf32f50836b95816fdcc76300c9909918abc043a6cd072ffb",
+    "translation_sha256": "3bf94d442ebaa4dd6355b717b619b7b04d6489ec6c58ebc44f9ca42f4c937285"
   },
   "s-24": {
     "source_sha256": "32bab7589f43af002ca1cc266eac8f70bfd866d407355feb2d2a41d7bb9e1ef4",

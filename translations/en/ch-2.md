@@ -7,7 +7,7 @@ With a **16" MacBook Pro M5 Max, 18 CPU cores, 40 GPU cores, Neural Engine with 
 |------------------------|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
 | Main FDI          | **IntelliJ Ultimate**                                 | Navigation, typing, refactoring, debug, testing and screening of agents                                                             |
 | FDI assistance         | **JetBrains AI**                                      | Completing Code, Next Edit Suggestions, AI Actions and Small Transformations without replacing the Senior Agent                         |
-| Senior Agent Claude | **Claude Code Max**                                   | Opus 5.5 `medium` for agentic coding, architecture and debugging; Sonnet 5.5 `medium` for micro-dev; Fable 5.2 Climbing front line |
+| Main Claude agent   | **Claude Code Max**                                   | Opus 5.6 `medium` for agentic coding, `high` for hard architecture and debugging; Sonnet 5.6 `medium` for micro-dev; Fable 5.2 as an escalation after Opus |
 | Local model           | **Qwen4-35B-A3B (GGUF Unsloth) / Qwen3.8-27B**        | Qwen4-35B-A3B as fast baseline; Qwen3.8-27B as quality-first challenger to measure                                                |
 | Local Harness          | **Qwen Code or OpenCode**                             | Qwen Code is now a complete agentic harness; OpenCode remains an alternative to be measured                                        |
 | Agent Codex / Reviewer | **Codex in IntelliJ / ChatGPT Desktop / Codex CLI** | GPT‑6.2 Sol `Medium` for ownership end-to-end; GPT‑6 Luna `High` in micro-dev; GPT‑6.3 Astra `Light`+ for frontier tasks      |
@@ -27,7 +27,7 @@ Status and maturity of tools:
 
 | Tool                   | Status                                           | Point of vigilance before adoption                                                                                                                                  |
 |-------------------------|--------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Claude Code             | Stable, official tool                           | Opus 5.5 is the current Opus model for the long-term active coding; Sonnet 5.5 is the fast-track; Agent Teams remains experimental, Ultrareview in research preview   |
+| Claude Code             | Stable, official tool                           | Opus 5.6 is the current Opus model for long agentic coding; Sonnet 5.6 is the fast tier; Agent Teams remains experimental, Ultrareview in research preview            |
 | Claude Code — Code Mode | Experimental, opt-in | Groups tool calls in JavaScript. Use it for large MCP investigations after validating permissions and hooks. See section 10. |
 | Claude Ship             | Code Review GA ; Steward / Approvals en beta     | Service Team/Enterprise billed separately; `/ship`] and `/steward` locals are subject to useClaude Code. See section 12.                                             |
 | Codex post-PR           | Goal mode, Scheduled Tasks, Cloud and Code Review official | Heartbeats according to surface; permissions and quotas to check; Watch and Fix not confirmed; no automatic merge. See section 12. |

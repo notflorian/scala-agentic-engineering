@@ -43,7 +43,17 @@ Three non-negotiable rules, echoing section 7:
 
 Typed decoding captures malformed outputs; even better is to make them rare by forcing the diagram side API:
 
-* **Anthropic** : declare a tool with `input_schema` (JSON Schema). For models that accept the tool choice forced, `tool_choice: {"type": "tool", "name": "report_review"}` I'm going to impose the appeal. **Exception Fable 5.2 / Opus 5.5** : `tool_choice: "any"` and `tool_choice: {"type": "tool", ...}` return an error 400 ; uses `tool_choice: "auto"`an explicit instruction ("calls `report_review` In all cases, decode the arguments to `ReviewResult`.
+* **Anthropic**. Declare a tool with `input_schema` (JSON Schema). On models that support forced tool choice,
+  `tool_choice: {"type": "any"}` requires a tool call and `tool_choice: {"type": "tool", "name": "report_review"}`
+  requires a call to `report_review`. On **Fable 5.2, Opus 5.6/5.5, and Sonnet 5.6/5.5**, both forms return HTTP 400.
+  Use `tool_choice: {"type": "auto"}`, an explicit instruction (“call `report_review` before you finish”), and a
+  strict schema. Even with this instruction, the model can respond without calling the tool. On Opus 5.6 and
+  Sonnet 5.6, leave `nullable` out of the schema and handle schema failures first. These appear as
+  `stop_reason: "schema_enforcement_failed"` in an HTTP 200 response, or on Bedrock as an HTTP 400 error for
+  non-streaming requests or an `error` event when streaming. In all cases, decode the arguments into `ReviewResult`
+  only if the response completes successfully with `stop_reason: "tool_use"` and contains a complete `tool_use`
+  block named `report_review`. Reject missing calls, calls to a different tool, incomplete responses, and schema
+  failures without decoding arguments or executing the call.
 * **OpenAI** : in the **Responses API**, the structured format is declared via `text.format` with `type: "json_schema"` and `strict: true` ; `response_format` belongs to the Chat Completions surface. The scheme forces a completed response normally, but the client still has to deal explicitly with refusal, incomplete response, error API and invariants in trades not expressed in JSON Schema.
 * **Jev** For a closed decision, the options are part of the model interface and the response provides a direct response to the problem. **distribution of probabilities** To produce text, an explanation or an open structure, keep a LLM generative + typed decoding.
 

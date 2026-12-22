@@ -24,7 +24,7 @@ MCP + Sourcebot + Context7 = contexto direcionado
 RTK + Headroom = redução de ruído
 Jev = camada probabilística para classificar, pontuar e rotear; nunca deve atuar como modelo de programação ou como único controle crítico
 GPT‑6 Luna / GPT‑6.2 Sol / GPT‑6.3 Astra = opções do Codex para ciclos curtos, trabalho agêntico e tarefas de fronteira
-Haiku 5.5 / Sonnet 5.5 / Opus 5.5 / Fable 5.2 = opções do Claude conforme volume, controle humano e autonomia
+Haiku 5.5 / Sonnet 5.6 / Opus 5.6 / Fable 5.2 = opções do Claude conforme volume, controle humano e autonomia
 Testes + Stryker4s + CI = verificações finais determinísticas
 ```
 

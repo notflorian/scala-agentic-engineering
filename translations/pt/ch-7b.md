@@ -43,7 +43,18 @@ Três regras não transaccionáveis, eco da secção 7:
 
 O descodificador tipo captura as saídas malformadas; ainda melhor é torná-las raras forçando o esquema lado API:
 
-* **Anthropic** : declarar uma ferramenta com `input_schema` (JSON schema). Para os modelos que aceitam o tool choice forçado, `tool_choice: {"type": "tool", "name": "report_review"}` Obriga a chamada. **Excepções Fable 5.2 / Opus 5.5 ** : `tool_choice: "any"` e `tool_choice: {"type": "tool", ...}` devolvem um erro 400 ; utiliza `tool_choice: "auto"`, uma instrução explícita (o `report_review` antes de concluir ?) e um esquema estrito. Em todos os casos, descodificar os argumentos para `ReviewResult`.
+* **Anthropic**. Declare uma ferramenta com `input_schema` (JSON Schema). Nos modelos que aceitam a escolha
+  forçada de ferramenta, `tool_choice: {"type": "any"}` exige uma chamada a alguma ferramenta e
+  `tool_choice: {"type": "tool", "name": "report_review"}` exige uma chamada a `report_review`. Em **Fable 5.2,
+  Opus 5.6/5.5 e Sonnet 5.6/5.5**, as duas formas retornam um erro HTTP 400. Use `tool_choice: {"type": "auto"}`,
+  uma instrução explícita («chame `report_review` antes de concluir») e um esquema estrito. Mesmo com essa
+  instrução, o modelo pode responder sem chamar a ferramenta. No Opus 5.6 e no Sonnet 5.6, evite `nullable`
+  no esquema e trate primeiro as falhas de esquema. Elas são sinalizadas por `stop_reason: "schema_enforcement_failed"`
+  em uma resposta HTTP 200 ou, no Bedrock, por um erro HTTP 400 em solicitações sem streaming ou um evento `error`
+  durante o streaming. Em todos os casos, só decodifique os argumentos para `ReviewResult` se a resposta terminar
+  com sucesso, tiver `stop_reason: "tool_use"` e contiver um bloco `tool_use` completo chamado `report_review`.
+  Se a chamada estiver ausente, for para outra ferramenta, a resposta estiver incompleta ou houver falha de
+  esquema, descarte o resultado sem decodificar os argumentos nem executar a chamada.
 * **OpenAI** : na **Responses API**, o formato estruturado se manifesta através de `text.format` com `type: "json_schema"` e `strict: true` ; `response_format` pertence à superfície Chat Completions. O esquema obriga uma resposta terminada normalmente, mas o cliente ainda tem que tratar explicitamente rejeição, resposta incompleta, erro API não expressáveis em JSON Schema.
 * **Jev** : não se reduz a Futured Outputs mais baratos! Para uma decisão fechada, as opções fazem parte da interface do modelo e a resposta fornece diretamente uma ** Distribuição de probabilidades** Para produzir texto, uma explicação ou uma estrutura aberta, mantenha um LLM Generativo + descodificador tipo.
 

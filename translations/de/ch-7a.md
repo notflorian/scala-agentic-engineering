@@ -24,7 +24,7 @@ import io.circe.Decoder
 opaque type ModelId = String
 object ModelId:
   def apply(s: String): ModelId = s
-  val sonnet: ModelId = "claude-sonnet-5-5"
+  val sonnet: ModelId = "claude-sonnet-5-6"
   val haiku:  ModelId = "claude-haiku-5-5"
 
 final case class Prompt(system: String, user: String)

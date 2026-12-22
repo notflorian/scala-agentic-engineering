@@ -24,11 +24,11 @@
     "translation_sha256": "0729babae5963726dbd5d0d6a120d8c96869446da5063680104e5958a18c6e4f"
   },
   "s-6": {
-    "source_sha256": "9b4267c3af9a558a974cffa99a25dce5f5c313783ac4fa28c4085c7e4222cfa2",
-    "translation_sha256": "52360764c42d3c1f0ffebfb294c3ba6cabbbe3143a785771e7ec15d24ae77ad6"
+    "source_sha256": "2903f0ca96edcba40f1e631e167f414ade157f6c3e0685c55fd5aef97864cb0d",
+    "translation_sha256": "618efdaa92fab33cd51a406964ec2fe5dfd796e364534183ffc3da00a4086bb1"
   },
   "s-7": {
-    "source_sha256": "005bc4077b60ae999d4386a3797a1193649373b384426fce792255a81aac26b8",
-    "translation_sha256": "b93206012dec784ae65e51e6e03240a2c1ec42d3e252bcad8b0fb6b9026c806c"
+    "source_sha256": "7b2212504df2a9054162489d336ef546e1ba34927d6d048cd899cfe875629477",
+    "translation_sha256": "859bbdee3ec98d9decad7eb8cb137e213d55c1272e3cb935e450e134ef61a35a"
   }
 }

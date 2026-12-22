@@ -5,9 +5,9 @@ Mit einem **MacBook Pro 16" M5 Max, CPU mit 18 Kernen, GPU mit 40 Kernen, Neural
 
 | Schlaf                 | Werkzeug                                                 | Rolle                                                                                                                                   |
 |------------------------|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| Direktinvestitionen          | **[IntelliJ Ultimate**                                 | Navigation, Typisierung, Refactor, Debug, Tests und Kontrollstation der Agenten                                                             |
-| Unterstützung für ausländische Direktinvestitionen         | **JetBrains AI**                                      | Code Completion, Next Edit Vorschläge, AI Aktionen und kleine Transformationen, ohne den Hauptvermittler zu ersetzen                         |
-| Hauptagent Claude | **Claude Code Max**                                   | Opus 5.5 `medium` für agentic coding, architektur und debugging; Sonnet 5.5 `medium` für micro-dev; Fable 5.2 Grenzsteiger |
+| Haupt-IDE                    | **IntelliJ Ultimate**                                 | Navigation, Typisierung, Refactoring, Debugging, Tests und Kontrollstation der Agenten                                                      |
+| IDE-Unterstützung                                          | **JetBrains AI**                                      | Code Completion, Next Edit Suggestions, AI Actions und kleine Transformationen, ohne den Hauptagenten zu ersetzen                            |
+| Claude-Hauptagent | **Claude Code Max** | Opus 5.6 `medium` für agentenbasierte Entwicklung, `high` für schwierige Architektur und Debugging; Sonnet 5.6 `medium` für kleine Aufgaben; Fable 5.2 als Eskalation nach Opus |
 | Lokales Modell           | **Qwen4-35B-A3B (GGUF Unsloth) / Qwen3.8-27B**        | Qwen4-35B-A3B als Schnellbasisline; Qwen3.8-27B als quality-first-Challenger                                                |
 | Lokale Harness          | **Qwen Code oder OpenCode**                             | Qwen Code ist nun ein komplettes agentielles Harness ; OpenCode bleibt eine Alternative, die zu messen ist                                        |
 | Agent Codex /review | **Codex in IntelliJ / ChatGPT Desktop / Codex CLI** | GPT‑6.2 Sol `Medium` für das lownership end-to-end , GPT‑6 Luna `High` in Mikro-Dev; GPT‑6.3 Astra `Light`+ für Grenzaufgaben      |
@@ -27,7 +27,7 @@ Status und Reife der Instrumente:
 
 | Werkzeug                   | Status                                           | Beobachtungsstelle vor der Annahme                                                                                                                                  |
 |-------------------------|--------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Claude Code             | Stabil, offizielles Werkzeug                           | Opus 5.5 ist das aktuelle Opus-Modell für die lang anhaltende "Agentic coding ." Sonnet 5.5 ist das schnelletier; Agent Teams bleibt experimentell, Ultrareview en research preview   |
+| Claude Code | Stabil, offizielles Tool | Opus 5.6 ist das aktuelle Opus-Modell für lange agentenbasierte Entwicklung; Sonnet 5.6 ist die schnelle Stufe; Agent Teams bleibt experimentell, Ultrareview in Research Preview |
 | Claude Code — Code Mode | Experimentell, freiwillig aktivierbar | Bündelt Tool-Aufrufe in JavaScript. Teste den Modus bei umfangreichen MCP-Recherchen, nachdem du Berechtigungen und Hooks geprüft hast. Siehe Abschnitt 10. |
 | Claude Ship             | Code Review GA; Steward / Approvals en beta     | Service Team/Enterprise separat berechnet; `/ship` und `/steward` Räumlichkeiten sind von der Verwendung Claude CodeSiehe Abschnitt 12.                                             |
 | Codex post-PR           | Goal mode, Scheduled tasks, Cloud und offizielle Review Code | Heartbeats nach Fläche; Berechtigungen und Zertifikate zu überprüfen; Watch and Fix nicht bestätigt; kein automatisches Merge. Siehe Abschnitt 12. |

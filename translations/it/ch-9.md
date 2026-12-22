@@ -269,7 +269,7 @@ def fixLoop(
                                   "Diff minimal. Ne restructure pas. Retourne le fichier complet.",
                          user   = s"Erreurs :\n$errors\n\nFichier :\n$source"
                        ),
-                       maxTokens = 8192
+                       maxTokens = 16000
                      )
           _       <- ZIO.writeFile(path, patched.text)
           result  <- round(n + 1)
